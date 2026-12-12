@@ -2492,7 +2492,7 @@
     <!-- ============================================================ -->
     <script>
         // URL Web App Google Apps Script Jaya Warna e-POS
-        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbwbvPEKNQE-TY3yZkkyK0CuFAoywOfxdsPI2_crMEJvBa1MxLvZMIzMh8S-53ww086H/exec';
+        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbww_O3GPRmsutFN1ieG177bo6_WD58Scv6YgDSjckDECgv8CHhi9nvD-g0nWehFlYiI/exec';
 
         const STORAGE_KEYS = {
             MASTER_STOK: 'yuda_master_stok_clean_v4',
@@ -6053,7 +6053,7 @@
         // ===== INITIALIZATION =====
         window.addEventListener('DOMContentLoaded', () => {
             const savedUrl = safeGetItem(STORAGE_KEYS.GSHEET_URL);
-            if (!savedUrl || savedUrl === 'https://script.google.com/macros/s/AKfycbwOpe_OxdMHIzJ4lnV_iRcrIFDeRlotzkV4Zy88maWCvq7StGIrCSmf7gBqFWY3pzJ0/exec' || savedUrl === 'https://script.google.com/macros/s/AKfycbzZEhqCS37XCDCUvp9e0-7zpsxEntvpFq3ZgmPNWwVAPTEG5UDAxpqSvzapaceEyPkH/exec') {
+            if (!savedUrl || savedUrl === 'https://script.google.com/macros/s/AKfycbzZEhqCS37XCDCUvp9e0-7zpsxEntvpFq3ZgmPNWwVAPTEG5UDAxpqSvzapaceEyPkH/exec') {
                 safeSetItem(STORAGE_KEYS.GSHEET_URL, DEFAULT_GSHEET_URL);
             }
             const savedTheme = safeGetItem(STORAGE_KEYS.THEME) || 'light';
