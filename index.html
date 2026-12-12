@@ -1341,7 +1341,7 @@
                             <option value="0,8 L">0,8 L (Liter)</option>
                             <option value="0,9 L">0,9 L (Liter)</option>
                             <option value="2,5 L">2,5 L (Liter)</option>
-                            <option value="20 L">20 L (Galon 20L)</option>
+                            <option value="20 L">20 L (Pail 20L)</option>
                             <option value="0,25 kg">0,25 kg (Kilogram)</option>
                             <option value="1 kg">1 kg (Kilogram)</option>
                             <option value="5 kg">5 kg (Kilogram / Pail)</option>
@@ -1569,7 +1569,7 @@
                             <option value="0,8 L">0,8 L (Liter)</option>
                             <option value="0,9 L">0,9 L (Liter)</option>
                             <option value="2,5 L">2,5 L (Liter)</option>
-                            <option value="20 L">20 L (Galon 20L)</option>
+                            <option value="20 L">20 L (Pail 20L)</option>
                             <option value="0,25 kg">0,25 kg (Kilogram)</option>
                             <option value="1 kg">1 kg (Kilogram)</option>
                             <option value="5 kg">5 kg (Kilogram / Pail)</option>
@@ -1792,7 +1792,7 @@
                     <div class="value" id="tintaKpiSisa">0</div>
                 </div>
             </div>
-            <div class="dash-item">
+            <div class="dash-item" id="tintaKpiNilaiCard">
                 <div class="icon">💰</div>
                 <div class="dash-meta">
                     <div class="label">Nilai Aset Tinta</div>
@@ -1835,11 +1835,11 @@
                     <label>📤 Barang Keluar (Terpakai)</label>
                     <input type="number" id="tintaQtyKeluar" min="0" placeholder="0" oninput="hitungTotalTinta()">
                 </div>
-                <div>
+                <div id="tintaHargaField">
                     <label>💰 Harga Tinta per Satuan (Rp)</label>
                     <input type="number" id="tintaHarga" min="0" placeholder="0" oninput="hitungTotalTinta()">
                 </div>
-                <div>
+                <div id="tintaTotalNilaiField">
                     <label>💳 Total Nilai Tinta (Qty × Harga)</label>
                     <input type="text" id="tintaTotalNilai" readonly value="Rp 0">
                 </div>
@@ -1871,11 +1871,11 @@
                             <th>No</th>
                             <th>Kode</th>
                             <th>Nama Colourant</th>
-                            <th>Harga Satuan</th>
+                            <th class="col-tinta-priv">Harga Satuan</th>
                             <th>Total Masuk</th>
                             <th>Total Keluar</th>
                             <th>Sisa Stok</th>
-                            <th>Total Nilai Stok</th>
+                            <th class="col-tinta-priv">Total Nilai Stok</th>
                             <th>Status</th>
                         </tr>
                     </thead>
@@ -1905,8 +1905,8 @@
                             <th>Jenis</th>
                             <th>Masuk</th>
                             <th>Keluar</th>
-                            <th>Harga Satuan</th>
-                            <th>Total Nilai</th>
+                            <th class="col-tinta-priv">Harga Satuan</th>
+                            <th class="col-tinta-priv">Total Nilai</th>
                             <th>Catatan</th>
                             <th>Aksi</th>
                         </tr>
@@ -2528,7 +2528,7 @@
         ];
 
         const DEFAULT_ROLE_RULES = {
-            kasir: { kasir: true, stok: true, tinta: false, tagihan: false, penjualan: false, modal: false, laporan: false, diskon: true, akun: false },
+            kasir: { kasir: true, stok: true, tinta: true, tagihan: false, penjualan: false, modal: false, laporan: false, diskon: true, akun: false },
             admin: { kasir: false, stok: true, tinta: true, tagihan: true, penjualan: false, modal: true, laporan: false, diskon: false, akun: false },
             owner: { kasir: true, stok: true, tinta: true, tagihan: true, penjualan: true, modal: true, laporan: true, diskon: true, akun: true }
         };
@@ -3091,6 +3091,17 @@
                 el.style.display = canModal ? '' : 'none';
             });
 
+            const showTintaPrice = !isKasir && canModal;
+            const tintaHargaField = document.getElementById('tintaHargaField');
+            const tintaTotalNilaiField = document.getElementById('tintaTotalNilaiField');
+            const tintaKpiNilaiCard = document.getElementById('tintaKpiNilaiCard');
+            if (tintaHargaField) tintaHargaField.style.display = showTintaPrice ? '' : 'none';
+            if (tintaTotalNilaiField) tintaTotalNilaiField.style.display = showTintaPrice ? '' : 'none';
+            if (tintaKpiNilaiCard) tintaKpiNilaiCard.style.display = showTintaPrice ? 'flex' : 'none';
+            document.querySelectorAll('.col-tinta-priv').forEach(el => {
+                el.style.display = showTintaPrice ? '' : 'none';
+            });
+
             const diskonInput = document.getElementById('posDiskon');
             if (diskonInput && diskonInput.parentElement) {
                 diskonInput.parentElement.style.display = canDiskon ? '' : 'none';
@@ -3292,8 +3303,16 @@
         function saveTagihanLog() { safeSetItem(STORAGE_KEYS.TAGIHAN_LOG, JSON.stringify(tagihanLog)); }
 
         function getAllPaintProductNames() {
+            const excluded = new Set(['kansai paint', 'meici']);
             const set = new Set(DEFAULT_PAINT_PRODUCTS);
-            masterStok.forEach(s => { if (s && s.barang && String(s.barang).trim() !== '') set.add(String(s.barang).trim()); });
+            masterStok.forEach(s => {
+                if (s && s.barang) {
+                    const name = String(s.barang).trim();
+                    if (name !== '' && !excluded.has(name.toLowerCase())) {
+                        set.add(name);
+                    }
+                }
+            });
             return Array.from(set);
         }
 
@@ -5031,7 +5050,10 @@
             if (!tinta) return;
             document.getElementById('tintaSwatchPreview').style.background = tinta.color || '#0284c7';
             document.getElementById('tintaPreviewTitle').textContent = `${tinta.nama} (${tinta.kode})`;
-            document.getElementById('tintaPreviewStock').textContent = `Sisa Stok Saat Ini: ${tinta.stok} Kaleng/Botol | Harga Satuan: ${rupiah(tinta.harga)}`;
+            const canSeeTintaPrice = currentUser && (currentUser.role === 'owner' || (currentUser.role !== 'kasir' && canRoleUse(currentUser.role, 'modal')));
+            document.getElementById('tintaPreviewStock').textContent = canSeeTintaPrice
+                ? `Sisa Stok Saat Ini: ${tinta.stok} Kaleng/Botol | Harga Satuan: ${rupiah(tinta.harga)}`
+                : `Sisa Stok Saat Ini: ${tinta.stok} Kaleng/Botol`;
             if (!document.getElementById('tintaHarga').value) document.getElementById('tintaHarga').value = tinta.harga || 0;
             hitungTotalTinta();
         }
@@ -5137,11 +5159,11 @@
                         <td>${idx + 1}</td>
                         <td><strong>${escapeHtml(t.kode)}</strong></td>
                         <td style="text-align:left;"><span class="barang-label"><span class="barang-color" style="background:${t.color};"></span>${escapeHtml(t.nama)}</span></td>
-                        <td>${rupiah(t.harga || 0)}</td>
+                        <td class="col-tinta-priv" style="${(currentUser && currentUser.role === 'kasir') ? 'display:none;' : ''}">${rupiah(t.harga || 0)}</td>
                         <td style="color:var(--success); font-weight:700;">+${tMasuk}</td>
                         <td style="color:var(--warning); font-weight:700;">-${tKeluar}</td>
                         <td><strong>${t.stok}</strong></td>
-                        <td><strong>${rupiah(tNilai)}</strong></td>
+                        <td class="col-tinta-priv" style="${(currentUser && currentUser.role === 'kasir') ? 'display:none;' : ''}"><strong>${rupiah(tNilai)}</strong></td>
                         <td>${statusBadge}</td>
                     </tr>
                 `;
@@ -5149,8 +5171,8 @@
 
             tbody.innerHTML = rowsHtml + `
                 <tr class="total-row">
-                    <td colspan="4">TOTAL 15 COLOURANT</td>
-                    <td>+${sumMasuk}</td><td>-${sumKeluar}</td><td>${sumSisa}</td><td>${rupiah(sumNilai)}</td><td></td>
+                    <td colspan="${(currentUser && currentUser.role === 'kasir') ? '3' : '4'}">TOTAL 15 COLOURANT</td>
+                    <td>+${sumMasuk}</td><td>-${sumKeluar}</td><td>${sumSisa}</td><td class="col-tinta-priv" style="${(currentUser && currentUser.role === 'kasir') ? 'display:none;' : ''}">${rupiah(sumNilai)}</td><td></td>
                 </tr>
             `;
         }
@@ -5181,8 +5203,8 @@
                         <td>${badge}</td>
                         <td style="color:var(--success); font-weight:700;">${m.qtyMasuk > 0 ? '+' + m.qtyMasuk : '-'}</td>
                         <td style="color:var(--warning); font-weight:700;">${m.qtyKeluar > 0 ? '-' + m.qtyKeluar : '-'}</td>
-                        <td>${rupiah(m.harga)}</td>
-                        <td><strong>${rupiah(m.totalNilai)}</strong></td>
+                        <td class="col-tinta-priv" style="${(currentUser && currentUser.role === 'kasir') ? 'display:none;' : ''}">${rupiah(m.harga)}</td>
+                        <td class="col-tinta-priv" style="${(currentUser && currentUser.role === 'kasir') ? 'display:none;' : ''}"><strong>${rupiah(m.totalNilai)}</strong></td>
                         <td style="text-align:left;">${escapeHtml(m.catatan || '-')}</td>
                         <td><button class="btn-action-sm btn-hapus" onclick="hapusMutasiTinta('${m.id}')" title="Hapus">🗑️</button></td>
                     </tr>
