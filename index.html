@@ -1287,6 +1287,9 @@
         <button class="tab-btn" data-tab="tinta" onclick="switchTab('tinta')">
             <span class="icon">🧪</span> Stok &amp; Input Tinta
         </button>
+        <button class="tab-btn" data-tab="tagihan" onclick="switchTab('tagihan')">
+            <span class="icon">🧾</span> Tagihan Distributor
+        </button>
         <button class="tab-btn" data-tab="penjualan" onclick="switchTab('penjualan')">
             <span class="icon">📊</span> Detail Penjualan
         </button>
@@ -1915,6 +1918,202 @@
     </div>
 
     <!-- ============================================================ -->
+    <!-- ===== TAB: TAGIHAN DISTRIBUTOR & NOTA GOOGLE DRIVE ===== -->
+    <!-- ============================================================ -->
+    <div class="tab-content" id="tab-tagihan">
+        <div class="dashboard-grid">
+            <div class="dash-item">
+                <div class="icon">📑</div>
+                <div class="dash-meta">
+                    <div class="label">Total Faktur</div>
+                    <div class="value" id="tghKpiTotalFaktur">0</div>
+                </div>
+            </div>
+            <div class="dash-item">
+                <div class="icon">⏳</div>
+                <div class="dash-meta">
+                    <div class="label">Belum Lunas (Hutang)</div>
+                    <div class="value" id="tghKpiBelumLunas" style="color:var(--warning);">Rp0</div>
+                </div>
+            </div>
+            <div class="dash-item">
+                <div class="icon">✅</div>
+                <div class="dash-meta">
+                    <div class="label">Sudah Lunas</div>
+                    <div class="value" id="tghKpiLunas" style="color:var(--success);">Rp0</div>
+                </div>
+            </div>
+            <div class="dash-item">
+                <div class="icon">📦</div>
+                <div class="dash-meta">
+                    <div class="label">Total Nominal Tagihan</div>
+                    <div class="value" id="tghKpiSemua">Rp0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section-title">
+                <span>🧾 Input Tagihan Distributor &amp; Upload Bukti Nota</span>
+                <span style="font-size:11.5px; color:var(--text-muted);">Terintegrasi Google Sheets &amp; Google Drive</span>
+            </div>
+
+            <div class="grid-3">
+                <div>
+                    <label>📅 Tanggal Masuk / Faktur</label>
+                    <input type="date" id="tghTanggalMasuk">
+                </div>
+                <div>
+                    <label>🔢 No. Nota / No. Faktur</label>
+                    <input type="text" id="tghNoFaktur" placeholder="Contoh: INV-KNS-2026-001">
+                </div>
+                <div>
+                    <label>🏢 Nama Distributor / Supplier</label>
+                    <input type="text" id="tghDistributor" list="listDistributorSaran" placeholder="Contoh: PT Kansai Prakarsa Coatings">
+                    <datalist id="listDistributorSaran">
+                        <option value="PT Kansai Prakarsa Coatings">
+                        <option value="PT Avia Avian">
+                        <option value="PT Propan Raya">
+                        <option value="Distributor Bangunan & Kuas">
+                    </datalist>
+                </div>
+                <div>
+                    <label>🏷️ Kategori Barang</label>
+                    <select id="tghKategori" onchange="onTghKategoriChange()">
+                        <option value="Produk Cat">🎨 Produk Cat</option>
+                        <option value="Barang Non Cat">🧰 Barang Non Cat</option>
+                        <option value="Tinta Colourant">🧪 Tinta Colourant</option>
+                    </select>
+                </div>
+                <div>
+                    <label>📦 Nama Barang</label>
+                    <input type="text" id="tghNamaBarang" list="listBarangTagihan" placeholder="Ketik atau pilih nama barang...">
+                    <datalist id="listBarangTagihan"></datalist>
+                </div>
+                <div>
+                    <label>📏 Satuan / Kemasan</label>
+                    <input type="text" id="tghSatuan" list="listSatuanTagihan" placeholder="Contoh: 2,5 L / 20 L / Pcs / Dus">
+                    <datalist id="listSatuanTagihan">
+                        <option value="0,8 L">
+                        <option value="0,9 L">
+                        <option value="2,5 L">
+                        <option value="20 L">
+                        <option value="1 kg">
+                        <option value="5 kg">
+                        <option value="18 kg">
+                        <option value="20 kg">
+                        <option value="25 kg">
+                        <option value="Pcs">
+                        <option value="Set">
+                        <option value="Kaleng">
+                        <option value="Dus">
+                        <option value="Roll">
+                    </datalist>
+                </div>
+                <div>
+                    <label>🔢 Jumlah (Qty)</label>
+                    <input type="number" id="tghJumlah" min="1" placeholder="0" oninput="hitungTotalTagihan('qty')">
+                </div>
+                <div>
+                    <label>💰 Harga Satuan (Rp)</label>
+                    <input type="number" id="tghHargaSatuan" min="0" placeholder="0" oninput="hitungTotalTagihan('harga')">
+                </div>
+                <div>
+                    <label>💳 Total Tagihan (Rp)</label>
+                    <input type="number" id="tghTotalTagihan" min="0" placeholder="Otomatis / isi total faktur" oninput="hitungTotalTagihan('total')">
+                </div>
+                <div>
+                    <label>📌 Status Pembayaran</label>
+                    <select id="tghStatusBayar" onchange="onTghStatusBayarChange()">
+                        <option value="Belum Lunas">⏳ Belum Lunas</option>
+                        <option value="Lunas">✅ Lunas</option>
+                    </select>
+                </div>
+                <div>
+                    <label>📆 Jatuh Tempo (Jika Belum Lunas)</label>
+                    <input type="date" id="tghJatuhTempo">
+                </div>
+                <div id="tghTanggalLunasWrap" style="display:none;">
+                    <label>✅ Tanggal Pelunasan</label>
+                    <input type="date" id="tghTanggalLunas">
+                </div>
+                <div class="full-width">
+                    <label>📎 Upload Foto / PDF Bukti Nota (Otomatis Simpan ke Google Drive)</label>
+                    <input type="file" id="tghFileNota" accept="image/*,.pdf" onchange="onTghFileSelected(event)">
+                    <div id="tghFileInfo" style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">Belum ada file nota dipilih (opsional, maks. disarankan 4 MB)</div>
+                </div>
+                <div class="full-width">
+                    <label style="display:inline-flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--text-primary); cursor:pointer;">
+                        <input type="checkbox" id="tghAutoTambahStok" style="width:auto; box-shadow:none;" checked>
+                        <span>🔄 Otomatis tambahkan jumlah barang &amp; harga modal ke <strong>Admin Stok</strong> saat tagihan disimpan</span>
+                    </label>
+                </div>
+                <div id="tghExtraStokCatWrap" class="grid-2 full-width" style="margin-bottom:0;">
+                    <div>
+                        <label>🎨 Base Cat (Untuk Sinkronisasi Stok Cat)</label>
+                        <select id="tghBaseCat">
+                            <option value="Pastel">Pastel</option>
+                            <option value="Ultra Pastel">Ultra Pastel</option>
+                            <option value="Accent">Accent</option>
+                            <option value="Ultra Scents">Ultra Scents</option>
+                            <option value="Deep">Deep</option>
+                            <option value="Tint">Tint</option>
+                            <option value="Ready Mix">Ready Mix</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>🖌️ Warna Ready Mix (Jika Base Ready Mix)</label>
+                        <input type="text" id="tghWarnaReadyMix" placeholder="Kosongkan jika bukan Ready Mix">
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-save" id="btnSimpanTagihan" onclick="simpanTagihanDistributor()">💾 Simpan Tagihan &amp; Kirim ke Cloud</button>
+                <button class="btn btn-backup" onclick="eksporTagihanExcel()">📥 Ekspor Excel Tagihan</button>
+                <button class="btn btn-print" onclick="eksporTagihanPDF()">📄 Cetak PDF Tagihan</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section-title">
+                <span>📋 Daftar Tagihan &amp; Status Pelunasan Distributor</span>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <select id="filterStatusTagihan" onchange="renderTabelTagihan()" style="width:auto; padding:6px 10px; font-size:12px;">
+                        <option value="all">Semua Status</option>
+                        <option value="Belum Lunas">⏳ Belum Lunas</option>
+                        <option value="Lunas">✅ Lunas</option>
+                    </select>
+                    <span id="totalFakturBadge" style="font-size:12px; color:var(--text-muted);">0 Faktur</span>
+                </div>
+            </div>
+            <input type="text" class="search-input" id="cariTagihan" placeholder="Cari No. Nota/Faktur, Nama Distributor, Nama Barang, atau Status..." onkeyup="renderTabelTagihan()">
+            <div class="table-responsive">
+                <table id="tabelTagihan">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tgl Masuk</th>
+                            <th>No. Nota / Faktur</th>
+                            <th>Distributor</th>
+                            <th>Nama Barang</th>
+                            <th>Kategori</th>
+                            <th>Qty &amp; Satuan</th>
+                            <th>Harga Satuan</th>
+                            <th>Total Tagihan</th>
+                            <th>Status Bayar</th>
+                            <th>Jatuh Tempo / Tgl Lunas</th>
+                            <th>Bukti Nota</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
     <!-- ===== TAB 4: DETAIL PENJUALAN & LAPORAN ===== -->
     <!-- ============================================================ -->
     <div class="tab-content" id="tab-penjualan">
@@ -2293,7 +2492,7 @@
     <!-- ============================================================ -->
     <script>
         // URL Web App Google Apps Script YUDA e-POS
-        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbwZ-CTa7DXD6acP6NtYSChwC1gBbJN43AroKKA-bRXMtq5UgOfw9ytu8hSLBDO4mDUr/exec';
+        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbwOpe_OxdMHIzJ4lnV_iRcrIFDeRlotzkV4Zy88maWCvq7StGIrCSmf7gBqFWY3pzJ0/exec';
 
         const STORAGE_KEYS = {
             MASTER_STOK: 'yuda_master_stok_clean_v4',
@@ -2301,6 +2500,7 @@
             SALES_LOG: 'yuda_sales_log_clean_v4',
             TINTA_MASTER: 'yuda_tinta_master_clean_v4',
             TINTA_LOG: 'yuda_tinta_log_clean_v4',
+            TAGIHAN_LOG: 'yuda_tagihan_distributor_v1',
             LAST_CASHIER: 'yuda_last_cashier_v1',
             AUTH_USER: 'yuda_auth_session_v1',
             USER_ACCOUNTS: 'yuda_user_accounts_v1',
@@ -2328,15 +2528,16 @@
         ];
 
         const DEFAULT_ROLE_RULES = {
-            kasir: { kasir: true, stok: true, tinta: false, penjualan: false, modal: false, laporan: false, diskon: true, akun: false },
-            admin: { kasir: false, stok: true, tinta: true, penjualan: false, modal: true, laporan: false, diskon: false, akun: false },
-            owner: { kasir: true, stok: true, tinta: true, penjualan: true, modal: true, laporan: true, diskon: true, akun: true }
+            kasir: { kasir: true, stok: true, tinta: false, tagihan: false, penjualan: false, modal: false, laporan: false, diskon: true, akun: false },
+            admin: { kasir: false, stok: true, tinta: true, tagihan: true, penjualan: false, modal: true, laporan: false, diskon: false, akun: false },
+            owner: { kasir: true, stok: true, tinta: true, tagihan: true, penjualan: true, modal: true, laporan: true, diskon: true, akun: true }
         };
 
         const RULE_LABELS = [
             { key: 'kasir', label: 'Tab Kasir e-POS' },
             { key: 'stok', label: 'Tab Admin Stok' },
             { key: 'tinta', label: 'Tab Stok Tinta' },
+            { key: 'tagihan', label: 'Tab Tagihan Distributor' },
             { key: 'penjualan', label: 'Tab Detail Penjualan' },
             { key: 'modal', label: 'Lihat Harga Modal / Aset' },
             { key: 'laporan', label: 'Cetak / Ekspor / Hapus Laporan' },
@@ -2384,7 +2585,7 @@
 
         function getRoleAllowedTabs(role) {
             const rules = getRoleRules()[role] || DEFAULT_ROLE_RULES[role] || {};
-            const tabs = ['kasir', 'stok', 'tinta', 'penjualan'].filter(t => !!rules[t]);
+            const tabs = ['kasir', 'stok', 'tinta', 'tagihan', 'penjualan'].filter(t => !!rules[t]);
             if (tabs.length === 0) {
                 return role === 'admin' ? ['stok'] : ['kasir'];
             }
@@ -2491,6 +2692,7 @@
         let salesLog = [];
         let masterTinta = [];
         let tintaLog = [];
+        let tagihanLog = [];
         let keranjang = [];
         let editStokId = null;
         let editNonCatId = null;
@@ -2751,6 +2953,16 @@
                         salesLog = normalizeCloudSalesLog(cloud.salesLog);
                         saveSalesLog();
                     }
+                    if (Array.isArray(cloud.tagihanLog)) {
+                        tagihanLog = cloud.tagihanLog.map((t, idx) => ({
+                            ...t,
+                            id: t.id || ('TGH-GS-' + (idx + 2)),
+                            jumlah: parseNumClient(t.jumlah),
+                            hargaSatuan: parseNumClient(t.hargaSatuan),
+                            totalTagihan: parseNumClient(t.totalTagihan)
+                        }));
+                        saveTagihanLog();
+                    }
                     updateGlobalKpis();
                     populatePosProductDropdown();
                     renderPosCatalog();
@@ -2762,6 +2974,7 @@
                     onSelectColourant();
                     renderTabelRekapTinta();
                     renderTabelMutasiTinta();
+                    renderTabelTagihan();
                     isiFilterTahun();
                     renderPenjualan();
                     if (document.getElementById('modalRiwayat').classList.contains('show')) {
@@ -3031,6 +3244,7 @@
                 renderTabelRekapTinta();
                 renderTabelMutasiTinta();
             }
+            if (tabId === 'tagihan') { populateTagihanDatalist(); renderTabelTagihan(); }
             if (tabId === 'penjualan') renderPenjualan();
         }
 
@@ -3064,6 +3278,10 @@
             const savedTintaLog = safeGetItem(STORAGE_KEYS.TINTA_LOG);
             try { tintaLog = savedTintaLog ? JSON.parse(savedTintaLog) : []; if (!Array.isArray(tintaLog)) tintaLog = []; }
             catch (e) { tintaLog = []; }
+
+            const savedTagihan = safeGetItem(STORAGE_KEYS.TAGIHAN_LOG);
+            try { tagihanLog = savedTagihan ? JSON.parse(savedTagihan) : []; if (!Array.isArray(tagihanLog)) tagihanLog = []; }
+            catch (e) { tagihanLog = []; }
         }
 
         function saveMasterStok() { safeSetItem(STORAGE_KEYS.MASTER_STOK, JSON.stringify(masterStok)); updateGlobalKpis(); }
@@ -3071,6 +3289,7 @@
         function saveSalesLog() { safeSetItem(STORAGE_KEYS.SALES_LOG, JSON.stringify(salesLog)); updateGlobalKpis(); }
         function saveMasterTinta() { safeSetItem(STORAGE_KEYS.TINTA_MASTER, JSON.stringify(masterTinta)); updateGlobalKpis(); }
         function saveTintaLog() { safeSetItem(STORAGE_KEYS.TINTA_LOG, JSON.stringify(tintaLog)); updateGlobalKpis(); }
+        function saveTagihanLog() { safeSetItem(STORAGE_KEYS.TAGIHAN_LOG, JSON.stringify(tagihanLog)); }
 
         function getAllPaintProductNames() {
             const set = new Set(DEFAULT_PAINT_PRODUCTS);
@@ -3542,11 +3761,8 @@
         }
         function waTotalLine(trx) {
             const oi = trxOngkir(trx);
-            if (oi.o > 0) return `Total Belanja: ${rupiah(trx.grandTotal)}
-Ongkir: ${rupiah(oi.o)}
-*TOTAL BAYAR: ${rupiah(oi.total)}*`;
-            return `*GRAND TOTAL: ${rupiah(trx.grandTotal)}*` + (oi.gratis ? '
-Ongkir: GRATIS' : '');
+            if (oi.o > 0) return `Total Belanja: ${rupiah(trx.grandTotal)}\nOngkir: ${rupiah(oi.o)}\n*TOTAL BAYAR: ${rupiah(oi.total)}*`;
+            return `*GRAND TOTAL: ${rupiah(trx.grandTotal)}*` + (oi.gratis ? '\nOngkir: GRATIS' : '');
         }
 
         function renderKeranjang() {
@@ -3961,8 +4177,7 @@ Ongkir: GRATIS' : '');
                 lines.push(`Diskon: -${rupiah(trx.diskon)}`);
             }
             lines.push(waTotalLine(trx), ...(trx.pending ? ['Status: BELUM DIBAYAR (PENDING)'] : [`Dibayar: ${rupiah(trx.tunai)}`, `Kembalian: ${rupiah(trx.kembalian)}`]), `--------------------------------`, `Terima kasih telah berbelanja di ${shopName}!`);
-            const pesan = encodeURIComponent(lines.join('
-'));
+            const pesan = encodeURIComponent(lines.join('\n'));
             const phone = formatNomorWA(trx.wa);
             window.open(phone ? `https://wa.me/${phone}?text=${pesan}` : `https://wa.me/?text=${pesan}`, '_blank');
         }
@@ -4293,123 +4508,193 @@ Ongkir: GRATIS' : '');
             });
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detailRows.length ? detailRows : [{ 'No. Nota': '', 'Nama Produk Cat': '', 'Base': '', 'Packaging': '', 'Kode Warna': '', 'Harga Jual Satuan': 0, 'Qty Beli': 0, 'Subtotal Jual': 0 }]), 'DETAIL_ITEM_TERJUAL');
 
-            XLSX.writeFile(wb, `YUDA_ePOS_Database_Backup_${new Date().toISOString().slice(0, 10)}.xlsx`);
-            showToast('✅ Seluruh database Excel (6 Sheet) berhasil di-backup!', 'success');
-        }
+            const tagihanRows = tagihanLog.map(t => ({
+                'Tanggal Masuk': t.tanggalMasuk || '',
+                'No. Faktur / Nota': t.noFaktur || '',
+                'Nama Distributor': t.distributor || '',
+                'Nama Barang': t.namaBarang || '',
+                'Kategori': t.kategori || '',
+                'Jumlah': Number(t.jumlah) || 0,
+                'Satuan': t.satuan || '',
+                'Harga Satuan': Number(t.hargaSatuan) || 0,
+                'Total Tagihan': Number(t.totalTagihan) || 0,
+                'Status Bayar': t.statusBayar || 'Belum Lunas',
+                'Jatuh Tempo': t.jatuhTempo || '',
+                'Tanggal Lunas': t.tanggalLunas || '',
+                'Link Nota Drive': t.linkNota || ''
+            }));
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(tagihanRows.length ? tagihanRows : [{ 'Tanggal Masuk': '', 'No. Faktur / Nota': '', 'Nama Distributor': '', 'Nama Barang': '', 'Kategori': '', 'Jumlah': 0, 'Satuan': '', 'Harga Satuan': 0, 'Total Tagihan': 0, 'Status Bayar': 'Belum Lunas', 'Jatuh Tempo': '', 'Tanggal Lunas': '', 'Link Nota Drive': '' }]), 'TAGIHAN_DISTRIBUTOR');
 
-        function parseSheetWithSmartHeader(ws, expectedHeaders) {
-            const rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-            let headerRowIdx = -1;
-            for (let i = 0; i < Math.min(rawRows.length, 15); i++) {
-                const rowStr = rawRows[i].map(c => String(c || '').trim().toLowerCase());
-                if (expectedHeaders.some(h => rowStr.includes(h.toLowerCase()))) {
-                    headerRowIdx = i;
-                    break;
-                }
-            }
-            if (headerRowIdx === -1) return XLSX.utils.sheet_to_json(ws, { defval: '' });
-            const headers = rawRows[headerRowIdx].map(c => String(c || '').trim());
-            const result = [];
-            for (let r = headerRowIdx + 1; r < rawRows.length; r++) {
-                const row = rawRows[r];
-                if (!row || row.every(cell => cell === '' || cell === null || cell === undefined)) continue;
-                const obj = {};
-                headers.forEach((h, colIdx) => { if (h) obj[h] = row[colIdx]; });
-                result.push(obj);
-            }
-            return result;
+            const today = new Date().toISOString().split('T')[0];
+            XLSX.writeFile(wb, `YUDA_ePOS_Database_v7_${today}.xlsx`);
+            showToast('✅ Backup seluruh database Excel (7 Sheet) berhasil diunduh!', 'success');
         }
 
         function restoreDatabaseExcel() {
             if (typeof XLSX === 'undefined') { showToast('⚠️ Library Excel tidak tersedia saat offline', 'warning'); return; }
             const input = document.createElement('input');
             input.type = 'file';
-            input.accept = '.xlsx,.xls';
-            input.onchange = e => {
+            input.accept = '.xlsx,.xls,.csv';
+            input.onchange = (e) => {
                 const file = e.target.files[0];
                 if (!file) return;
                 const reader = new FileReader();
-                reader.onload = ev => {
+                reader.onload = (evt) => {
                     try {
-                        const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
-                        let loadedCount = 0;
+                        const data = new Uint8Array(evt.target.result);
+                        const wb = XLSX.read(data, { type: 'array' });
+                        let importedStok = 0, importedNonCat = 0, importedTinta = 0, importedSales = 0, importedTagihan = 0;
 
-                        const sheetCatName = wb.SheetNames.find(n => n.toUpperCase() === 'STOK_CAT') || wb.SheetNames[0];
-                        if (sheetCatName) {
-                            const rowsCat = parseSheetWithSmartHeader(wb.Sheets[sheetCatName], ['Nama Produk Cat', 'Produk', 'Barang']);
-                            const parsedCat = rowsCat
-                                .filter(row => {
-                                    const nama = String(row['Nama Produk Cat'] ?? row['Produk'] ?? row['Barang'] ?? '').trim();
-                                    return nama && nama.toUpperCase() !== 'TOTAL';
-                                })
-                                .map((row, idx) => {
-                                    const stokVal = parseNumClient(row['Sisa Stok'] ?? row['Stok Awal / Masuk'] ?? row['Qty'] ?? 0);
-                                    const hbVal = parseNumClient(row['Harga Beli Satuan'] ?? row['Harga Jual'] ?? row['Harga'] ?? 0);
-                                    return {
-                                        id: 'STK-IMP-' + Date.now() + '-' + idx,
-                                        barang: String(row['Nama Produk Cat'] ?? row['Produk'] ?? row['Barang']).trim(),
-                                        base: String(row['Base'] || 'Pastel').trim(),
-                                        warnaReadyMix: String(row['Warna Ready Mix'] || '').trim(),
-                                        packaging: String(row['Packaging'] || '2,5 L').trim(),
-                                        stok: stokVal,
-                                        hargaBeli: hbVal,
-                                        subtotalBeli: stokVal * hbVal,
-                                        ket: String(row['Keterangan Barang'] ?? row['Keterangan'] ?? '').trim()
-                                    };
+                        if (wb.Sheets['STOK_CAT']) {
+                            const rows = XLSX.utils.sheet_to_json(wb.Sheets['STOK_CAT']);
+                            const parsedStok = [];
+                            rows.forEach((r, idx) => {
+                                const barang = String(r['Nama Produk Cat'] || r['Produk'] || r['barang'] || '').trim();
+                                if (!barang) return;
+                                const base = String(r['Base'] || r['base'] || 'Pastel').trim();
+                                const warnaReadyMix = String(r['Warna Ready Mix'] || r['Warna'] || r['warnaReadyMix'] || '').trim();
+                                const packaging = String(r['Packaging'] || r['packaging'] || '2,5 L').trim();
+                                const stok = Math.max(0, Number(r['Sisa Stok'] ?? r['stok'] ?? 0) || 0);
+                                let hargaBeli = Math.max(0, Number(r['Harga Beli Satuan'] ?? r['Harga Beli'] ?? r['hargaBeli'] ?? 0) || 0);
+                                const subtotalRaw = Math.max(0, Number(r['Subtotal Harga Beli'] ?? r['Subtotal Beli'] ?? 0) || 0);
+                                if (hargaBeli === 0 && subtotalRaw > 0 && stok > 0) hargaBeli = Math.round(subtotalRaw / stok);
+                                const ket = String(r['Keterangan Barang'] || r['Keterangan'] || r['ket'] || '').trim();
+                                parsedStok.push({ id: 'STK-IMP-' + Date.now() + '-' + idx, barang, base, warnaReadyMix, packaging, stok, hargaBeli, subtotalBeli: stok * hargaBeli, ket });
+                            });
+                            if (parsedStok.length > 0) { masterStok = parsedStok; saveMasterStok(); importedStok = parsedStok.length; }
+                        }
+
+                        if (wb.Sheets['STOK_NON_CAT']) {
+                            const rows = XLSX.utils.sheet_to_json(wb.Sheets['STOK_NON_CAT']);
+                            const parsedNon = [];
+                            rows.forEach((r, idx) => {
+                                const nama = String(r['Nama Barang Non Cat'] || r['Nama Barang'] || r['nama'] || '').trim();
+                                if (!nama) return;
+                                const kategori = String(r['Kategori'] || r['kategori'] || 'Lainnya').trim();
+                                const satuan = String(r['Satuan'] || r['satuan'] || 'Pcs').trim();
+                                const stok = Math.max(0, Number(r['Sisa Stok'] ?? r['stok'] ?? 0) || 0);
+                                const hargaBeli = Math.max(0, Number(r['Harga Modal (Rp)'] ?? r['Harga Beli'] ?? r['hargaBeli'] ?? 0) || 0);
+                                const hargaJual = Math.max(0, Number(r['Harga Jual Default (Rp)'] ?? r['Harga Jual'] ?? r['hargaJual'] ?? 0) || 0);
+                                const ket = String(r['Keterangan / Lokasi'] || r['Keterangan'] || r['ket'] || '').trim();
+                                parsedNon.push({ id: 'NC-IMP-' + Date.now() + '-' + idx, nama, kategori, satuan, stok, hargaBeli, hargaJual, ket });
+                            });
+                            if (parsedNon.length > 0) { masterNonCat = parsedNon; saveMasterNonCat(); importedNonCat = parsedNon.length; }
+                        }
+
+                        if (wb.Sheets['STOK_TINTA']) {
+                            const rows = XLSX.utils.sheet_to_json(wb.Sheets['STOK_TINTA']);
+                            rows.forEach(r => {
+                                const kode = String(r['Kode Tinta'] || r['Kode'] || r['kode'] || '').trim();
+                                const tIdx = masterTinta.findIndex(t => t.kode === kode);
+                                if (tIdx > -1) {
+                                    masterTinta[tIdx].stok = Math.max(0, Number(r['Sisa Stok Tinta'] ?? r['Sisa Stok'] ?? r['stok'] ?? masterTinta[tIdx].stok) || 0);
+                                    masterTinta[tIdx].harga = Math.max(0, Number(r['Harga Beli Satuan'] ?? r['Harga Satuan'] ?? r['harga'] ?? masterTinta[tIdx].harga) || 0);
+                                    importedTinta++;
+                                }
+                            });
+                            if (importedTinta > 0) saveMasterTinta();
+                        }
+
+                        if (wb.Sheets['PENJUALAN_NOTA']) {
+                            const notaRows = XLSX.utils.sheet_to_json(wb.Sheets['PENJUALAN_NOTA']);
+                            const detailRows = wb.Sheets['DETAIL_ITEM_TERJUAL'] ? XLSX.utils.sheet_to_json(wb.Sheets['DETAIL_ITEM_TERJUAL']) : [];
+                            const groupedItems = {};
+                            detailRows.forEach(dr => {
+                                const noNota = String(dr['No. Nota'] || '').trim();
+                                if (!noNota) return;
+                                if (!groupedItems[noNota]) groupedItems[noNota] = [];
+                                const qty = Number(dr['Qty Beli'] ?? 1) || 1;
+                                const harga = Number(dr['Harga Jual Satuan'] ?? 0) || 0;
+                                const subtotal = Number(dr['Subtotal Jual'] ?? (qty * harga)) || 0;
+                                groupedItems[noNota].push({
+                                    barang: String(dr['Nama Produk Cat'] || 'Item').trim(),
+                                    base: String(dr['Base'] || 'Pastel').trim(),
+                                    packaging: String(dr['Packaging'] || '2,5 L').trim(),
+                                    kodeWarna: String(dr['Kode Warna'] || '').trim(),
+                                    harga, qty, subtotal
                                 });
-                            if (parsedCat.length > 0) {
-                                masterStok = parsedCat;
-                                saveMasterStok();
-                                loadedCount += parsedCat.length;
-                            }
-                        }
+                            });
 
-                        const sheetNonName = wb.SheetNames.find(n => n.toUpperCase() === 'STOK_NON_CAT');
-                        if (sheetNonName) {
-                            const rowsNon = parseSheetWithSmartHeader(wb.Sheets[sheetNonName], ['Nama Barang Non Cat', 'Nama Barang']);
-                            const parsedNon = rowsNon
-                                .filter(row => String(row['Nama Barang Non Cat'] ?? row['Nama Barang'] ?? '').trim() !== '')
-                                .map((row, idx) => ({
-                                    id: 'NC-IMP-' + Date.now() + '-' + idx,
-                                    nama: String(row['Nama Barang Non Cat'] ?? row['Nama Barang']).trim(),
-                                    kategori: String(row['Kategori'] || 'Lainnya').trim(),
-                                    satuan: String(row['Satuan'] || 'Pcs').trim(),
-                                    stok: parseNumClient(row['Sisa Stok (Auto)'] ?? row['Sisa Stok'] ?? row['Stok Awal / Masuk'] ?? 0),
-                                    hargaBeli: parseNumClient(row['Harga Modal (Rp)'] ?? row['Harga Modal'] ?? 0),
-                                    hargaJual: parseNumClient(row['Harga Jual Default (Rp)'] ?? row['Harga Jual'] ?? 0),
-                                    ket: String(row['Keterangan / Lokasi'] ?? row['Keterangan'] ?? '').trim()
-                                }));
-                            if (parsedNon.length > 0) {
-                                masterNonCat = parsedNon;
-                                saveMasterNonCat();
-                                loadedCount += parsedNon.length;
-                            }
-                        }
-
-                        const sheetTintaName = wb.SheetNames.find(n => n.toUpperCase() === 'STOK_TINTA');
-                        if (sheetTintaName) {
-                            const rowsTinta = parseSheetWithSmartHeader(wb.Sheets[sheetTintaName], ['Kode Tinta', 'Kode']);
-                            if (rowsTinta.length > 0) {
-                                masterTinta = masterTinta.map(localT => {
-                                    const found = rowsTinta.find(r => String(r['Kode Tinta'] ?? r['Kode'] ?? '').trim() === localT.kode);
-                                    if (!found) return localT;
-                                    return {
-                                        ...localT,
-                                        stok: parseNumClient(found['Sisa Stok Tinta'] ?? found['Sisa Stok'] ?? localT.stok),
-                                        harga: parseNumClient(found['Harga Beli Satuan'] ?? found['Harga Satuan'] ?? localT.harga)
-                                    };
+                            const parsedSales = [];
+                            notaRows.forEach((nr, idx) => {
+                                const noNota = String(nr['No. Nota'] || '').trim();
+                                if (!noNota) return;
+                                const grandTotal = Number(nr['Grand Total'] ?? 0) || 0;
+                                parsedSales.push({
+                                    id: 'TRX-IMP-' + Date.now() + '-' + idx,
+                                    noNota,
+                                    tanggal: String(nr['Tanggal'] || new Date().toISOString().split('T')[0]).trim(),
+                                    waktu: String(nr['Waktu'] || '00:00').trim(),
+                                    kasir: String(nr['Nama Kasir'] || 'Kasir').trim(),
+                                    pelanggan: String(nr['Nama Pelanggan'] || 'Pelanggan Umum').trim(),
+                                    wa: String(nr['No. WhatsApp'] || '').trim(),
+                                    metode: String(nr['Metode Bayar'] || 'Tunai').trim(),
+                                    items: groupedItems[noNota] || [],
+                                    subtotalBelanja: Number(nr['Subtotal Belanja'] ?? grandTotal) || grandTotal,
+                                    diskon: Number(nr['Diskon (Rp)'] ?? 0) || 0,
+                                    grandTotal,
+                                    ongkir: Number(nr['Ongkir (Rp)'] ?? 0) || 0, ketOngkir: String(nr['Ket. Ongkir'] || '').trim(),
+                                    tunai: Number(nr['Uang Diterima'] ?? grandTotal) || grandTotal,
+                                    kembalian: Number(nr['Kembalian'] ?? 0) || 0
                                 });
-                                saveMasterTinta();
-                            }
+                            });
+                            if (parsedSales.length > 0) { salesLog = parsedSales; saveSalesLog(); importedSales = parsedSales.length; }
                         }
 
-                        populateStokProductDropdown(); renderTabelStok();
-                        populatePosProductDropdown(); populatePosNonCatDropdown();
-                        renderPosCatalog(); updatePosVariantInfo(); renderTabelNonCat();
-                        onSelectColourant(); renderTabelRekapTinta();
-                        showToast(`✅ Restore database Excel berhasil (${loadedCount} item dimuat)!`, 'success');
+                        if (wb.Sheets['TAGIHAN_DISTRIBUTOR']) {
+                            const tRows = XLSX.utils.sheet_to_json(wb.Sheets['TAGIHAN_DISTRIBUTOR']);
+                            const parsedTgh = [];
+                            tRows.forEach((r, idx) => {
+                                const noFaktur = String(r['No. Faktur / Nota'] || r['No. Nota'] || '').trim();
+                                const distributor = String(r['Nama Distributor'] || '').trim();
+                                if (!noFaktur && !distributor) return;
+                                parsedTgh.push({
+                                    id: 'TGH-IMP-' + Date.now() + '-' + idx,
+                                    tanggalMasuk: String(r['Tanggal Masuk'] || new Date().toISOString().split('T')[0]).trim(),
+                                    noFaktur,
+                                    distributor,
+                                    namaBarang: String(r['Nama Barang'] || '').trim(),
+                                    kategori: String(r['Kategori'] || 'Produk Cat').trim(),
+                                    jumlah: Math.max(0, Number(r['Jumlah'] ?? 0) || 0),
+                                    satuan: String(r['Satuan'] || 'Pcs').trim(),
+                                    hargaSatuan: Math.max(0, Number(r['Harga Satuan'] ?? 0) || 0),
+                                    totalTagihan: Math.max(0, Number(r['Total Tagihan'] ?? 0) || 0),
+                                    statusBayar: String(r['Status Bayar'] || 'Belum Lunas').trim(),
+                                    jatuhTempo: String(r['Jatuh Tempo'] || '').trim(),
+                                    tanggalLunas: String(r['Tanggal Lunas'] || '').trim(),
+                                    linkNota: String(r['Link Nota Drive'] || '').trim()
+                                });
+                            });
+                            if (parsedTgh.length > 0) { tagihanLog = parsedTgh; saveTagihanLog(); importedTagihan = parsedTgh.length; }
+                        }
+
+                        if (!wb.Sheets['STOK_CAT'] && !wb.Sheets['STOK_NON_CAT'] && !wb.Sheets['STOK_TINTA'] && !wb.Sheets['PENJUALAN_NOTA'] && !wb.Sheets['TAGIHAN_DISTRIBUTOR']) {
+                            const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+                            rows.forEach((r, idx) => {
+                                const barang = String(r['Nama Produk Cat'] || r['Produk'] || r['barang'] || '').trim();
+                                if (!barang) return;
+                                const base = String(r['Base'] || r['base'] || 'Pastel').trim();
+                                const warnaReadyMix = String(r['Warna Ready Mix'] || r['Warna'] || '').trim();
+                                const packaging = String(r['Packaging'] || r['packaging'] || '2,5 L').trim();
+                                const stok = Math.max(0, Number(r['Sisa Stok'] ?? r['stok'] ?? 0) || 0);
+                                const hargaBeli = Math.max(0, Number(r['Harga Beli Satuan'] ?? r['Harga Beli'] ?? r['hargaBeli'] ?? 0) || 0);
+                                const ket = String(r['Keterangan Barang'] || r['Keterangan'] || r['ket'] || '').trim();
+                                const existing = findStokItem(barang, base, packaging, warnaReadyMix);
+                                if (existing) { existing.stok = stok; existing.hargaBeli = hargaBeli; existing.subtotalBeli = stok * hargaBeli; if (ket) existing.ket = ket; }
+                                else { masterStok.push({ id: 'STK-IMP-' + Date.now() + '-' + idx, barang, base, warnaReadyMix, packaging, stok, hargaBeli, subtotalBeli: stok * hargaBeli, ket }); }
+                                importedStok++;
+                            });
+                            saveMasterStok();
+                        }
+
+                        populateStokProductDropdown(); renderTabelStok(); populatePosNonCatDropdown(); renderTabelNonCat();
+                        populatePosProductDropdown(); renderPosCatalog(); updatePosVariantInfo();
+                        onSelectColourant(); renderTabelRekapTinta(); renderTabelMutasiTinta();
+                        renderTabelTagihan();
+                        isiFilterTahun(); renderPenjualan();
+                        showToast(`✅ Restore selesai! Cat: ${importedStok}, NonCat: ${importedNonCat}, Tinta: ${importedTinta}, Nota: ${importedSales}, Tagihan: ${importedTagihan}`, 'success');
                     } catch (err) {
-                        showToast('❌ Format file Excel tidak sesuai!', 'error');
+                        showToast('❌ Gagal membaca file Excel: ' + err.message, 'error');
                     }
                 };
                 reader.readAsArrayBuffer(file);
@@ -4417,60 +4702,56 @@ Ongkir: GRATIS' : '');
             input.click();
         }
 
-        // ============================================================
-        // ===== MODUL 2B: ADMIN STOK BARANG NON CAT =====
-        // ============================================================
-        function switchAdminStokSubTab(sub) {
-            document.getElementById('btnSubStokCat').classList.toggle('active', sub === 'cat');
-            document.getElementById('btnSubStokNonCat').classList.toggle('active', sub === 'noncat');
-            document.getElementById('subTabStokCat').style.display = sub === 'cat' ? 'block' : 'none';
-            document.getElementById('subTabStokNonCat').style.display = sub === 'noncat' ? 'block' : 'none';
-            if (sub === 'cat') renderTabelStok();
-            else renderTabelNonCat();
+        // ===== SUB-TAB STOK BARANG NON CAT =====
+        function switchAdminStokSubTab(subTab) {
+            const isCat = subTab === 'cat';
+            document.getElementById('btnSubStokCat').classList.toggle('active', isCat);
+            document.getElementById('btnSubStokNonCat').classList.toggle('active', !isCat);
+            document.getElementById('subTabStokCat').style.display = isCat ? 'block' : 'none';
+            document.getElementById('subTabStokNonCat').style.display = isCat ? 'none' : 'block';
+            if (!isCat) renderTabelNonCat();
+            else renderTabelStok();
         }
 
         function simpanMasterNonCat() {
-            const nama = (document.getElementById('nonCatNama').value || '').trim();
+            const nama = document.getElementById('nonCatNama').value.trim();
             const kategori = document.getElementById('nonCatKategori').value;
             const satuan = document.getElementById('nonCatSatuan').value;
             const qty = Number(document.getElementById('nonCatQty').value);
             const hargaBeli = Math.max(0, Number(document.getElementById('nonCatHargaBeli').value) || 0);
             const hargaJual = Math.max(0, Number(document.getElementById('nonCatHargaJual').value) || 0);
-            const ket = (document.getElementById('nonCatKet').value || '').trim();
+            const ket = document.getElementById('nonCatKet').value.trim();
 
-            if (!nama || isNaN(qty) || qty < 0) { showToast('⚠️ Isi Nama Barang Non Cat & Jumlah Stok yang valid!', 'error'); return; }
+            if (!nama || isNaN(qty) || qty < 0) { showToast('⚠️ Lengkapi nama barang non cat & jumlah stok!', 'error'); return; }
 
             if (editNonCatId) {
                 const idx = masterNonCat.findIndex(i => i.id === editNonCatId);
                 if (idx > -1) {
                     masterNonCat[idx] = { ...masterNonCat[idx], nama, kategori, satuan, stok: qty, hargaBeli, hargaJual, ket };
-                    syncToGoogleSheets('NON_CAT_EDIT', masterNonCat[idx]);
-                    showToast('✅ Data Barang Non Cat diperbarui!', 'success');
+                    syncToGoogleSheets('STOK_NONCAT_EDIT', masterNonCat[idx]);
+                    showToast('✅ Barang non cat berhasil diperbarui!', 'success');
                 }
                 batalEditNonCat();
             } else {
-                const existing = masterNonCat.find(i => i.nama.toLowerCase() === nama.toLowerCase() && (i.satuan || '').toLowerCase() === satuan.toLowerCase());
+                const existing = masterNonCat.find(i => i.nama.toLowerCase() === nama.toLowerCase() && i.satuan === satuan);
                 if (existing) {
                     existing.stok += qty;
                     if (hargaBeli > 0) existing.hargaBeli = hargaBeli;
                     if (hargaJual > 0) existing.hargaJual = hargaJual;
                     if (ket) existing.ket = ket;
-                    syncToGoogleSheets('NON_CAT_RESTOCK', existing);
+                    syncToGoogleSheets('STOK_NONCAT_RESTOCK', existing);
                     showToast(`✅ Restock +${qty} ${satuan} untuk ${nama} berhasil!`, 'success');
                 } else {
-                    const newItem = { id: 'NC-' + Date.now(), nama, kategori, satuan, stok: qty, hargaBeli, hargaJual, ket };
-                    masterNonCat.push(newItem);
-                    syncToGoogleSheets('NON_CAT_BARU', newItem);
-                    showToast(`✅ Barang Non Cat "${nama}" ditambahkan!`, 'success');
+                    const newNon = { id: 'NC-' + Date.now(), nama, kategori, satuan, stok: qty, hargaBeli, hargaJual, ket };
+                    masterNonCat.push(newNon);
+                    syncToGoogleSheets('STOK_NONCAT_BARU', newNon);
+                    showToast(`✅ ${nama} ditambahkan ke stok Barang Non Cat!`, 'success');
                 }
             }
 
-            document.getElementById('nonCatNama').value = '';
-            document.getElementById('nonCatQty').value = '';
-            document.getElementById('nonCatHargaBeli').value = '';
-            document.getElementById('nonCatHargaJual').value = '';
+            document.getElementById('nonCatNama').value = ''; document.getElementById('nonCatQty').value = '';
+            document.getElementById('nonCatHargaBeli').value = ''; document.getElementById('nonCatHargaJual').value = '';
             document.getElementById('nonCatKet').value = '';
-
             saveMasterNonCat(); renderTabelNonCat(); populatePosNonCatDropdown();
             if (posCategoryMode === 'noncat') { renderPosCatalog(); updatePosVariantInfo(); }
         }
@@ -4478,7 +4759,7 @@ Ongkir: GRATIS' : '');
         function restockCepatNonCat(id) {
             const item = masterNonCat.find(i => i.id === id);
             if (!item) return;
-            item.stok += 1; saveMasterNonCat(); syncToGoogleSheets('NON_CAT_RESTOCK', item);
+            item.stok += 1; saveMasterNonCat(); syncToGoogleSheets('STOK_NONCAT_RESTOCK', item);
             renderTabelNonCat(); populatePosNonCatDropdown();
             if (posCategoryMode === 'noncat') { renderPosCatalog(); updatePosVariantInfo(); }
             showToast(`➕ Stok ${item.nama} menjadi ${item.stok} ${item.satuan}`, 'success');
@@ -4495,19 +4776,16 @@ Ongkir: GRATIS' : '');
             document.getElementById('nonCatHargaBeli').value = item.hargaBeli || 0;
             document.getElementById('nonCatHargaJual').value = item.hargaJual || 0;
             document.getElementById('nonCatKet').value = item.ket || '';
-
             document.getElementById('nonCatFormTitle').textContent = '✏️ Edit Stok Barang Non Cat';
-            document.getElementById('btnSimpanNonCat').textContent = '💾 Update Non Cat';
+            document.getElementById('btnSimpanNonCat').textContent = '💾 Update Barang Non Cat';
             document.getElementById('btnSimpanNonCat').classList.add('edit-mode');
             document.getElementById('btnBatalNonCat').classList.add('show');
         }
 
         function batalEditNonCat() {
             editNonCatId = null;
-            document.getElementById('nonCatNama').value = '';
-            document.getElementById('nonCatQty').value = '';
-            document.getElementById('nonCatHargaBeli').value = '';
-            document.getElementById('nonCatHargaJual').value = '';
+            document.getElementById('nonCatNama').value = ''; document.getElementById('nonCatQty').value = '';
+            document.getElementById('nonCatHargaBeli').value = ''; document.getElementById('nonCatHargaJual').value = '';
             document.getElementById('nonCatKet').value = '';
             document.getElementById('nonCatFormTitle').textContent = '🧰 Tambah / Edit Stok Barang Non Cat';
             document.getElementById('btnSimpanNonCat').textContent = '💾 Simpan / Restock Non Cat';
@@ -4520,29 +4798,29 @@ Ongkir: GRATIS' : '');
             masterNonCat = masterNonCat.filter(i => i.id !== id);
             if (editNonCatId === id) batalEditNonCat();
             saveMasterNonCat();
-            if (target) syncToGoogleSheets('HAPUS_NON_CAT', target);
+            if (target) syncToGoogleSheets('HAPUS_STOK_NONCAT', target);
             renderTabelNonCat(); populatePosNonCatDropdown();
             if (posCategoryMode === 'noncat') { renderPosCatalog(); updatePosVariantInfo(); }
-            showToast('🗑️ Barang Non Cat dihapus', 'warning');
+            showToast('🗑️ Barang non cat dihapus', 'warning');
         }
 
         function renderTabelNonCat() {
             const totalJenis = masterNonCat.length;
             const totalUnit = masterNonCat.reduce((s, i) => s + (Number(i.stok) || 0), 0);
-            const stokMenipis = masterNonCat.filter(i => (Number(i.stok) || 0) <= 5).length;
+            const menipis = masterNonCat.filter(i => (Number(i.stok) || 0) <= 5).length;
             const nilaiModal = masterNonCat.reduce((s, i) => s + ((Number(i.stok) || 0) * (Number(i.hargaBeli) || 0)), 0);
 
             document.getElementById('nonCatKpiJenis').textContent = totalJenis;
             document.getElementById('nonCatKpiUnit').textContent = totalUnit;
-            document.getElementById('nonCatKpiMenipis').textContent = stokMenipis;
+            document.getElementById('nonCatKpiMenipis').textContent = menipis;
             document.getElementById('nonCatKpiAset').textContent = rupiah(nilaiModal);
 
             const tbody = document.querySelector('#tabelNonCat tbody');
-            const keyword = (document.getElementById('cariNonCat').value || '').toLowerCase();
-            const filtered = masterNonCat.filter(i => {
-                const statusText = i.stok === 0 ? 'habis' : (i.stok <= 5 ? 'menipis' : 'aman');
-                return i.nama.toLowerCase().includes(keyword) || (i.kategori || '').toLowerCase().includes(keyword) ||
-                       (i.satuan || '').toLowerCase().includes(keyword) || statusText.includes(keyword) || (i.ket || '').toLowerCase().includes(keyword);
+            const kw = (document.getElementById('cariNonCat').value || '').toLowerCase();
+            const filtered = masterNonCat.filter(item => {
+                const stText = item.stok === 0 ? 'habis' : (item.stok <= 5 ? 'menipis' : 'aman');
+                return item.nama.toLowerCase().includes(kw) || (item.kategori || '').toLowerCase().includes(kw) ||
+                       (item.satuan || '').toLowerCase().includes(kw) || stText.includes(kw) || (item.ket || '').toLowerCase().includes(kw);
             });
 
             const isKasir = !(currentUser && (currentUser.role === 'owner' || canRoleUse(currentUser.role, 'modal')));
@@ -4558,14 +4836,14 @@ Ongkir: GRATIS' : '');
             const rowsHtml = filtered.map((item, idx) => {
                 const hb = Number(item.hargaBeli) || 0;
                 const hj = Number(item.hargaJual) || 0;
-                const subModal = item.stok * hb;
-                sumUnit += item.stok; sumModal += subModal;
-                const statusBadge = item.stok === 0 ? '<span class="badge-status badge-habis">Habis</span>' :
+                const sub = item.stok * hb;
+                sumUnit += item.stok; sumModal += sub;
+                const badge = item.stok === 0 ? '<span class="badge-status badge-habis">Habis</span>' :
                     (item.stok <= 5 ? '<span class="badge-status badge-menipis">Menipis</span>' : '<span class="badge-status badge-aman">Aman</span>');
                 const privCells = isKasir ? '' : `
                         <td>${rupiah(hb)}</td>
                         <td>${hj > 0 ? rupiah(hj) : '-'}</td>
-                        <td><strong>${rupiah(subModal)}</strong></td>`;
+                        <td><strong>${rupiah(sub)}</strong></td>`;
                 const actionCell = isKasir ? '' : `
                         <td>
                             <button class="btn-action-sm btn-restock-sm" onclick="restockCepatNonCat('${item.id}')" title="Tambah +1 Stok">+</button>
@@ -4580,7 +4858,7 @@ Ongkir: GRATIS' : '');
                         <td>${escapeHtml(item.satuan || 'Pcs')}</td>
                         <td><strong>${item.stok}</strong></td>
                         ${privCells}
-                        <td>${statusBadge}</td>
+                        <td>${badge}</td>
                         <td style="text-align:left;">${escapeHtml(item.ket || '-')}</td>
                         ${actionCell}
                     </tr>
@@ -4593,140 +4871,168 @@ Ongkir: GRATIS' : '');
             tbody.innerHTML = rowsHtml + totalRowHtml;
         }
 
-        // ===== EKSPOR PDF STOK OPNAME (CAT / NON CAT / SEMUA) =====
+        // ===== EXPORT PDF STOK OPNAME (CAT / NON CAT / SEMUA) =====
         function eksporStokOpnamePDF(mode = 'cat') {
             if (!window.jspdf || !window.jspdf.jsPDF) {
                 showToast('⚠️ Library PDF tidak tersedia saat offline', 'warning');
                 return;
             }
             const { jsPDF } = window.jspdf;
-            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
             const shopName = (safeGetItem('shopName') || 'YUDA e-POS').toUpperCase();
-            const showModal = !!(currentUser && (currentUser.role === 'owner' || canRoleUse(currentUser.role, 'modal')));
             const nowStr = new Date().toLocaleString('id-ID');
+            const showModal = currentUser && (currentUser.role === 'owner' || canRoleUse(currentUser.role, 'modal'));
 
-            let judulLaporan = 'LAPORAN STOK OPNAME PRODUK CAT';
-            let namaFile = `Stok_Opname_Cat_${new Date().toISOString().slice(0, 10)}.pdf`;
+            let titleText = 'LAPORAN STOK OPNAME PRODUK CAT';
+            let filePrefix = 'Stok_Opname_Cat';
             if (mode === 'noncat') {
-                judulLaporan = 'LAPORAN STOK OPNAME BARANG NON CAT';
-                namaFile = `Stok_Opname_NonCat_${new Date().toISOString().slice(0, 10)}.pdf`;
+                titleText = 'LAPORAN STOK OPNAME BARANG NON CAT';
+                filePrefix = 'Stok_Opname_NonCat';
             } else if (mode === 'all') {
-                judulLaporan = 'LAPORAN STOK OPNAME LENGKAP (CAT & NON CAT)';
-                namaFile = `Stok_Opname_Lengkap_${new Date().toISOString().slice(0, 10)}.pdf`;
+                titleText = 'LAPORAN STOK OPNAME GABUNGAN (CAT & NON CAT)';
+                filePrefix = 'Stok_Opname_Semua';
             }
 
-            doc.setFontSize(14);
-            doc.text(shopName, 14, 15);
-            doc.setFontSize(11);
-            doc.text(judulLaporan, 14, 21);
-            doc.setFontSize(9);
-            doc.text(`Dicetak: ${nowStr} | Oleh: ${currentUser ? currentUser.username : 'Sistem'}`, 14, 27);
+            doc.setFontSize(15);
+            doc.setFont(undefined, 'bold');
+            doc.text(`${shopName} — ${titleText}`, 14, 14);
+            doc.setFontSize(9.5);
+            doc.setFont(undefined, 'normal');
+            doc.text(`Dicetak: ${nowStr} | Oleh: ${currentUser ? currentUser.username : 'Sistem'}`, 14, 20);
 
-            let curY = 32;
+            let startY = 26;
 
             if (mode === 'cat' || mode === 'all') {
-                const headCat = showModal
-                    ? [['No', 'Produk Cat', 'Base', 'Warna RM', 'Kemasan', 'Stok', 'Harga Beli', 'Subtotal', 'Status', 'Keterangan']]
-                    : [['No', 'Produk Cat', 'Base', 'Warna RM', 'Kemasan', 'Stok', 'Status', 'Keterangan']];
-
-                let sumQtyCat = 0;
-                let sumSubCat = 0;
-                const bodyCat = masterStok.map((s, i) => {
+                let sumUnitCat = 0, sumModalCat = 0;
+                const catBody = masterStok.map((s, i) => {
                     const qty = Number(s.stok) || 0;
                     const hb = Number(s.hargaBeli) || 0;
                     const sub = qty * hb;
-                    sumQtyCat += qty;
-                    sumSubCat += sub;
-                    const st = qty === 0 ? 'Habis' : (qty <= 5 ? 'Menipis' : 'Aman');
-                    return showModal
-                        ? [i + 1, s.barang, s.base, s.warnaReadyMix || '-', s.packaging, qty, rupiah(hb), rupiah(sub), st, s.ket || '-']
-                        : [i + 1, s.barang, s.base, s.warnaReadyMix || '-', s.packaging, qty, st, s.ket || '-'];
+                    sumUnitCat += qty;
+                    sumModalCat += sub;
+                    const status = qty === 0 ? 'Habis' : (qty <= 5 ? 'Menipis' : 'Aman');
+                    const row = [
+                        i + 1,
+                        s.barang,
+                        s.base,
+                        s.base === 'Ready Mix' ? (s.warnaReadyMix || '-') : '-',
+                        s.packaging,
+                        qty
+                    ];
+                    if (showModal) {
+                        row.push(rupiah(hb), rupiah(sub));
+                    }
+                    row.push(status, s.ket || '-');
+                    return row;
                 });
 
-                if (bodyCat.length > 0) {
-                    bodyCat.push(
-                        showModal
-                            ? ['', 'TOTAL STOK CAT', '', '', '', sumQtyCat, '', rupiah(sumSubCat), '', '']
-                            : ['', 'TOTAL STOK CAT', '', '', '', sumQtyCat, '', '']
-                    );
+                const catHead = ['No', 'Produk Cat', 'Base', 'Warna RM', 'Packaging', 'Sisa Stok'];
+                if (showModal) catHead.push('Harga Modal', 'Subtotal Modal');
+                catHead.push('Status', 'Keterangan');
+
+                if (mode === 'all') {
+                    doc.setFontSize(11);
+                    doc.setFont(undefined, 'bold');
+                    doc.text('A. Stok Produk Cat', 14, startY);
+                    startY += 3;
                 }
 
                 doc.autoTable({
-                    head: headCat,
-                    body: bodyCat.length ? bodyCat : [['-', 'Tidak ada data stok cat', '', '', '', 0, '', '']],
-                    startY: curY,
-                    styles: { fontSize: 7.5, cellPadding: 1.8 },
+                    startY,
+                    head: [catHead],
+                    body: catBody.length ? catBody : [[{ content: 'Belum ada data stok produk cat', colSpan: catHead.length, styles: { halign: 'center' } }]],
+                    styles: { fontSize: 8.5, cellPadding: 2 },
                     headStyles: { fillColor: [37, 99, 235] }
                 });
-                curY = doc.lastAutoTable.finalY + 8;
+
+                doc.setFontSize(9.5);
+                doc.setFont(undefined, 'bold');
+                const summaryCatText = showModal
+                    ? `Total Unit Cat: ${sumUnitCat} | Total Nilai Modal Cat: ${rupiah(sumModalCat)}`
+                    : `Total Unit Cat: ${sumUnitCat}`;
+                doc.text(summaryCatText, 14, doc.lastAutoTable.finalY + 6);
+                startY = doc.lastAutoTable.finalY + 14;
             }
 
             if (mode === 'noncat' || mode === 'all') {
-                if (mode === 'all') {
-                    doc.setFontSize(10);
-                    doc.text('DAFTAR BARANG NON CAT', 14, curY);
-                    curY += 3;
+                if (mode === 'all' && startY > 165) {
+                    doc.addPage();
+                    startY = 16;
                 }
-                const headNon = showModal
-                    ? [['No', 'Nama Barang', 'Kategori', 'Satuan', 'Stok', 'Modal', 'Jual', 'Subtotal', 'Status', 'Keterangan']]
-                    : [['No', 'Nama Barang', 'Kategori', 'Satuan', 'Stok', 'Status', 'Keterangan']];
-
-                let sumQtyNon = 0;
-                let sumSubNon = 0;
-                const bodyNon = masterNonCat.map((item, i) => {
+                let sumUnitNon = 0, sumModalNon = 0;
+                const nonBody = masterNonCat.map((item, i) => {
                     const qty = Number(item.stok) || 0;
                     const hb = Number(item.hargaBeli) || 0;
                     const hj = Number(item.hargaJual) || 0;
                     const sub = qty * hb;
-                    sumQtyNon += qty;
-                    sumSubNon += sub;
-                    const st = qty === 0 ? 'Habis' : (qty <= 5 ? 'Menipis' : 'Aman');
-                    return showModal
-                        ? [i + 1, item.nama, item.kategori || '-', item.satuan || 'Pcs', qty, rupiah(hb), hj > 0 ? rupiah(hj) : '-', rupiah(sub), st, item.ket || '-']
-                        : [i + 1, item.nama, item.kategori || '-', item.satuan || 'Pcs', qty, st, item.ket || '-'];
+                    sumUnitNon += qty;
+                    sumModalNon += sub;
+                    const status = qty === 0 ? 'Habis' : (qty <= 5 ? 'Menipis' : 'Aman');
+                    const row = [
+                        i + 1,
+                        item.nama,
+                        item.kategori || '-',
+                        item.satuan || 'Pcs',
+                        qty
+                    ];
+                    if (showModal) {
+                        row.push(rupiah(hb), hj > 0 ? rupiah(hj) : '-', rupiah(sub));
+                    }
+                    row.push(status, item.ket || '-');
+                    return row;
                 });
 
-                if (bodyNon.length > 0) {
-                    bodyNon.push(
-                        showModal
-                            ? ['', 'TOTAL NON CAT', '', '', sumQtyNon, '', '', rupiah(sumSubNon), '', '']
-                            : ['', 'TOTAL NON CAT', '', '', sumQtyNon, '', '']
-                    );
+                const nonHead = ['No', 'Nama Barang Non Cat', 'Kategori', 'Satuan', 'Sisa Stok'];
+                if (showModal) nonHead.push('Harga Modal', 'Harga Jual', 'Subtotal Modal');
+                nonHead.push('Status', 'Keterangan');
+
+                if (mode === 'all') {
+                    doc.setFontSize(11);
+                    doc.setFont(undefined, 'bold');
+                    doc.text('B. Stok Barang Non Cat', 14, startY);
+                    startY += 3;
                 }
 
                 doc.autoTable({
-                    head: headNon,
-                    body: bodyNon.length ? bodyNon : [['-', 'Tidak ada data barang non cat', '', '', 0, '', '']],
-                    startY: curY,
-                    styles: { fontSize: 7.5, cellPadding: 1.8 },
+                    startY,
+                    head: [nonHead],
+                    body: nonBody.length ? nonBody : [[{ content: 'Belum ada data stok barang non cat', colSpan: nonHead.length, styles: { halign: 'center' } }]],
+                    styles: { fontSize: 8.5, cellPadding: 2 },
                     headStyles: { fillColor: [13, 148, 136] }
                 });
+
+                doc.setFontSize(9.5);
+                doc.setFont(undefined, 'bold');
+                const summaryNonText = showModal
+                    ? `Total Unit Non-Cat: ${sumUnitNon} | Total Nilai Modal Non-Cat: ${rupiah(sumModalNon)}`
+                    : `Total Unit Non-Cat: ${sumUnitNon}`;
+                doc.text(summaryNonText, 14, doc.lastAutoTable.finalY + 6);
             }
 
-            doc.save(namaFile);
-            showToast('✅ PDF Stok Opname berhasil diunduh!', 'success');
+            const today = new Date().toISOString().split('T')[0];
+            doc.save(`${filePrefix}_${today}.pdf`);
+            showToast(`✅ PDF ${titleText} berhasil diunduh!`, 'success');
         }
 
         // ============================================================
-        // ===== MODUL 3: STOK & INPUT TINTA (COLOURANT KL-xxx) =====
+        // ===== MODUL 3: STOK & MUTASI TINTA (COLOURANT) =====
         // ============================================================
-        function populateColourantDropdown() {
+        function populateTintaDropdown() {
             const select = document.getElementById('tintaKode');
             if (!select) return;
-            const currentVal = select.value;
-            select.innerHTML = masterTinta.map(t => `<option value="${t.kode}">${t.kode} — ${escapeHtml(t.nama)} (Stok: ${t.stok})</option>`).join('');
-            if (currentVal && masterTinta.some(t => t.kode === currentVal)) select.value = currentVal;
+            select.innerHTML = masterTinta.map(t => `<option value="${t.kode}">${t.kode} — ${escapeHtml(t.nama)}</option>`).join('');
+            if (!document.getElementById('tintaTanggal').value) document.getElementById('tintaTanggal').value = new Date().toISOString().split('T')[0];
+            onSelectColourant();
         }
 
         function onSelectColourant() {
-            populateColourantDropdown();
-            const kode = document.getElementById('tintaKode').value || 'KL-ALF';
+            const kode = document.getElementById('tintaKode').value;
             const tinta = masterTinta.find(t => t.kode === kode) || masterTinta[0];
             if (!tinta) return;
             document.getElementById('tintaSwatchPreview').style.background = tinta.color || '#0284c7';
             document.getElementById('tintaPreviewTitle').textContent = `${tinta.nama} (${tinta.kode})`;
-            document.getElementById('tintaPreviewStock').textContent = `Sisa Stok Saat Ini: ${tinta.stok} Unit • Harga Satuan Tersimpan: ${rupiah(tinta.harga)}`;
-            if (!document.getElementById('tintaHarga').value && tinta.harga > 0) document.getElementById('tintaHarga').value = tinta.harga;
+            document.getElementById('tintaPreviewStock').textContent = `Sisa Stok Saat Ini: ${tinta.stok} Kaleng/Botol | Harga Satuan: ${rupiah(tinta.harga)}`;
+            if (!document.getElementById('tintaHarga').value) document.getElementById('tintaHarga').value = tinta.harga || 0;
             hitungTotalTinta();
         }
 
@@ -4734,8 +5040,8 @@ Ongkir: GRATIS' : '');
             const jenis = document.getElementById('tintaJenis').value;
             const masukInput = document.getElementById('tintaQtyMasuk');
             const keluarInput = document.getElementById('tintaQtyKeluar');
-            if (jenis === 'masuk') { masukInput.disabled = false; keluarInput.value = 0; keluarInput.disabled = true; masukInput.focus(); }
-            else { keluarInput.disabled = false; masukInput.value = 0; masukInput.disabled = true; keluarInput.focus(); }
+            if (jenis === 'masuk') { masukInput.disabled = false; keluarInput.value = ''; keluarInput.disabled = true; }
+            else { keluarInput.disabled = false; masukInput.value = ''; masukInput.disabled = true; }
             hitungTotalTinta();
         }
 
@@ -4744,8 +5050,8 @@ Ongkir: GRATIS' : '');
             const qtyMasuk = Math.max(0, Number(document.getElementById('tintaQtyMasuk').value) || 0);
             const qtyKeluar = Math.max(0, Number(document.getElementById('tintaQtyKeluar').value) || 0);
             const harga = Math.max(0, Number(document.getElementById('tintaHarga').value) || 0);
-            const qtyAktif = jenis === 'masuk' ? qtyMasuk : qtyKeluar;
-            document.getElementById('tintaTotalNilai').value = rupiah(qtyAktif * harga);
+            const aktifQty = jenis === 'masuk' ? qtyMasuk : qtyKeluar;
+            document.getElementById('tintaTotalNilai').value = rupiah(aktifQty * harga);
         }
 
         function simpanMutasiTinta() {
@@ -4753,123 +5059,132 @@ Ongkir: GRATIS' : '');
             const jenis = document.getElementById('tintaJenis').value;
             const qtyMasuk = Math.max(0, Number(document.getElementById('tintaQtyMasuk').value) || 0);
             const qtyKeluar = Math.max(0, Number(document.getElementById('tintaQtyKeluar').value) || 0);
-            const hargaInput = Number(document.getElementById('tintaHarga').value);
+            const harga = Math.max(0, Number(document.getElementById('tintaHarga').value) || 0);
             const tanggal = document.getElementById('tintaTanggal').value || new Date().toISOString().split('T')[0];
             const catatan = document.getElementById('tintaCatatan').value.trim();
 
             const tinta = masterTinta.find(t => t.kode === kode);
-            if (!tinta) { showToast('⚠️ Kode colourant tidak ditemukan', 'error'); return; }
+            if (!tinta) return;
 
-            const qtyAktif = jenis === 'masuk' ? qtyMasuk : qtyKeluar;
-            if (qtyAktif <= 0) { showToast(`⚠️ Masukkan jumlah tinta ${jenis === 'masuk' ? 'masuk' : 'keluar'} (> 0)!`, 'error'); return; }
-            if (jenis === 'keluar' && qtyKeluar > tinta.stok) { showToast(`⚠️ Stok ${tinta.kode} (${tinta.nama}) tidak cukup! Tersisa ${tinta.stok}.`, 'warning'); return; }
-
-            const hargaFinal = (!isNaN(hargaInput) && hargaInput > 0) ? hargaInput : (tinta.harga || 0);
-            if (hargaFinal > 0) tinta.harga = hargaFinal;
+            if (jenis === 'masuk' && qtyMasuk <= 0) { showToast('⚠️ Masukkan jumlah barang masuk (> 0)!', 'error'); return; }
+            if (jenis === 'keluar' && qtyKeluar <= 0) { showToast('⚠️ Masukkan jumlah barang keluar (> 0)!', 'error'); return; }
+            if (jenis === 'keluar' && qtyKeluar > tinta.stok) { showToast(`⚠️ Stok ${tinta.kode} (${tinta.nama}) tidak cukup! Sisa stok: ${tinta.stok}`, 'warning'); return; }
 
             if (jenis === 'masuk') tinta.stok += qtyMasuk;
             else tinta.stok = Math.max(0, tinta.stok - qtyKeluar);
+            if (harga > 0) tinta.harga = harga;
 
-            const logEntry = {
-                id: 'TNT-' + Date.now(), tanggal, kode: tinta.kode, nama: tinta.nama,
+            const efektifHarga = harga > 0 ? harga : (tinta.harga || 0);
+            const aktifQty = jenis === 'masuk' ? qtyMasuk : qtyKeluar;
+
+            const mutasiBaru = {
+                id: 'TNT-' + Date.now(), tanggal, kode: tinta.kode, nama: tinta.nama, color: tinta.color,
                 jenis, qtyMasuk: jenis === 'masuk' ? qtyMasuk : 0, qtyKeluar: jenis === 'keluar' ? qtyKeluar : 0,
-                harga: hargaFinal, totalNilai: qtyAktif * hargaFinal, catatan: catatan || (jenis === 'masuk' ? 'Restock Colourant' : 'Pemakaian Mesin Tinting')
+                harga: efektifHarga, totalNilai: aktifQty * efektifHarga, catatan
             };
 
-            tintaLog.unshift(logEntry);
+            tintaLog.unshift(mutasiBaru);
             saveMasterTinta(); saveTintaLog();
-            syncToGoogleSheets('MUTASI_TINTA', { log: logEntry, masterItem: tinta });
+            syncToGoogleSheets('MUTASI_TINTA', { mutasi: mutasiBaru, stokTinta: tinta });
 
-            document.getElementById('tintaQtyMasuk').value = '';
-            document.getElementById('tintaQtyKeluar').value = '';
-            document.getElementById('tintaCatatan').value = '';
+            document.getElementById('tintaQtyMasuk').value = ''; document.getElementById('tintaQtyKeluar').value = '';
+            document.getElementById('tintaCatatan').value = ''; hitungTotalTinta();
             onSelectColourant(); renderTabelRekapTinta(); renderTabelMutasiTinta();
-            showToast(`✅ Mutasi ${tinta.kode} (${jenis === 'masuk' ? '+' + qtyMasuk : '-' + qtyKeluar}) disimpan!`, 'success');
+            showToast(`✅ Mutasi ${jenis === 'masuk' ? 'Masuk' : 'Keluar'} ${tinta.kode} tersimpan!`, 'success');
         }
 
         function hapusMutasiTinta(id) {
-            const idx = tintaLog.findIndex(l => l.id === id);
+            const idx = tintaLog.findIndex(m => m.id === id);
             if (idx === -1) return;
-            const entry = tintaLog[idx];
-            const tinta = masterTinta.find(t => t.kode === entry.kode);
+            const m = tintaLog[idx];
+            const tinta = masterTinta.find(t => t.kode === m.kode);
             if (tinta) {
-                if (entry.jenis === 'masuk') tinta.stok = Math.max(0, tinta.stok - entry.qtyMasuk);
-                else tinta.stok += entry.qtyKeluar;
+                if (m.jenis === 'masuk') tinta.stok = Math.max(0, tinta.stok - (Number(m.qtyMasuk) || 0));
+                else tinta.stok += (Number(m.qtyKeluar) || 0);
                 saveMasterTinta();
             }
             tintaLog.splice(idx, 1); saveTintaLog();
-            syncToGoogleSheets('HAPUS_MUTASI_TINTA', entry);
+            syncToGoogleSheets('HAPUS_MUTASI_TINTA', { mutasi: m, stokTinta: tinta || null });
             onSelectColourant(); renderTabelRekapTinta(); renderTabelMutasiTinta();
             showToast('🗑️ Riwayat mutasi tinta dihapus & stok disesuaikan', 'warning');
         }
 
         function renderTabelRekapTinta() {
-            const totalMasukAll = tintaLog.reduce((s, l) => s + (Number(l.qtyMasuk) || 0), 0);
-            const totalKeluarAll = tintaLog.reduce((s, l) => s + (Number(l.qtyKeluar) || 0), 0);
-            const sisaAll = masterTinta.reduce((s, t) => s + (Number(t.stok) || 0), 0);
-            const nilaiAsetAll = masterTinta.reduce((s, t) => s + ((Number(t.stok) || 0) * (Number(t.harga) || 0)), 0);
+            const totalMasuk = tintaLog.reduce((s, m) => s + (Number(m.qtyMasuk) || 0), 0);
+            const totalKeluar = tintaLog.reduce((s, m) => s + (Number(m.qtyKeluar) || 0), 0);
+            const sisaStok = masterTinta.reduce((s, t) => s + (Number(t.stok) || 0), 0);
+            const nilaiAset = masterTinta.reduce((s, t) => s + ((Number(t.stok) || 0) * (Number(t.harga) || 0)), 0);
 
-            document.getElementById('tintaKpiMasuk').textContent = totalMasukAll;
-            document.getElementById('tintaKpiKeluar').textContent = totalKeluarAll;
-            document.getElementById('tintaKpiSisa').textContent = sisaAll;
-            document.getElementById('tintaKpiNilai').textContent = rupiah(nilaiAsetAll);
+            document.getElementById('tintaKpiMasuk').textContent = totalMasuk;
+            document.getElementById('tintaKpiKeluar').textContent = totalKeluar;
+            document.getElementById('tintaKpiSisa').textContent = sisaStok;
+            document.getElementById('tintaKpiNilai').textContent = rupiah(nilaiAset);
 
             const tbody = document.querySelector('#tabelRekapTinta tbody');
-            let sumM = 0, sumK = 0, sumS = 0, sumN = 0;
+            let sumMasuk = 0, sumKeluar = 0, sumSisa = 0, sumNilai = 0;
 
             const rowsHtml = masterTinta.map((t, idx) => {
-                const masukKode = tintaLog.filter(l => l.kode === t.kode).reduce((s, l) => s + (Number(l.qtyMasuk) || 0), 0);
-                const keluarKode = tintaLog.filter(l => l.kode === t.kode).reduce((s, l) => s + (Number(l.qtyKeluar) || 0), 0);
-                const nilaiKode = (Number(t.stok) || 0) * (Number(t.harga) || 0);
-                sumM += masukKode; sumK += keluarKode; sumS += t.stok; sumN += nilaiKode;
-                const badge = t.stok === 0 ? '<span class="badge-status badge-habis">Habis</span>' :
+                const mKode = tintaLog.filter(m => m.kode === t.kode);
+                const tMasuk = mKode.reduce((s, m) => s + (Number(m.qtyMasuk) || 0), 0);
+                const tKeluar = mKode.reduce((s, m) => s + (Number(m.qtyKeluar) || 0), 0);
+                const tNilai = (Number(t.stok) || 0) * (Number(t.harga) || 0);
+                sumMasuk += tMasuk; sumKeluar += tKeluar; sumSisa += (Number(t.stok) || 0); sumNilai += tNilai;
+
+                const statusBadge = t.stok === 0 ? '<span class="badge-status badge-habis">Habis</span>' :
                     (t.stok <= 3 ? '<span class="badge-status badge-menipis">Menipis</span>' : '<span class="badge-status badge-aman">Aman</span>');
                 return `
                     <tr>
                         <td>${idx + 1}</td>
-                        <td><strong>${t.kode}</strong></td>
+                        <td><strong>${escapeHtml(t.kode)}</strong></td>
                         <td style="text-align:left;"><span class="barang-label"><span class="barang-color" style="background:${t.color};"></span>${escapeHtml(t.nama)}</span></td>
-                        <td>${rupiah(t.harga)}</td>
-                        <td style="color:var(--success); font-weight:700;">+${masukKode}</td>
-                        <td style="color:var(--warning); font-weight:700;">-${keluarKode}</td>
+                        <td>${rupiah(t.harga || 0)}</td>
+                        <td style="color:var(--success); font-weight:700;">+${tMasuk}</td>
+                        <td style="color:var(--warning); font-weight:700;">-${tKeluar}</td>
                         <td><strong>${t.stok}</strong></td>
-                        <td><strong>${rupiah(nilaiKode)}</strong></td>
-                        <td>${badge}</td>
+                        <td><strong>${rupiah(tNilai)}</strong></td>
+                        <td>${statusBadge}</td>
                     </tr>
                 `;
             }).join('');
 
-            tbody.innerHTML = rowsHtml + `<tr class="total-row"><td colspan="4">TOTAL 15 COLOURANT</td><td>+${sumM}</td><td>-${sumK}</td><td>${sumS}</td><td>${rupiah(sumN)}</td><td></td></tr>`;
+            tbody.innerHTML = rowsHtml + `
+                <tr class="total-row">
+                    <td colspan="4">TOTAL 15 COLOURANT</td>
+                    <td>+${sumMasuk}</td><td>-${sumKeluar}</td><td>${sumSisa}</td><td>${rupiah(sumNilai)}</td><td></td>
+                </tr>
+            `;
         }
 
         function renderTabelMutasiTinta() {
             const tbody = document.querySelector('#tabelMutasiTinta tbody');
             const jenisFilter = document.getElementById('filterJenisTinta').value;
-            const keyword = (document.getElementById('cariMutasiTinta').value || '').toLowerCase();
+            const kw = (document.getElementById('cariMutasiTinta').value || '').toLowerCase();
 
-            const filtered = tintaLog.filter(l => {
-                const matchJenis = jenisFilter === 'all' || l.jenis === jenisFilter;
-                const matchKw = !keyword || l.kode.toLowerCase().includes(keyword) || l.nama.toLowerCase().includes(keyword) || (l.catatan || '').toLowerCase().includes(keyword);
-                return matchJenis && matchKw;
+            const filtered = tintaLog.filter(m => {
+                if (jenisFilter !== 'all' && m.jenis !== jenisFilter) return false;
+                return m.kode.toLowerCase().includes(kw) || m.nama.toLowerCase().includes(kw) || (m.catatan || '').toLowerCase().includes(kw) || m.tanggal.includes(kw);
             });
 
-            if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="11" style="padding:18px; color:var(--text-muted);">Belum ada catatan mutasi tinta.</td></tr>`; return; }
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="11" style="padding:18px; color:var(--text-muted);">Belum ada riwayat mutasi tinta.</td></tr>';
+                return;
+            }
 
-            tbody.innerHTML = filtered.map((l, idx) => {
-                const badge = l.jenis === 'masuk' ? '<span class="badge-status badge-masuk">Masuk</span>' : '<span class="badge-status badge-keluar">Keluar</span>';
+            tbody.innerHTML = filtered.map((m, idx) => {
+                const badge = m.jenis === 'masuk' ? '<span class="badge-status badge-masuk">Masuk</span>' : '<span class="badge-status badge-keluar">Keluar</span>';
                 return `
                     <tr>
                         <td>${idx + 1}</td>
-                        <td>${escapeHtml(l.tanggal)}</td>
-                        <td><strong>${escapeHtml(l.kode)}</strong></td>
-                        <td style="text-align:left;">${escapeHtml(l.nama)}</td>
+                        <td>${escapeHtml(m.tanggal)}</td>
+                        <td><strong>${escapeHtml(m.kode)}</strong></td>
+                        <td style="text-align:left;"><span class="barang-label"><span class="barang-color" style="background:${m.color || '#0284c7'};"></span>${escapeHtml(m.nama)}</span></td>
                         <td>${badge}</td>
-                        <td style="color:var(--success); font-weight:700;">${l.qtyMasuk > 0 ? '+' + l.qtyMasuk : '-'}</td>
-                        <td style="color:var(--warning); font-weight:700;">${l.qtyKeluar > 0 ? '-' + l.qtyKeluar : '-'}</td>
-                        <td>${rupiah(l.harga)}</td>
-                        <td><strong>${rupiah(l.totalNilai)}</strong></td>
-                        <td style="text-align:left;">${escapeHtml(l.catatan || '-')}</td>
-                        <td><button class="btn-action-sm btn-hapus" onclick="hapusMutasiTinta('${l.id}')" title="Hapus Mutasi">🗑️</button></td>
+                        <td style="color:var(--success); font-weight:700;">${m.qtyMasuk > 0 ? '+' + m.qtyMasuk : '-'}</td>
+                        <td style="color:var(--warning); font-weight:700;">${m.qtyKeluar > 0 ? '-' + m.qtyKeluar : '-'}</td>
+                        <td>${rupiah(m.harga)}</td>
+                        <td><strong>${rupiah(m.totalNilai)}</strong></td>
+                        <td style="text-align:left;">${escapeHtml(m.catatan || '-')}</td>
+                        <td><button class="btn-action-sm btn-hapus" onclick="hapusMutasiTinta('${m.id}')" title="Hapus">🗑️</button></td>
                     </tr>
                 `;
             }).join('');
@@ -4878,33 +5193,427 @@ Ongkir: GRATIS' : '');
         function eksporTintaExcel() {
             if (typeof XLSX === 'undefined') { showToast('⚠️ Library Excel tidak tersedia saat offline', 'warning'); return; }
             const wb = XLSX.utils.book_new();
-            const rekapRows = masterTinta.map((t, i) => ({
-                'No': i + 1, 'Kode': t.kode, 'Nama Colourant': t.nama, 'Harga Satuan': t.harga,
-                'Sisa Stok': t.stok, 'Total Nilai Stok': t.stok * t.harga
+            const rekapData = masterTinta.map((t, i) => {
+                const mKode = tintaLog.filter(m => m.kode === t.kode);
+                const masuk = mKode.reduce((s, m) => s + (Number(m.qtyMasuk) || 0), 0);
+                const keluar = mKode.reduce((s, m) => s + (Number(m.qtyKeluar) || 0), 0);
+                return { 'No': i + 1, 'Kode': t.kode, 'Nama Colourant': t.nama, 'Harga Satuan': t.harga || 0, 'Total Masuk': masuk, 'Total Keluar': keluar, 'Sisa Stok': t.stok, 'Total Nilai': (t.stok || 0) * (t.harga || 0) };
+            });
+            const mutasiData = tintaLog.map((m, i) => ({
+                'No': i + 1, 'Tanggal': m.tanggal, 'Kode': m.kode, 'Nama Colourant': m.nama, 'Jenis': m.jenis === 'masuk' ? 'Masuk' : 'Keluar',
+                'Masuk': m.qtyMasuk || 0, 'Keluar': m.qtyKeluar || 0, 'Harga Satuan': m.harga || 0, 'Total Nilai': m.totalNilai || 0, 'Catatan': m.catatan || ''
             }));
-            const logRows = tintaLog.map((l, i) => ({
-                'No': i + 1, 'Tanggal': l.tanggal, 'Kode': l.kode, 'Nama Colourant': l.nama,
-                'Jenis': l.jenis === 'masuk' ? 'Masuk' : 'Keluar', 'Masuk': l.qtyMasuk,
-                'Keluar': l.qtyKeluar, 'Harga Satuan': l.harga, 'Total Nilai': l.totalNilai, 'Catatan': l.catatan || ''
-            }));
-            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rekapRows), 'Rekap Stok Tinta');
-            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(logRows.length ? logRows : [{ 'No': 1, 'Tanggal': '', 'Kode': '', 'Nama Colourant': '', 'Jenis': '', 'Masuk': 0, 'Keluar': 0, 'Harga Satuan': 0, 'Total Nilai': 0, 'Catatan': '' }]), 'Riwayat Mutasi Tinta');
-            XLSX.writeFile(wb, `Stok_Colourant_Tinta_${new Date().toISOString().slice(0, 10)}.xlsx`);
-            showToast('✅ Laporan Excel Stok & Mutasi Tinta berhasil diunduh!', 'success');
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rekapData), 'Rekap Stok Tinta');
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(mutasiData.length ? mutasiData : [{ 'No': '', 'Tanggal': '', 'Kode': '', 'Nama Colourant': '', 'Jenis': '', 'Masuk': 0, 'Keluar': 0, 'Harga Satuan': 0, 'Total Nilai': 0, 'Catatan': '' }]), 'Riwayat Mutasi Tinta');
+            XLSX.writeFile(wb, `Stok_Tinta_Colourant_${new Date().toISOString().split('T')[0]}.xlsx`);
+            showToast('✅ File Excel Stok & Mutasi Tinta berhasil diunduh!', 'success');
         }
 
         // ============================================================
-        // ===== MODUL 4: DETAIL PENJUALAN & LAPORAN =====
+        // ===== MODUL TAGIHAN DISTRIBUTOR & UPLOAD NOTA DRIVE =====
+        // ============================================================
+        let pendingNotaUpload = null;
+
+        function initTagihanDefaults() {
+            const tglEl = document.getElementById('tghTanggalMasuk');
+            if (tglEl && !tglEl.value) tglEl.value = new Date().toISOString().split('T')[0];
+            populateTagihanDatalist();
+            onTghKategoriChange();
+            onTghStatusBayarChange();
+        }
+
+        function populateTagihanDatalist() {
+            const dl = document.getElementById('listBarangTagihan');
+            if (!dl) return;
+            const kat = document.getElementById('tghKategori').value;
+            let names = [];
+            if (kat === 'Produk Cat') names = getAllPaintProductNames();
+            else if (kat === 'Barang Non Cat') names = masterNonCat.map(i => i.nama);
+            else if (kat === 'Tinta Colourant') names = masterTinta.map(t => `${t.kode} - ${t.nama}`);
+            dl.innerHTML = Array.from(new Set(names)).map(n => `<option value="${escapeHtml(n)}">`).join('');
+        }
+
+        function onTghKategoriChange() {
+            const kat = document.getElementById('tghKategori').value;
+            const extraCat = document.getElementById('tghExtraStokCatWrap');
+            if (extraCat) extraCat.style.display = kat === 'Produk Cat' ? 'grid' : 'none';
+            populateTagihanDatalist();
+        }
+
+        function onTghStatusBayarChange() {
+            const st = document.getElementById('tghStatusBayar').value;
+            const lunasWrap = document.getElementById('tghTanggalLunasWrap');
+            const lunasInput = document.getElementById('tghTanggalLunas');
+            if (st === 'Lunas') {
+                lunasWrap.style.display = 'block';
+                if (!lunasInput.value) lunasInput.value = new Date().toISOString().split('T')[0];
+            } else {
+                lunasWrap.style.display = 'none';
+            }
+        }
+
+        function hitungTotalTagihan(source) {
+            const qty = Math.max(0, Number(document.getElementById('tghJumlah').value) || 0);
+            const harga = Math.max(0, Number(document.getElementById('tghHargaSatuan').value) || 0);
+            const total = Math.max(0, Number(document.getElementById('tghTotalTagihan').value) || 0);
+            if (source === 'qty' || source === 'harga') {
+                document.getElementById('tghTotalTagihan').value = Math.round(qty * harga);
+            } else if (source === 'total' && qty > 0) {
+                document.getElementById('tghHargaSatuan').value = Math.round(total / qty);
+            }
+        }
+
+        function onTghFileSelected(event) {
+            const file = event.target.files && event.target.files[0];
+            const infoEl = document.getElementById('tghFileInfo');
+            if (!file) {
+                pendingNotaUpload = null;
+                infoEl.textContent = 'Belum ada file nota dipilih (opsional, maks. disarankan 4 MB)';
+                return;
+            }
+            if (file.size > 4 * 1024 * 1024) {
+                showToast('⚠️ Ukuran file melebihi 4 MB! Kompres foto atau pilih file lebih kecil.', 'warning');
+                event.target.value = '';
+                pendingNotaUpload = null;
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const resultStr = String(reader.result || '');
+                const base64Data = resultStr.includes(',') ? resultStr.split(',')[1] : resultStr;
+                pendingNotaUpload = {
+                    fileName: file.name,
+                    mimeType: file.type || 'application/octet-stream',
+                    base64Data
+                };
+                infoEl.textContent = `✅ Siap diupload ke Google Drive: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function simpanTagihanDistributor() {
+            const tanggalMasuk = document.getElementById('tghTanggalMasuk').value || new Date().toISOString().split('T')[0];
+            const noFaktur = document.getElementById('tghNoFaktur').value.trim();
+            const distributor = document.getElementById('tghDistributor').value.trim();
+            const kategori = document.getElementById('tghKategori').value;
+            const namaBarang = document.getElementById('tghNamaBarang').value.trim();
+            const satuan = document.getElementById('tghSatuan').value.trim() || 'Pcs';
+            const jumlah = Math.max(0, Number(document.getElementById('tghJumlah').value) || 0);
+            let hargaSatuan = Math.max(0, Number(document.getElementById('tghHargaSatuan').value) || 0);
+            let totalTagihan = Math.max(0, Number(document.getElementById('tghTotalTagihan').value) || 0);
+            const statusBayar = document.getElementById('tghStatusBayar').value;
+            const jatuhTempo = document.getElementById('tghJatuhTempo').value || '';
+            const tanggalLunas = statusBayar === 'Lunas' ? (document.getElementById('tghTanggalLunas').value || tanggalMasuk) : '';
+            const autoTambahStok = document.getElementById('tghAutoTambahStok').checked;
+            const baseCat = document.getElementById('tghBaseCat').value;
+            const warnaReadyMix = document.getElementById('tghWarnaReadyMix').value.trim();
+
+            if (!noFaktur || !distributor || !namaBarang || jumlah <= 0) {
+                showToast('⚠️ Lengkapi No. Faktur, Distributor, Nama Barang, & Jumlah (> 0)!', 'error');
+                return;
+            }
+            if (hargaSatuan <= 0 && totalTagihan > 0 && jumlah > 0) hargaSatuan = Math.round(totalTagihan / jumlah);
+            if (totalTagihan <= 0 && hargaSatuan > 0 && jumlah > 0) totalTagihan = Math.round(hargaSatuan * jumlah);
+
+            const record = {
+                id: 'TGH-' + Date.now(),
+                tanggalMasuk, noFaktur, distributor, namaBarang, kategori,
+                jumlah, satuan, hargaSatuan, totalTagihan,
+                statusBayar, jatuhTempo, tanggalLunas,
+                linkNota: '', fileNotaName: pendingNotaUpload ? pendingNotaUpload.fileName : ''
+            };
+
+            if (autoTambahStok && jumlah > 0) {
+                if (kategori === 'Produk Cat') {
+                    const wRm = baseCat === 'Ready Mix' ? warnaReadyMix : '';
+                    const existing = findStokItem(namaBarang, baseCat, satuan, wRm);
+                    if (existing) {
+                        existing.stok += jumlah;
+                        if (hargaSatuan > 0) existing.hargaBeli = hargaSatuan;
+                        existing.subtotalBeli = existing.stok * (Number(existing.hargaBeli) || 0);
+                        if (!existing.ket) existing.ket = `Faktur ${noFaktur} (${distributor})`;
+                    } else {
+                        masterStok.push({
+                            id: 'STK-TGH-' + Date.now(),
+                            barang: namaBarang, base: baseCat, warnaReadyMix: wRm, packaging: satuan,
+                            stok: jumlah, hargaBeli: hargaSatuan, subtotalBeli: jumlah * hargaSatuan,
+                            ket: `Faktur ${noFaktur} (${distributor})`
+                        });
+                    }
+                    saveMasterStok();
+                } else if (kategori === 'Barang Non Cat') {
+                    const existingNon = masterNonCat.find(i => i.nama.toLowerCase() === namaBarang.toLowerCase() && i.satuan.toLowerCase() === satuan.toLowerCase());
+                    if (existingNon) {
+                        existingNon.stok += jumlah;
+                        if (hargaSatuan > 0) existingNon.hargaBeli = hargaSatuan;
+                        if (!existingNon.ket) existingNon.ket = `Faktur ${noFaktur} (${distributor})`;
+                    } else {
+                        masterNonCat.push({
+                            id: 'NC-TGH-' + Date.now(),
+                            nama: namaBarang, kategori: 'Lainnya', satuan,
+                            stok: jumlah, hargaBeli: hargaSatuan, hargaJual: 0,
+                            ket: `Faktur ${noFaktur} (${distributor})`
+                        });
+                    }
+                    saveMasterNonCat();
+                } else if (kategori === 'Tinta Colourant') {
+                    const kodeMatch = namaBarang.split('-')[0] ? namaBarang.split(' ')[0].trim() : '';
+                    const tObj = masterTinta.find(t => t.kode.toLowerCase() === kodeMatch.toLowerCase() || namaBarang.toLowerCase().includes(t.kode.toLowerCase()));
+                    if (tObj) {
+                        tObj.stok += jumlah;
+                        if (hargaSatuan > 0) tObj.harga = hargaSatuan;
+                        saveMasterTinta();
+                        tintaLog.unshift({
+                            id: 'TNT-TGH-' + Date.now(), tanggal: tanggalMasuk, kode: tObj.kode, nama: tObj.nama, color: tObj.color,
+                            jenis: 'masuk', qtyMasuk: jumlah, qtyKeluar: 0, harga: hargaSatuan || tObj.harga || 0,
+                            totalNilai: jumlah * (hargaSatuan || tObj.harga || 0), catatan: `Faktur ${noFaktur} (${distributor})`
+                        });
+                        saveTintaLog();
+                    }
+                }
+            }
+
+            const url = (safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim();
+            if (url) {
+                try {
+                    setCloudStatus('syncing', 'Uploading...');
+                    showToast('☁️ Mengirim tagihan & mengupload bukti nota ke Google Drive...', 'info');
+                    const resp = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'SIMPAN_TAGIHAN_DISTRIBUTOR',
+                            user: currentUser ? currentUser.username : 'Owner',
+                            role: currentUser ? currentUser.role : 'owner',
+                            data: record,
+                            notaFile: pendingNotaUpload
+                        })
+                    });
+                    const resJson = await resp.json();
+                    if (resJson && resJson.status === 'ok') {
+                        if (resJson.linkNota) record.linkNota = resJson.linkNota;
+                        if (resJson.id) record.id = resJson.id;
+                        setCloudStatus('connected', 'Cloud Synced');
+                        showToast('✅ Tagihan tersimpan ke Google Sheets & bukti nota masuk Google Drive!', 'success');
+                    } else {
+                        setCloudStatus('', 'Sync Pending');
+                        showToast('⚠️ Tagihan tersimpan lokal, respons cloud: ' + (resJson && resJson.message ? resJson.message : 'cek script'), 'warning');
+                    }
+                } catch (err) {
+                    setCloudStatus('', 'Offline / Error');
+                    showToast('⚠️ Tersimpan lokal. Pastikan Web App Google Apps Script sudah di-deploy ulang (New Version).', 'warning');
+                }
+            } else {
+                showToast('✅ Tagihan distributor tersimpan di penyimpanan lokal!', 'success');
+            }
+
+            tagihanLog.unshift(record);
+            saveTagihanLog();
+
+            document.getElementById('tghNoFaktur').value = '';
+            document.getElementById('tghNamaBarang').value = '';
+            document.getElementById('tghJumlah').value = '';
+            document.getElementById('tghHargaSatuan').value = '';
+            document.getElementById('tghTotalTagihan').value = '';
+            document.getElementById('tghFileNota').value = '';
+            document.getElementById('tghFileInfo').textContent = 'Belum ada file nota dipilih (opsional, maks. disarankan 4 MB)';
+            pendingNotaUpload = null;
+
+            renderTabelTagihan();
+        }
+
+        async function tandaiLunasTagihan(id) {
+            const idx = tagihanLog.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            const todayStr = new Date().toISOString().split('T')[0];
+            tagihanLog[idx].statusBayar = 'Lunas';
+            tagihanLog[idx].tanggalLunas = todayStr;
+            saveTagihanLog();
+            renderTabelTagihan();
+            showToast(`✅ Faktur ${tagihanLog[idx].noFaktur || ''} ditandai LUNAS!`, 'success');
+
+            const url = (safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim();
+            if (url) {
+                try {
+                    await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'UPDATE_STATUS_TAGIHAN',
+                            data: { id: tagihanLog[idx].id, noFaktur: tagihanLog[idx].noFaktur, statusBayar: 'Lunas', tanggalLunas: todayStr }
+                        })
+                    });
+                } catch (e) {}
+            }
+        }
+
+        async function hapusTagihanDistributor(id) {
+            const target = tagihanLog.find(t => t.id === id);
+            if (!target) return;
+            if (!confirm(`Hapus data tagihan faktur ${target.noFaktur || target.namaBarang}?`)) return;
+            tagihanLog = tagihanLog.filter(t => t.id !== id);
+            saveTagihanLog();
+            renderTabelTagihan();
+            showToast('🗑️ Data tagihan dihapus', 'warning');
+
+            const url = (safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim();
+            if (url) {
+                try {
+                    await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'HAPUS_TAGIHAN_DISTRIBUTOR', data: { id: target.id, noFaktur: target.noFaktur } })
+                    });
+                } catch (e) {}
+            }
+        }
+
+        function renderTabelTagihan() {
+            const totalFaktur = tagihanLog.length;
+            const belumLunasNom = tagihanLog
+                .filter(t => (t.statusBayar || 'Belum Lunas') !== 'Lunas')
+                .reduce((s, t) => s + (parseNumClient(t.totalTagihan) || 0), 0);
+            const lunasNom = tagihanLog
+                .filter(t => (t.statusBayar || '') === 'Lunas')
+                .reduce((s, t) => s + (parseNumClient(t.totalTagihan) || 0), 0);
+            const semuaNom = tagihanLog.reduce((s, t) => s + (parseNumClient(t.totalTagihan) || 0), 0);
+
+            document.getElementById('tghKpiTotalFaktur').textContent = totalFaktur;
+            document.getElementById('tghKpiBelumLunas').textContent = rupiah(belumLunasNom);
+            document.getElementById('tghKpiLunas').textContent = rupiah(lunasNom);
+            document.getElementById('tghKpiSemua').textContent = rupiah(semuaNom);
+
+            const tbody = document.querySelector('#tabelTagihan tbody');
+            if (!tbody) return;
+            const statusFilter = document.getElementById('filterStatusTagihan').value;
+            const kw = (document.getElementById('cariTagihan').value || '').toLowerCase();
+
+            const filtered = tagihanLog.filter(t => {
+                const st = t.statusBayar || 'Belum Lunas';
+                if (statusFilter !== 'all' && st !== statusFilter) return false;
+                return (t.noFaktur || '').toLowerCase().includes(kw) ||
+                       (t.distributor || '').toLowerCase().includes(kw) ||
+                       (t.namaBarang || '').toLowerCase().includes(kw) ||
+                       (t.kategori || '').toLowerCase().includes(kw) ||
+                       st.toLowerCase().includes(kw) ||
+                       (t.tanggalMasuk || '').includes(kw);
+            });
+
+            document.getElementById('totalFakturBadge').textContent = `${filtered.length} Faktur`;
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="13" style="padding:18px; color:var(--text-muted);">Belum ada data tagihan distributor.</td></tr>';
+                return;
+            }
+
+            let sumFiltered = 0;
+            const rowsHtml = filtered.map((t, idx) => {
+                const nom = parseNumClient(t.totalTagihan) || 0;
+                sumFiltered += nom;
+                const isLunas = (t.statusBayar || '') === 'Lunas';
+                const statusBadge = isLunas
+                    ? '<span class="badge-status badge-aman">Lunas</span>'
+                    : '<span class="badge-status badge-menipis">Belum Lunas</span>';
+                const infoTanggal = isLunas
+                    ? `Lunas: ${escapeHtml(t.tanggalLunas || '-')}`
+                    : `Tempo: ${escapeHtml(t.jatuhTempo || '-')}`;
+                const notaLinkHtml = t.linkNota
+                    ? `<a href="${escapeHtml(t.linkNota)}" target="_blank" rel="noopener" class="btn-action-sm btn-edit-data" style="text-decoration:none; display:inline-block;">🔗 Lihat Nota</a>`
+                    : `<span style="font-size:11px; color:var(--text-muted);">${t.fileNotaName ? escapeHtml(t.fileNotaName) : '-'}</span>`;
+                const btnLunas = !isLunas
+                    ? `<button class="btn-action-sm btn-restock-sm" onclick="tandaiLunasTagihan('${t.id}')" title="Tandai Lunas">✅ Lunas</button>`
+                    : '';
+
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${escapeHtml(t.tanggalMasuk || '-')}</td>
+                        <td><strong>${escapeHtml(t.noFaktur || '-')}</strong></td>
+                        <td style="text-align:left;">${escapeHtml(t.distributor || '-')}</td>
+                        <td style="text-align:left;"><strong>${escapeHtml(t.namaBarang || '-')}</strong></td>
+                        <td>${escapeHtml(t.kategori || '-')}</td>
+                        <td>${t.jumlah || 0} ${escapeHtml(t.satuan || '')}</td>
+                        <td>${rupiah(t.hargaSatuan || 0)}</td>
+                        <td><strong>${rupiah(nom)}</strong></td>
+                        <td>${statusBadge}</td>
+                        <td>${infoTanggal}</td>
+                        <td>${notaLinkHtml}</td>
+                        <td>${btnLunas}<button class="btn-action-sm btn-hapus" onclick="hapusTagihanDistributor('${t.id}')" title="Hapus">🗑️</button></td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = rowsHtml + `
+                <tr class="total-row">
+                    <td colspan="8">TOTAL (${filtered.length} FAKTUR)</td>
+                    <td>${rupiah(sumFiltered)}</td>
+                    <td colspan="4"></td>
+                </tr>
+            `;
+        }
+
+        function eksporTagihanExcel() {
+            if (typeof XLSX === 'undefined') { showToast('⚠️ Library Excel tidak tersedia saat offline', 'warning'); return; }
+            const rows = tagihanLog.map((t, i) => ({
+                'No': i + 1,
+                'Tanggal Masuk': t.tanggalMasuk || '',
+                'No. Nota / Faktur': t.noFaktur || '',
+                'Distributor': t.distributor || '',
+                'Nama Barang': t.namaBarang || '',
+                'Kategori': t.kategori || '',
+                'Jumlah': Number(t.jumlah) || 0,
+                'Satuan': t.satuan || '',
+                'Harga Satuan': Number(t.hargaSatuan) || 0,
+                'Total Tagihan': Number(t.totalTagihan) || 0,
+                'Status Bayar': t.statusBayar || 'Belum Lunas',
+                'Jatuh Tempo': t.jatuhTempo || '',
+                'Tanggal Lunas': t.tanggalLunas || '',
+                'Link Bukti Nota': t.linkNota || ''
+            }));
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'No': '', 'Tanggal Masuk': '', 'No. Nota / Faktur': '', 'Distributor': '', 'Nama Barang': '', 'Kategori': '', 'Jumlah': 0, 'Satuan': '', 'Harga Satuan': 0, 'Total Tagihan': 0, 'Status Bayar': 'Belum Lunas', 'Jatuh Tempo': '', 'Tanggal Lunas': '', 'Link Bukti Nota': '' }]), 'Tagihan Distributor');
+            XLSX.writeFile(wb, `Tagihan_Distributor_${new Date().toISOString().split('T')[0]}.xlsx`);
+            showToast('✅ File Excel Tagihan Distributor berhasil diunduh!', 'success');
+        }
+
+        function eksporTagihanPDF() {
+            if (!window.jspdf || !window.jspdf.jsPDF) { showToast('⚠️ Library PDF tidak tersedia saat offline', 'warning'); return; }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            const shopName = (safeGetItem('shopName') || 'YUDA e-POS').toUpperCase();
+            doc.setFontSize(14);
+            doc.text(`${shopName} — LAPORAN TAGIHAN DISTRIBUTOR`, 14, 14);
+            doc.setFontSize(9);
+            doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 20);
+
+            const body = tagihanLog.map((t, i) => [
+                i + 1, t.tanggalMasuk || '-', t.noFaktur || '-', t.distributor || '-',
+                t.namaBarang || '-', `${t.jumlah || 0} ${t.satuan || ''}`,
+                rupiah(t.hargaSatuan || 0), rupiah(t.totalTagihan || 0),
+                t.statusBayar || 'Belum Lunas', (t.statusBayar === 'Lunas' ? (t.tanggalLunas || '-') : (t.jatuhTempo || '-'))
+            ]);
+
+            doc.autoTable({
+                startY: 25,
+                head: [['No', 'Tgl Masuk', 'No. Faktur', 'Distributor', 'Nama Barang', 'Qty', 'Harga Satuan', 'Total Tagihan', 'Status', 'Tempo / Lunas']],
+                body: body.length ? body : [['-', '-', '-', '-', 'Belum ada data tagihan', '-', '-', '-', '-', '-']],
+                styles: { fontSize: 8 }
+            });
+            doc.save(`Tagihan_Distributor_${new Date().toISOString().split('T')[0]}.pdf`);
+            showToast('✅ PDF Tagihan Distributor berhasil diunduh!', 'success');
+        }
+
+        // ============================================================
+        // ===== MODUL 4: DETAIL PENJUALAN, GRAFIK & LAPORAN =====
         // ============================================================
         function isiFilterTahun() {
             const select = document.getElementById('filterTahun');
             if (!select) return;
-            const prev = select.value;
+            const currentVal = select.value;
             const years = new Set([String(new Date().getFullYear())]);
             salesLog.forEach(s => { if (s.tanggal && s.tanggal.length >= 4) years.add(s.tanggal.slice(0, 4)); });
             const sorted = Array.from(years).sort().reverse();
             select.innerHTML = `<option value="all">Semua Tahun</option>` + sorted.map(y => `<option value="${y}">${y}</option>`).join('');
-            if (prev && Array.from(select.options).some(o => o.value === prev)) select.value = prev;
+            if (currentVal && (currentVal === 'all' || sorted.includes(currentVal))) select.value = currentVal;
         }
 
         function resetFilterPenjualan() {
@@ -4917,266 +5626,264 @@ Ongkir: GRATIS' : '');
         function getFilteredSales() {
             const bulan = document.getElementById('filterBulan').value;
             const tahun = document.getElementById('filterTahun').value;
-            const keyword = (document.getElementById('cariPenjualan').value || '').toLowerCase();
+            const kw = (document.getElementById('cariPenjualan').value || '').toLowerCase();
 
             return salesLog.filter(trx => {
-                const parts = (trx.tanggal || '').split('-');
-                const trxYear = parts[0] || ''; const trxMonth = parts[1] || '';
-                const matchBulan = bulan === 'all' || trxMonth === bulan;
-                const matchTahun = tahun === 'all' || trxYear === tahun;
-                const itemMatch = (trx.items || []).some(it =>
-                    it.barang.toLowerCase().includes(keyword) || it.base.toLowerCase().includes(keyword) || (it.kodeWarna || '').toLowerCase().includes(keyword)
-                );
-                const matchKw = !keyword || (trx.noNota || '').toLowerCase().includes(keyword) || (trx.kasir || '').toLowerCase().includes(keyword) ||
-                                (trx.pelanggan || '').toLowerCase().includes(keyword) || itemMatch;
-                return matchBulan && matchTahun && matchKw;
+                const tgl = trx.tanggal || '';
+                if (tahun !== 'all' && !tgl.startsWith(tahun + '-')) return false;
+                if (bulan !== 'all') { const parts = tgl.split('-'); if (parts.length < 2 || parts[1] !== bulan) return false; }
+                if (kw) {
+                    const itemsText = (trx.items || []).map(i => `${i.barang} ${i.base} ${i.packaging} ${i.kodeWarna || ''}`).join(' ').toLowerCase();
+                    return (trx.noNota || '').toLowerCase().includes(kw) || (trx.kasir || '').toLowerCase().includes(kw) ||
+                           (trx.pelanggan || '').toLowerCase().includes(kw) || itemsText.includes(kw);
+                }
+                return true;
             });
         }
 
         function renderPenjualan() {
+            const filtered = getFilteredSales();
             const bulan = document.getElementById('filterBulan').value;
             const tahun = document.getElementById('filterTahun').value;
-            const filtered = getFilteredSales();
 
-            const infoEl = document.getElementById('infoFilter');
-            if (bulan === 'all' && tahun === 'all') infoEl.innerHTML = '📌 Semua data';
-            else {
-                const labelBulan = bulan === 'all' ? 'Semua Bulan' : NAMA_BULAN[Number(bulan) - 1];
-                const labelTahun = tahun === 'all' ? 'Semua Tahun' : tahun;
-                infoEl.innerHTML = `<span class="badge-filter">Filter: ${labelBulan} ${labelTahun}</span>`;
-            }
+            let labelPeriode = 'Semua data';
+            if (bulan !== 'all' && tahun !== 'all') labelPeriode = `${NAMA_BULAN[Number(bulan) - 1]} ${tahun}`;
+            else if (bulan !== 'all') labelPeriode = `Bulan ${NAMA_BULAN[Number(bulan) - 1]} (Semua Tahun)`;
+            else if (tahun !== 'all') labelPeriode = `Tahun ${tahun}`;
+            document.getElementById('infoFilter').innerHTML = `📌 Menampilkan: <span class="badge-filter">${labelPeriode}</span> (${filtered.length} nota)`;
 
-            let totalQty = 0, totalOmset = 0;
-            const itemCountMap = {};
+            let totalQty = 0, totalOmset = 0; const itemQtyMap = {};
             filtered.forEach(trx => {
                 totalOmset += (parseNumClient(trx.grandTotal) || 0) + (parseNumClient(trx.ongkir) || 0);
                 (trx.items || []).forEach(it => {
-                    const q = parseNumClient(it.qty) || 0;
-                    totalQty += q;
-                    const key = it.kodeWarna ? `${it.barang} (${it.kodeWarna})` : it.barang;
-                    itemCountMap[key] = (itemCountMap[key] || 0) + q;
+                    const q = Number(it.qty) || 0; totalQty += q;
+                    itemQtyMap[it.barang] = (itemQtyMap[it.barang] || 0) + q;
                 });
             });
 
-            const sortedItems = Object.entries(itemCountMap).sort((a, b) => b[1] - a[1]);
+            let topItemText = '-'; let maxQty = 0;
+            Object.entries(itemQtyMap).forEach(([nama, q]) => { if (q > maxQty) { maxQty = q; topItemText = `${nama} (${q})`; } });
+
             document.getElementById('salesKpiNota').textContent = filtered.length;
             document.getElementById('salesKpiQty').textContent = totalQty;
             document.getElementById('salesKpiOmset').textContent = rupiah(totalOmset);
-            document.getElementById('salesKpiTopItem').textContent = sortedItems.length > 0 ? `${sortedItems[0][0]} (${sortedItems[0][1]})` : '-';
+            document.getElementById('salesKpiTopItem').textContent = topItemText;
 
-            renderCharts(sortedItems);
+            renderStatistikPenjualan(filtered, labelPeriode);
 
             const tbody = document.querySelector('#tabelPenjualan tbody');
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="10" style="padding:18px; color:var(--text-muted);">Belum ada transaksi penjualan pada periode ini.</td></tr>`;
+                tbody.innerHTML = '<tr><td colspan="10" style="padding:18px; color:var(--text-muted);">Belum ada transaksi penjualan pada periode ini.</td></tr>';
             } else {
-                const rowsHtml = filtered.map((trx, idx) => {
-                    const qtyNota = (trx.items || []).reduce((s, it) => s + (parseNumClient(it.qty) || 0), 0);
-                    const rincianHtml = (trx.items || []).map(it => {
-                        const warnaTag = it.kodeWarna ? ` <span style="color:var(--text-secondary); font-weight:700;">[${escapeHtml(it.kodeWarna)}]</span>` : '';
-                        const sub = parseNumClient(it.subtotal) || (parseNumClient(it.harga) * parseNumClient(it.qty));
-                        return `<div style="text-align:left; margin-bottom:3px;">• <strong>${escapeHtml(it.barang)}</strong> (${escapeHtml(it.base)}, ${escapeHtml(it.packaging)})${warnaTag} × ${it.qty} = ${rupiah(sub)}</div>`;
+                tbody.innerHTML = filtered.map((trx, idx) => {
+                    const trxQty = (trx.items || []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+                    const rincianHtml = (trx.items || []).map(i => {
+                        const warnaStr = i.kodeWarna ? ` [${escapeHtml(i.kodeWarna)}]` : '';
+                        return `<div style="text-align:left; margin-bottom:2px;">• <strong>${escapeHtml(i.barang)}</strong> (${escapeHtml(i.base)}/${escapeHtml(i.packaging)})${warnaStr} × ${i.qty} = ${rupiah(i.subtotal)}</div>`;
                     }).join('');
-                    const gt = parseNumClient(trx.grandTotal) || 0; const ong = parseNumClient(trx.ongkir) || 0;
-                    const gtHtml = ong > 0 ? `<strong>${rupiah(gt + ong)}</strong><div style="font-size:10px; color:var(--text-muted);">(${rupiah(gt)} + ongkir ${rupiah(ong)})</div>`
-                        : (trx.ketOngkir === 'Gratis Ongkir' ? `<strong>${rupiah(gt)}</strong><div style="font-size:10px; color:var(--success);">Gratis Ongkir</div>` : `<strong>${rupiah(gt)}</strong>`);
+                    const ongInfo = trxOngkir(trx);
+                    const ongTag = ongInfo.o > 0 ? `<div style="font-size:10px; color:var(--text-muted);">Termasuk ongkir ${rupiah(ongInfo.o)}</div>` : (ongInfo.gratis ? `<div style="font-size:10px; color:var(--text-muted);">Gratis ongkir</div>` : '');
+
                     return `
                         <tr>
                             <td>${idx + 1}</td>
                             <td><strong>${escapeHtml(trx.noNota)}</strong></td>
-                            <td>${escapeHtml(trx.tanggal)}<br><span style="color:var(--text-muted); font-size:10.5px;">${escapeHtml(trx.waktu || '')}</span></td>
-                            <td>${escapeHtml(trx.kasir || '-')}</td>
-                            <td style="text-align:left;"><strong>${escapeHtml(trx.pelanggan)}</strong>${trx.wa ? `<br><span style="color:var(--text-muted); font-size:10.5px;">${escapeHtml(trx.wa)}</span>` : ''}</td>
+                            <td>${escapeHtml(trx.tanggal)}<br><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(trx.waktu || '')}</span></td>
+                            <td>${escapeHtml(trx.kasir || 'Kasir')}</td>
+                            <td style="text-align:left;">${escapeHtml(trx.pelanggan)}</td>
                             <td>${rincianHtml}</td>
-                            <td><strong>${qtyNota}</strong></td>
+                            <td><strong>${trxQty}</strong></td>
                             <td>${escapeHtml(trx.metode || 'Tunai')}</td>
-                            <td>${gtHtml}</td>
+                            <td><strong>${rupiah(ongInfo.total)}</strong>${ongTag}</td>
                             <td>
                                 <button class="btn-action-sm btn-edit-data" onclick="lihatNotaById('${trx.id}')" title="Lihat & Cetak Nota">🧾</button>
-                                <button class="btn-action-sm btn-wa-sm" onclick="kirimWAIdx('${trx.id}')" title="Kirim WA">📱</button>
-                                <button class="btn-action-sm btn-hapus" onclick="hapusTransaksi('${trx.id}')" title="Hapus">🗑️</button>
+                                <button class="btn-action-sm btn-wa-sm" onclick="kirimWaById('${trx.id}')" title="Kirim WA">📱</button>
+                                <button class="btn-action-sm btn-hapus" onclick="hapusTransaksiById('${trx.id}')" title="Hapus">🗑️</button>
                             </td>
                         </tr>
                     `;
-                }).join('');
-                tbody.innerHTML = rowsHtml + `<tr class="total-row"><td colspan="6">TOTAL (${filtered.length} TRANSAKSI)</td><td>${totalQty}</td><td></td><td>${rupiah(totalOmset)}</td><td></td></tr>`;
+                }).join('') + `
+                    <tr class="total-row">
+                        <td colspan="6">TOTAL (${filtered.length} TRANSAKSI)</td>
+                        <td>${totalQty}</td><td></td><td>${rupiah(totalOmset)}</td><td></td>
+                    </tr>
+                `;
             }
 
             renderRekapBulanan();
         }
 
-        function renderCharts(sortedItems) {
-            const barsContainer = document.getElementById('chartBars');
-            const pieContainer = document.getElementById('pieContainer');
-            const top5 = sortedItems.slice(0, 5);
+        function renderStatistikPenjualan(filteredSales, labelPeriode) {
+            document.getElementById('chartPeriode').textContent = `(${labelPeriode})`;
+            const barsEl = document.getElementById('chartBars');
+            const pieEl = document.getElementById('pieContainer');
+
+            const qtyByProduct = {};
+            filteredSales.forEach(trx => {
+                (trx.items || []).forEach(it => { qtyByProduct[it.barang] = (qtyByProduct[it.barang] || 0) + (Number(it.qty) || 0); });
+            });
+
+            const sortedEntries = Object.entries(qtyByProduct).sort((a, b) => b[1] - a[1]);
+            const top5 = sortedEntries.slice(0, 5);
 
             if (top5.length === 0) {
-                barsContainer.innerHTML = '<div class="chart-empty">Belum ada transaksi</div>';
-                pieContainer.innerHTML = '<div class="chart-empty">Belum ada transaksi</div>';
+                barsEl.innerHTML = '<div class="chart-empty">Belum ada transaksi</div>';
+                pieEl.innerHTML = '<div class="chart-empty">Belum ada transaksi</div>';
                 return;
             }
 
-            const maxVal = Math.max(...top5.map(i => i[1]), 1);
-            barsContainer.innerHTML = top5.map(([nama, qty]) => {
-                const heightPct = Math.max(12, Math.round((qty / maxVal) * 85));
-                const color = getBarangColor(nama.split(' (')[0]);
+            const maxVal = Math.max(...top5.map(e => e[1]), 1);
+            barsEl.innerHTML = top5.map(([nama, qty]) => {
+                const pct = Math.max(12, Math.round((qty / maxVal) * 100));
+                const color = getBarangColor(nama);
                 return `
                     <div class="chart-item">
-                        <div class="chart-bar" style="height:${heightPct}%; background:${color};"><span>${qty}</span></div>
+                        <div class="chart-bar" style="height:${pct}%; background:${color};"><span>${qty}</span></div>
                         <div class="chart-label" title="${escapeHtml(nama)}">${escapeHtml(nama)}</div>
                     </div>
                 `;
             }).join('');
 
-            const totalQty = top5.reduce((s, i) => s + i[1], 0);
-            let currentDeg = 0; const gradients = []; let legendHtml = '';
-            top5.forEach(([nama, qty]) => {
-                const pct = (qty / totalQty) * 100; const deg = (qty / totalQty) * 360;
-                const color = getBarangColor(nama.split(' (')[0]);
-                gradients.push(`${color} ${currentDeg}deg ${currentDeg + deg}deg`);
+            const totalQtyAll = sortedEntries.reduce((s, e) => s + e[1], 0) || 1;
+            const top4 = sortedEntries.slice(0, 4);
+            const otherQty = sortedEntries.slice(4).reduce((s, e) => s + e[1], 0);
+            const pieSlices = top4.map(([nama, qty]) => ({ label: nama, qty, color: getBarangColor(nama) }));
+            if (otherQty > 0) pieSlices.push({ label: 'Lainnya', qty: otherQty, color: '#64748b' });
+
+            let currentDeg = 0;
+            const gradientParts = pieSlices.map(sl => {
+                const deg = (sl.qty / totalQtyAll) * 360;
+                const start = currentDeg.toFixed(1); const end = (currentDeg + deg).toFixed(1);
                 currentDeg += deg;
-                legendHtml += `<div class="pie-legend-item"><span class="pie-legend-color" style="background:${color};"></span><span>${escapeHtml(nama)} (${pct.toFixed(0)}%)</span></div>`;
+                return `${sl.color} ${start}deg ${end}deg`;
             });
 
-            pieContainer.innerHTML = `<div class="pie-donut" style="background: conic-gradient(${gradients.join(', ')});"></div><div class="pie-legend">${legendHtml}</div>`;
+            pieEl.innerHTML = `
+                <div class="pie-donut" style="background: conic-gradient(${gradientParts.join(', ')});"></div>
+                <div class="pie-legend">
+                    ${pieSlices.map(sl => {
+                        const pct = Math.round((sl.qty / totalQtyAll) * 100);
+                        return `<div class="pie-legend-item"><span class="pie-legend-color" style="background:${sl.color};"></span><span>${escapeHtml(sl.label)} (${pct}%)</span></div>`;
+                    }).join('')}
+                </div>
+            `;
         }
 
         function renderRekapBulanan() {
             const grid = document.getElementById('rekapBulananGrid');
-            const activeBulan = document.getElementById('filterBulan').value;
-            const activeTahun = document.getElementById('filterTahun').value;
+            const bulanSelected = document.getElementById('filterBulan').value;
+            const tahunSelected = document.getElementById('filterTahun').value;
             const mapBulan = {};
 
             salesLog.forEach(trx => {
                 if (!trx.tanggal || trx.tanggal.length < 7) return;
                 const ym = trx.tanggal.slice(0, 7);
-                if (!mapBulan[ym]) mapBulan[ym] = { ym, count: 0, omset: 0 };
+                if (!mapBulan[ym]) mapBulan[ym] = { ym, total: 0, count: 0 };
+                mapBulan[ym].total += (parseNumClient(trx.grandTotal) || 0) + (parseNumClient(trx.ongkir) || 0);
                 mapBulan[ym].count += 1;
-                mapBulan[ym].omset += (parseNumClient(trx.grandTotal) || 0) + (parseNumClient(trx.ongkir) || 0);
             });
 
             const list = Object.values(mapBulan).sort((a, b) => b.ym.localeCompare(a.ym));
-            if (list.length === 0) { grid.innerHTML = '<div class="chart-empty">Belum ada rekap penjualan bulanan</div>'; return; }
+            if (list.length === 0) {
+                grid.innerHTML = '<div class="chart-empty" style="grid-column:1/-1;">Belum ada rekap penjualan bulanan</div>';
+                return;
+            }
 
             grid.innerHTML = list.map(item => {
-                const [y, m] = item.ym.split('-');
-                const namaBulan = NAMA_BULAN[Number(m) - 1] || m;
-                const isSelected = activeBulan === m && (activeTahun === 'all' || activeTahun === y);
+                const [thn, bln] = item.ym.split('-');
+                const namaBulan = `${NAMA_BULAN[Number(bln) - 1] || bln} ${thn}`;
+                const isActive = (bulanSelected === bln && tahunSelected === thn);
                 return `
-                    <div class="laporan-item ${isSelected ? 'active' : ''}" onclick="pilihBulanRekap('${y}', '${m}')">
-                        <div class="bulan">${namaBulan} ${y}</div>
-                        <div class="total">${rupiah(item.omset)}</div>
-                        <div class="count">${item.count} Transaksi</div>
+                    <div class="laporan-item ${isActive ? 'active' : ''}" onclick="pilihBulanRekap('${bln}', '${thn}')">
+                        <div class="bulan">${namaBulan}</div>
+                        <div class="total">${rupiah(item.total)}</div>
+                        <div class="count">${item.count} transaksi</div>
                         <div class="btn-cetak-bulan" onclick="event.stopPropagation();">
-                            <button class="btn-cetak-pdf-bulan" onclick="cetakBulanSpesifik('${y}', '${m}', 'pdf')">PDF</button>
-                            <button class="btn-cetak-excel-bulan" onclick="cetakBulanSpesifik('${y}', '${m}', 'excel')">Excel</button>
+                            <button class="btn-cetak-pdf-bulan" onclick="cetakBulanPDF('${bln}', '${thn}')">PDF</button>
+                            <button class="btn-cetak-excel-bulan" onclick="cetakBulanExcel('${bln}', '${thn}')">Excel</button>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        function pilihBulanRekap(tahun, bulan) {
-            document.getElementById('filterTahun').value = tahun;
-            document.getElementById('filterBulan').value = bulan;
-            renderPenjualan();
-        }
-
-        function cetakBulanSpesifik(tahun, bulan, tipe) {
-            document.getElementById('filterTahun').value = tahun;
-            document.getElementById('filterBulan').value = bulan;
-            renderPenjualan();
-            if (tipe === 'pdf') eksporPenjualanPDF();
-            else eksporPenjualanExcel();
-        }
-
+        function pilihBulanRekap(bln, thn) { document.getElementById('filterBulan').value = bln; document.getElementById('filterTahun').value = thn; renderPenjualan(); }
         function lihatNotaById(id) { const trx = salesLog.find(s => s.id === id); if (trx) bukaNotaModal(trx); }
-        function kirimWAIdx(id) { const trx = salesLog.find(s => s.id === id); if (trx) kirimNotaKeWA(trx); }
+        function kirimWaById(id) { const trx = salesLog.find(s => s.id === id); if (trx) kirimNotaKeWA(trx); }
 
-        function hapusTransaksi(id) {
+        function hapusTransaksiById(id) {
             const target = salesLog.find(s => s.id === id);
             salesLog = salesLog.filter(s => s.id !== id);
             saveSalesLog();
             if (target) syncToGoogleSheets('HAPUS_TRANSAKSI', target);
             isiFilterTahun(); renderPenjualan();
-            showToast('🗑️ Transaksi dihapus dari riwayat', 'warning');
+            showToast('🗑️ Riwayat transaksi dihapus', 'warning');
         }
 
         function hapusSemuaPenjualan() {
-            if (salesLog.length === 0) return;
-            salesLog = []; saveSalesLog(); syncToGoogleSheets('HAPUS_SEMUA_PENJUALAN', {});
+            if (salesLog.length === 0) { showToast('⚠️ Riwayat penjualan sudah kosong', 'warning'); return; }
+            salesLog = []; saveSalesLog(); syncToGoogleSheets('HAPUS_SEMUA_PENJUALAN', { count: 0 });
             isiFilterTahun(); renderPenjualan();
-            showToast('🗑️ Semua riwayat penjualan dihapus', 'warning');
+            showToast('🗑️ Semua riwayat transaksi penjualan dihapus', 'warning');
         }
 
         function eksporPenjualanExcel() {
             if (typeof XLSX === 'undefined') { showToast('⚠️ Library Excel tidak tersedia saat offline', 'warning'); return; }
             const filtered = getFilteredSales();
-            if (filtered.length === 0) { showToast('⚠️ Tidak ada data penjualan untuk diekspor', 'warning'); return; }
             const rows = [];
-            filtered.forEach((trx, idx) => {
+            filtered.forEach(trx => {
                 (trx.items || []).forEach(it => {
                     rows.push({
-                        'No': idx + 1, 'No. Nota': trx.noNota, 'Tanggal': trx.tanggal, 'Waktu': trx.waktu || '',
-                        'Kasir': trx.kasir || '', 'Pelanggan': trx.pelanggan, 'No. WA': trx.wa || '', 'Metode': trx.metode || 'Tunai',
-                        'Produk': it.barang, 'Base': it.base, 'Packaging': it.packaging, 'Kode Warna': it.kodeWarna || '-',
+                        'No. Nota': trx.noNota, 'Tanggal': trx.tanggal, 'Waktu': trx.waktu || '',
+                        'Kasir': trx.kasir || 'Kasir', 'Pelanggan': trx.pelanggan, 'Metode': trx.metode || 'Tunai',
+                        'Produk': it.barang, 'Base': it.base, 'Packaging': it.packaging,
+                        'Kode Warna': it.tipe === 'noncat' ? 'NON-CAT' : (it.kodeWarna || '-'),
                         'Harga Satuan': it.harga, 'Qty': it.qty, 'Subtotal Item': it.subtotal,
-                        'Diskon Nota': trx.diskon || 0, 'Ongkir': trx.ongkir || 0, 'Ket. Ongkir': trx.ketOngkir || '', 'Grand Total Nota': (trx.grandTotal || 0) + (trx.ongkir || 0)
+                        'Diskon Nota': trx.diskon || 0, 'Grand Total Nota': trx.grandTotal, 'Ongkir': trx.ongkir || 0, 'Total Bayar': (trx.grandTotal || 0) + (trx.ongkir || 0)
                     });
                 });
             });
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Detail Penjualan');
-            XLSX.writeFile(wb, `Detail_Penjualan_YUDA_ePOS_${new Date().toISOString().slice(0, 10)}.xlsx`);
-            showToast('✅ Laporan Excel penjualan berhasil diunduh!', 'success');
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'No. Nota': '', 'Tanggal': '', 'Produk': '', 'Qty': 0, 'Grand Total Nota': 0 }]), 'Detail Penjualan');
+            XLSX.writeFile(wb, `Detail_Penjualan_${new Date().toISOString().split('T')[0]}.xlsx`);
+            showToast('✅ File Excel Detail Penjualan berhasil diunduh!', 'success');
         }
 
-        function eksporPenjualanPDF() {
+        function cetakBulanExcel(bln, thn) { document.getElementById('filterBulan').value = bln; document.getElementById('filterTahun').value = thn; renderPenjualan(); eksporPenjualanExcel(); }
+
+        function eksporPenjualanPDF(customList = null, customLabel = null) {
             if (!window.jspdf || !window.jspdf.jsPDF) { showToast('⚠️ Library PDF tidak tersedia saat offline', 'warning'); return; }
-            const filtered = getFilteredSales();
-            if (filtered.length === 0) { showToast('⚠️ Tidak ada data penjualan untuk dicetak', 'warning'); return; }
             const { jsPDF } = window.jspdf;
-            const doc = new jsPDF({ orientation: 'landscape' });
-            const shopName = safeGetItem('shopName') || 'YUDA e-POS';
-            doc.setFontSize(14);
-            doc.text(`${shopName} — LAPORAN DETAIL PENJUALAN`, 14, 15);
-            doc.setFontSize(9);
-            doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')} | Total Nota: ${filtered.length}`, 14, 21);
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            const list = customList || getFilteredSales();
+            const shopName = (safeGetItem('shopName') || 'YUDA e-POS').toUpperCase();
+            const periode = customLabel || document.getElementById('infoFilter').innerText.replace('📌 Menampilkan:', '').trim();
 
-            const body = filtered.map((trx, i) => {
-                const itemsStr = (trx.items || []).map(it => `${it.barang} (${it.base}${it.kodeWarna ? '/' + it.kodeWarna : ''}, ${it.packaging}) x${it.qty}`).join('; ');
-                const ong = trxOngkir(trx);
-                const gtStr = ong.o > 0 ? `${rupiah(trx.grandTotal)} (+ongkir ${rupiah(ong.o)} = ${rupiah(ong.total)})` : (ong.gratis ? `${rupiah(trx.grandTotal)} (Gratis Ongkir)` : rupiah(trx.grandTotal));
-                return [i + 1, trx.noNota, `${trx.tanggal} ${trx.waktu || ''}`, trx.kasir || '-', trx.pelanggan, itemsStr, trx.metode || 'Tunai', gtStr];
+            doc.setFontSize(14); doc.text(`${shopName} - LAPORAN PENJUALAN`, 14, 14);
+            doc.setFontSize(9.5); doc.text(`Periode: ${periode} | Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 20);
+
+            let totalOmset = 0;
+            const body = list.map((trx, i) => {
+                const tBayar = (parseNumClient(trx.grandTotal) || 0) + (parseNumClient(trx.ongkir) || 0);
+                totalOmset += tBayar;
+                const itemsStr = (trx.items || []).map(it => `${it.barang} (${it.base}/${it.packaging}${it.kodeWarna ? ' - ' + it.kodeWarna : ''}) x${it.qty}`).join('; ');
+                return [i + 1, trx.noNota, `${trx.tanggal} ${trx.waktu || ''}`, trx.kasir || 'Kasir', trx.pelanggan, itemsStr, trx.metode || 'Tunai', rupiah(tBayar)];
             });
 
-            doc.autoTable({
-                head: [['No', 'No. Nota', 'Tanggal', 'Kasir', 'Pelanggan', 'Rincian Item', 'Metode', 'Grand Total']],
-                body, startY: 26, styles: { fontSize: 8 }
-            });
-            doc.save(`Laporan_Penjualan_${new Date().toISOString().slice(0, 10)}.pdf`);
-            showToast('✅ Laporan PDF penjualan berhasil diunduh!', 'success');
+            doc.autoTable({ startY: 25, head: [['No', 'No. Nota', 'Tanggal', 'Kasir', 'Pelanggan', 'Rincian Item', 'Metode', 'Grand Total']], body, styles: { fontSize: 8 } });
+            doc.setFontSize(10); doc.text(`Total Omset Periode Ini: ${rupiah(totalOmset)}`, 14, doc.lastAutoTable.finalY + 8);
+            doc.save(`Laporan_Penjualan_${new Date().toISOString().split('T')[0]}.pdf`);
+            showToast('✅ PDF Laporan Penjualan berhasil diunduh!', 'success');
+        }
+
+        function cetakBulanPDF(bln, thn) {
+            const list = salesLog.filter(s => s.tanggal && s.tanggal.startsWith(`${thn}-${bln}`));
+            eksporPenjualanPDF(list, `${NAMA_BULAN[Number(bln) - 1]} ${thn}`);
         }
 
         // ============================================================
-        // ===== PENGATURAN TOKO, AKUN & ATURAN UI (KHUSUS OWNER) =====
+        // ===== PENGATURAN TOKO & GOOGLE SHEETS (KHUSUS OWNER) =====
         // ============================================================
-        let shopLogoImg = null;
-        function shopContactLines() {
-            const a = (safeGetItem('shopAlamat') || '').trim(), t = (safeGetItem('shopTelp') || '').trim();
-            return [a && `Alamat: ${a}`, t && `Telp/WA: ${t}`].filter(Boolean);
-        }
-        function applyShopLogo(src) {
-            ['headerLogo', 'loginLogo', 'splashLogo'].forEach(id => {
-                const el = document.getElementById(id); if (!el) return;
-                if (src) el.innerHTML = `<img src="${src}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">`;
-                else el.textContent = id === 'headerLogo' ? 'YUDA' : '🎨';
-            });
-            const ni = document.getElementById('notaLogo');
-            if (ni) { if (src) { ni.src = src; ni.style.display = 'block'; } else ni.style.display = 'none'; }
-            if (src) { const img = new Image(); img.onload = () => { shopLogoImg = img; }; img.src = src; } else shopLogoImg = null;
-        }
-
         function switchSettingsModalTab(tab) {
             const isToko = tab === 'toko';
             document.getElementById('btnModalTabToko').classList.toggle('active', isToko);
@@ -5184,150 +5891,54 @@ Ongkir: GRATIS' : '');
             document.getElementById('settingsPaneToko').style.display = isToko ? 'block' : 'none';
             document.getElementById('settingsPaneAkun').style.display = isToko ? 'none' : 'block';
             if (!isToko) {
-                renderAccountsListUI();
+                renderAccountList();
                 renderRoleRulesEditor();
             }
         }
 
-        function openCustomModal() {
-            if (currentUser && currentUser.role !== 'owner' && !canRoleUse(currentUser.role, 'akun')) {
-                showToast('⛔ Hanya Owner / role yang diizinkan yang dapat membuka pengaturan ini!', 'error');
-                return;
-            }
-            document.getElementById('customShopName').value = safeGetItem('shopName') || 'YUDA e-POS';
-            document.getElementById('customSubtitle').value = safeGetItem('shopSubtitle') || 'Smart Cashier • Stok Cat • Colourant';
-            document.getElementById('customAlamat').value = safeGetItem('shopAlamat') || '';
-            document.getElementById('customTelp').value = safeGetItem('shopTelp') || '';
-            document.getElementById('customFont').value = safeGetItem('shopFont') || "'Plus Jakarta Sans', sans-serif";
-            document.getElementById('customGsheetUrl').value = safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL;
-            switchSettingsModalTab('toko');
-            document.getElementById('modalCustom').classList.add('show');
-        }
-
-        function closeCustomModal() {
-            batalEditAkunPengguna();
-            document.getElementById('modalCustom').classList.remove('show');
-        }
-
-        function previewLogo(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = ev => { tempLogoBase64 = ev.target.result; };
-            reader.readAsDataURL(file);
-        }
-
-        function saveCustom() {
-            const name = document.getElementById('customShopName').value.trim() || 'YUDA e-POS';
-            const sub = document.getElementById('customSubtitle').value.trim() || 'Smart Cashier • Stok Cat • Colourant';
-            const alamat = document.getElementById('customAlamat').value.trim();
-            const telp = document.getElementById('customTelp').value.trim();
-            const font = document.getElementById('customFont').value;
-            const gsheetUrl = document.getElementById('customGsheetUrl').value.trim();
-
-            safeSetItem('shopName', name);
-            safeSetItem('shopSubtitle', sub);
-            safeSetItem('shopAlamat', alamat);
-            safeSetItem('shopTelp', telp);
-            safeSetItem('shopFont', font);
-            safeSetItem(STORAGE_KEYS.GSHEET_URL, gsheetUrl);
-            if (tempLogoBase64) { safeSetItem('shopLogo', tempLogoBase64); applyShopLogo(tempLogoBase64); }
-
-            applyCustomizations();
-            closeCustomModal();
-            showToast('💾 Pengaturan toko & Google Sheets tersimpan!', 'success');
-            if (gsheetUrl) pullFromGoogleSheets(true);
-        }
-
-        function applyCustomizations() {
-            const name = safeGetItem('shopName') || 'YUDA e-POS';
-            const sub = safeGetItem('shopSubtitle') || 'Smart Cashier • Stok Cat • Colourant';
-            const font = safeGetItem('shopFont') || "'Plus Jakarta Sans', sans-serif";
-            const logo = safeGetItem('shopLogo');
-
-            document.getElementById('headerTitle').textContent = name;
-            document.getElementById('headerSubtitle').textContent = sub;
-            document.getElementById('loginShopTitle').textContent = name;
-            document.getElementById('splashTitle').textContent = name;
-            document.getElementById('splashSubtitle').textContent = sub;
-            document.getElementById('headerTitle').style.fontFamily = font;
-            applyShopLogo(logo);
-            refreshCloudBadge();
-        }
-
-        // ===== CRUD AKUN PENGGUNA (LOCALSTORAGE) =====
-        function renderAccountsListUI() {
-            const box = document.getElementById('accountListBox');
-            if (!box) return;
-            const list = getUserAccounts();
-            if (list.length === 0) {
-                box.innerHTML = '<div class="chart-empty">Belum ada akun tersimpan</div>';
-                return;
-            }
-            box.innerHTML = list.map((acc, idx) => {
-                const roleBadgeClass = acc.role === 'owner' ? 'owner' : (acc.role === 'admin' ? 'admin' : 'kasir');
-                return `
-                    <div class="account-item-card">
-                        <div style="min-width:0;">
-                            <strong>${escapeHtml(acc.username)}</strong>
-                            <span class="role-tag ${roleBadgeClass}" style="margin-left:6px;">${escapeHtml(acc.role)}</span>
-                            <div style="font-size:10.5px; color:var(--text-muted); font-family:var(--font-mono);">Pass: ${escapeHtml(acc.password)}</div>
-                        </div>
-                        <div style="display:flex; gap:4px; flex-shrink:0;">
-                            <button type="button" class="btn-action-sm btn-edit-data" onclick="editAkunPengguna(${idx})">✏️</button>
-                            <button type="button" class="btn-action-sm btn-hapus" onclick="hapusAkunPengguna(${idx})">🗑️</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
         function simpanAkunPengguna() {
-            const uname = (document.getElementById('accUsername').value || '').trim();
-            const pass = (document.getElementById('accPassword').value || '').trim();
+            const username = (document.getElementById('accUsername').value || '').trim();
+            const password = document.getElementById('accPassword').value || '';
             const role = document.getElementById('accRole').value || 'kasir';
-            const label = (document.getElementById('accLabel').value || '').trim() || uname;
+            const label = (document.getElementById('accLabel').value || '').trim() || username;
 
-            if (!uname || !pass) {
-                showToast('⚠️ Username dan Password wajib diisi!', 'error');
+            if (!username || !password) {
+                showToast('⚠️ Username dan password wajib diisi!', 'error');
                 return;
             }
 
-            const list = getUserAccounts();
-            if (editingAccountUsername !== null) {
-                const idx = list.findIndex(a => a.username === editingAccountUsername);
+            const accounts = getUserAccounts();
+            if (editingAccountUsername) {
+                const idx = accounts.findIndex(a => a.username.toLowerCase() === editingAccountUsername.toLowerCase());
                 if (idx > -1) {
-                    const oldName = list[idx].username;
-                    list[idx] = { username: uname, password: pass, role, label };
-                    if (currentUser && currentUser.username === oldName) {
-                        currentUser = { username: uname, role, label };
-                        safeSetItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(currentUser));
-                        applyUserSessionUI();
-                    }
-                }
-                showToast(`✅ Akun "${uname}" berhasil diperbarui!`, 'success');
-                batalEditAkunPengguna();
-            } else {
-                const dupIdx = list.findIndex(a => a.username.toLowerCase() === uname.toLowerCase());
-                if (dupIdx > -1) {
-                    list[dupIdx] = { username: uname, password: pass, role, label };
-                    showToast(`✅ Akun "${uname}" diperbarui!`, 'success');
+                    accounts[idx] = { username, password, role, label };
                 } else {
-                    list.push({ username: uname, password: pass, role, label });
-                    showToast(`✅ Akun baru "${uname}" (${role}) ditambahkan!`, 'success');
+                    accounts.push({ username, password, role, label });
                 }
-                document.getElementById('accUsername').value = '';
-                document.getElementById('accPassword').value = '';
-                document.getElementById('accLabel').value = '';
+                saveUserAccounts(accounts);
+                batalEditAkunPengguna();
+                renderAccountList();
+                showToast(`✅ Akun "${username}" diperbarui!`, 'success');
+                return;
             }
 
-            saveUserAccounts(list);
-            renderAccountsListUI();
+            const dupIdx = accounts.findIndex(a => a.username.toLowerCase() === username.toLowerCase());
+            if (dupIdx > -1) {
+                accounts[dupIdx] = { username, password, role, label };
+                showToast(`✅ Akun "${username}" diperbarui!`, 'success');
+            } else {
+                accounts.push({ username, password, role, label });
+                showToast(`✅ Akun baru "${username}" ditambahkan!`, 'success');
+            }
+            saveUserAccounts(accounts);
+            document.getElementById('accUsername').value = '';
+            document.getElementById('accPassword').value = '';
+            document.getElementById('accLabel').value = '';
+            renderAccountList();
         }
 
-        function editAkunPengguna(idx) {
-            const list = getUserAccounts();
-            const acc = list[idx];
+        function editAkunPengguna(username) {
+            const acc = getUserAccounts().find(a => a.username === username);
             if (!acc) return;
             editingAccountUsername = acc.username;
             document.getElementById('accUsername').value = acc.username;
@@ -5335,6 +5946,7 @@ Ongkir: GRATIS' : '');
             document.getElementById('accRole').value = acc.role;
             document.getElementById('accLabel').value = acc.label || acc.username;
             document.getElementById('btnSimpanAkun').textContent = '💾 Update Akun';
+            document.getElementById('btnSimpanAkun').classList.add('edit-mode');
             document.getElementById('btnBatalEditAkun').classList.add('show');
         }
 
@@ -5344,49 +5956,62 @@ Ongkir: GRATIS' : '');
             document.getElementById('accPassword').value = '';
             document.getElementById('accLabel').value = '';
             document.getElementById('btnSimpanAkun').textContent = '💾 Simpan Akun';
+            document.getElementById('btnSimpanAkun').classList.remove('edit-mode');
             document.getElementById('btnBatalEditAkun').classList.remove('show');
         }
 
-        function hapusAkunPengguna(idx) {
-            const list = getUserAccounts();
-            const target = list[idx];
-            if (!target) return;
-            if (currentUser && currentUser.username === target.username) {
-                showToast('⚠️ Tidak bisa menghapus akun yang sedang aktif login!', 'warning');
+        function hapusAkunPengguna(username) {
+            const accounts = getUserAccounts();
+            if (accounts.length <= 1) {
+                showToast('⚠️ Minimal harus ada 1 akun tersisa!', 'warning');
                 return;
             }
-            const ownersCount = list.filter(a => a.role === 'owner').length;
-            if (target.role === 'owner' && ownersCount <= 1) {
-                showToast('⚠️ Minimal harus ada 1 akun Owner!', 'warning');
-                return;
-            }
-            list.splice(idx, 1);
-            saveUserAccounts(list);
-            renderAccountsListUI();
-            showToast(`🗑️ Akun "${target.username}" dihapus`, 'warning');
+            const filtered = accounts.filter(a => a.username !== username);
+            saveUserAccounts(filtered);
+            if (editingAccountUsername === username) batalEditAkunPengguna();
+            renderAccountList();
+            showToast(`🗑️ Akun "${username}" dihapus`, 'warning');
         }
 
         function resetAkunDefault() {
+            if (!confirm('Kembalikan daftar akun ke pengaturan default?')) return;
             saveUserAccounts(JSON.parse(JSON.stringify(DEFAULT_USER_ACCOUNTS)));
             batalEditAkunPengguna();
-            renderAccountsListUI();
-            showToast('🔄 Daftar akun dikembalikan ke pengaturan default!', 'info');
+            renderAccountList();
+            showToast('🔄 Daftar akun dikembalikan ke default!', 'info');
         }
 
-        // ===== ATURAN UI & HAK AKSES PER ROLE =====
+        function renderAccountList() {
+            const box = document.getElementById('accountListBox');
+            if (!box) return;
+            const accounts = getUserAccounts();
+            box.innerHTML = accounts.map(acc => `
+                <div class="account-item-card">
+                    <div>
+                        <strong>${escapeHtml(acc.username)}</strong>
+                        <span class="role-tag ${escapeHtml(acc.role)}" style="margin-left:6px;">${escapeHtml(acc.role.toUpperCase())}</span>
+                        <div style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">Pass: ${escapeHtml(acc.password)}</div>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="btn-action-sm btn-edit-data" onclick="editAkunPengguna('${escapeHtml(acc.username)}')">✏️</button>
+                        <button type="button" class="btn-action-sm btn-hapus" onclick="hapusAkunPengguna('${escapeHtml(acc.username)}')">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
         function renderRoleRulesEditor() {
             const box = document.getElementById('roleRulesEditorBox');
-            if (!box) return;
-            const roleSel = document.getElementById('ruleTargetRole').value || 'kasir';
-            const rulesAll = getRoleRules();
-            const rObj = rulesAll[roleSel] || DEFAULT_ROLE_RULES[roleSel];
+            const roleSel = document.getElementById('ruleTargetRole');
+            if (!box || !roleSel) return;
+            const role = roleSel.value;
+            const rules = getRoleRules()[role] || DEFAULT_ROLE_RULES[role] || {};
 
             box.innerHTML = RULE_LABELS.map(item => {
-                const checked = !!rObj[item.key];
-                const disabledAttr = (roleSel === 'owner' && item.key === 'akun') ? 'disabled' : '';
+                const checked = !!rules[item.key] ? 'checked' : '';
                 return `
                     <label class="rule-check-item">
-                        <input type="checkbox" data-rule-key="${item.key}" ${checked ? 'checked' : ''} ${disabledAttr}>
+                        <input type="checkbox" data-rule-key="${item.key}" ${checked}>
                         <span>${escapeHtml(item.label)}</span>
                     </label>
                 `;
@@ -5394,48 +6019,144 @@ Ongkir: GRATIS' : '');
         }
 
         function simpanAturanRoleUI() {
-            const roleSel = document.getElementById('ruleTargetRole').value || 'kasir';
-            const rulesAll = getRoleRules();
-            const nextRoleRules = { ...(rulesAll[roleSel] || {}) };
-            document.querySelectorAll('#roleRulesEditorBox input[type="checkbox"]').forEach(chk => {
-                const key = chk.getAttribute('data-rule-key');
-                if (key) nextRoleRules[key] = !!chk.checked;
+            const roleSel = document.getElementById('ruleTargetRole');
+            const box = document.getElementById('roleRulesEditorBox');
+            if (!roleSel || !box) return;
+            const role = roleSel.value;
+            const allRules = getRoleRules();
+            const updatedForRole = {};
+            box.querySelectorAll('input[type="checkbox"][data-rule-key]').forEach(chk => {
+                updatedForRole[chk.dataset.ruleKey] = chk.checked;
             });
-            if (roleSel === 'owner') nextRoleRules.akun = true;
-            rulesAll[roleSel] = nextRoleRules;
-            saveRoleRules(rulesAll);
+            allRules[role] = updatedForRole;
+            saveRoleRules(allRules);
+            applyUserSessionUI();
+            renderTabelStok();
+            renderTabelNonCat();
+            renderKeranjang();
+            showToast(`✅ Aturan UI untuk role ${role.toUpperCase()} disimpan & diterapkan!`, 'success');
+        }
 
-            if (currentUser && currentUser.role === roleSel) {
-                applyUserSessionUI();
-            } else {
-                renderTabelStok();
-                renderTabelNonCat();
+        function openCustomModal() {
+            if (currentUser && currentUser.role !== 'owner' && !canRoleUse(currentUser.role, 'akun')) {
+                showToast('⛔ Menu Pengaturan hanya untuk Owner!', 'error');
+                return;
             }
-            showToast(`✅ Aturan UI untuk role ${roleSel.toUpperCase()} diterapkan & disimpan!`, 'success');
+            document.getElementById('customShopName').value = safeGetItem('shopName') || '';
+            document.getElementById('customSubtitle').value = safeGetItem('shopSubtitle') || '';
+            document.getElementById('customAlamat').value = safeGetItem('shopAlamat') || '';
+            document.getElementById('customTelp').value = safeGetItem('shopTelp') || '';
+            document.getElementById('customFont').value = safeGetItem('shopFont') || "'Plus Jakarta Sans', sans-serif";
+            document.getElementById('customGsheetUrl').value = safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL;
+            switchSettingsModalTab('toko');
+            document.getElementById('modalCustom').classList.add('show');
+        }
+        function closeCustomModal() { document.getElementById('modalCustom').classList.remove('show'); }
+
+        let shopLogoImg = null;
+        function applyShopLogo(src) {
+            const h = document.getElementById('headerLogo'), s = document.getElementById('splashLogo'), l = document.getElementById('loginLogo');
+            if (!src) {
+                shopLogoImg = null;
+                if (h) h.innerHTML = 'YUDA';
+                [s, l].forEach(el => { if (el) el.innerHTML = '🎨'; });
+                return;
+            }
+            const img = new Image();
+            img.onload = () => {
+                shopLogoImg = img;
+                if (h) h.innerHTML = `<img src="${src}" alt="Logo">`;
+                [s, l].forEach(el => { if (el) el.innerHTML = `<img src="${src}" alt="Logo">`; });
+            };
+            img.src = src;
+        }
+        function shopContactLines() {
+            const a = (safeGetItem('shopAlamat') || '').trim(), t = (safeGetItem('shopTelp') || '').trim();
+            return [...(a ? [a] : []), ...(t ? ['HP/WA: ' + t] : [])];
+        }
+        function previewLogo(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => { tempLogoBase64 = ev.target.result; applyShopLogo(tempLogoBase64); };
+            reader.readAsDataURL(file);
+        }
+
+        function saveCustom() {
+            const name = document.getElementById('customShopName').value.trim();
+            const sub = document.getElementById('customSubtitle').value.trim();
+            const alamat = document.getElementById('customAlamat').value.trim();
+            const telp = document.getElementById('customTelp').value.trim();
+            const font = document.getElementById('customFont').value;
+            const gsheetUrl = document.getElementById('customGsheetUrl').value.trim();
+
+            if (name) safeSetItem('shopName', name); else safeRemoveItem('shopName');
+            if (sub) safeSetItem('shopSubtitle', sub); else safeRemoveItem('shopSubtitle');
+            if (alamat) safeSetItem('shopAlamat', alamat); else safeRemoveItem('shopAlamat');
+            if (telp) safeSetItem('shopTelp', telp); else safeRemoveItem('shopTelp');
+            safeSetItem('shopFont', font);
+            if (tempLogoBase64) safeSetItem('shopLogo', tempLogoBase64);
+            if (gsheetUrl) safeSetItem(STORAGE_KEYS.GSHEET_URL, gsheetUrl);
+            else safeRemoveItem(STORAGE_KEYS.GSHEET_URL);
+
+            loadCustom();
+            closeCustomModal();
+            showToast('✅ Pengaturan toko & Google Sheets disimpan!', 'success');
+            if (gsheetUrl) pullFromGoogleSheets(false);
+        }
+
+        function loadCustom() {
+            const name = safeGetItem('shopName'), sub = safeGetItem('shopSubtitle'), font = safeGetItem('shopFont'), logo = safeGetItem('shopLogo');
+            const titleText = name || 'YUDA e-POS';
+            document.getElementById('headerTitle').textContent = titleText;
+            document.getElementById('splashTitle').textContent = titleText;
+            document.getElementById('loginShopTitle').textContent = titleText;
+            if (sub) { document.getElementById('headerSubtitle').textContent = sub; document.getElementById('splashSubtitle').textContent = sub; }
+            if (font) {
+                document.getElementById('headerTitle').style.fontFamily = font;
+                document.getElementById('splashTitle').style.fontFamily = font;
+                document.getElementById('loginShopTitle').style.fontFamily = font;
+            }
+            applyShopLogo(logo);
+            refreshCloudBadge();
         }
 
         // ===== INITIALIZATION =====
         window.addEventListener('DOMContentLoaded', () => {
+            const savedUrl = safeGetItem(STORAGE_KEYS.GSHEET_URL);
+            if (!savedUrl || savedUrl === 'https://script.google.com/macros/s/AKfycbzZEhqCS37XCDCUvp9e0-7zpsxEntvpFq3ZgmPNWwVAPTEG5UDAxpqSvzapaceEyPkH/exec') {
+                safeSetItem(STORAGE_KEYS.GSHEET_URL, DEFAULT_GSHEET_URL);
+            }
             const savedTheme = safeGetItem(STORAGE_KEYS.THEME) || 'light';
             setMode(savedTheme);
             initAllData();
-            applyCustomizations();
+            loadCustom();
             loadNotaStyleToControls();
+            updateGlobalKpis();
 
-            const todayStr = new Date().toISOString().split('T')[0];
-            if (document.getElementById('tintaTanggal')) document.getElementById('tintaTanggal').value = todayStr;
+            populatePosProductDropdown();
+            populatePosNonCatDropdown();
+            renderPosCatalog();
+            updatePosVariantInfo();
+            renderKeranjang();
 
-            const savedKasir = safeGetItem(STORAGE_KEYS.LAST_CASHIER);
-            if (savedKasir && document.getElementById('posKasir')) document.getElementById('posKasir').value = savedKasir;
+            populateStokProductDropdown();
+            renderTabelStok();
+            renderTabelNonCat();
 
-            populatePosProductDropdown(); populatePosNonCatDropdown();
-            renderPosCatalog(); updatePosVariantInfo(); renderKeranjang();
-            populateStokProductDropdown(); renderTabelStok(); renderTabelNonCat();
-            onJenisTintaChange(); onSelectColourant(); renderTabelRekapTinta(); renderTabelMutasiTinta();
-            isiFilterTahun(); renderPenjualan(); updateGlobalKpis();
+            populateTintaDropdown();
+            onJenisTintaChange();
+            renderTabelRekapTinta();
+            renderTabelMutasiTinta();
+
+            initTagihanDefaults();
+            renderTabelTagihan();
+
+            isiFilterTahun();
+            renderPenjualan();
 
             checkSavedAuth();
-            if (currentUser && (safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim()) {
+            if ((safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim()) {
                 pullFromGoogleSheets(false);
             }
         });
