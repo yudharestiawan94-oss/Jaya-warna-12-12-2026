@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Jaya Warna e-POS • Kasir, Stok Cat & Colourant Tinting</title>
+    <title>YUDA e-POS • Kasir, Stok Cat & Colourant Tinting</title>
     <!-- PWA Manifest & Icons -->
     <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIllVREEgZS1QT1MgJiBUaW50aW5nIiwKICAic2hvcnRfbmFtZSI6ICJZVURBIiwKICAiZGVzY3JpcHRpb24iOiAiQXBsaWthc2kgZS1QT1MsIFN0b2sgQ2F0IGRhbiBDb2xvdXJhbnQgVGludGluZyIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMDkwZDE2IiwKICAidGhlbWVfY29sb3IiOiAiIzAyODRjNyIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgdmlld0JveD0nMCAwIDE5MiAxOTInJTNFJTNDZGVmcyUzRSUzQ2xpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCUnIHkxPScwJScgeDI9JzEwMCUnIHkyPScxMDAlJyUzRSUzQ3N0b3Agb2Zmc2V0PScwJScgc3R5bGU9J3N0b3AtY29sb3I6IzAyODRjNztzdG9wLW9wYWNpdHk6MScvJTNFJTNDc3RvcCBvZmZzZXQ9JzEwMCUnIHN0eWxlPSdzdG9wLWNvbG9yOiM0ZjQ2ZTU7c3RvcC1vcGFjaXR5OjEnLyUzRSUzQy9saW5lYXJHcmFkaWVudCUzRSUzQy9kZWZzJTNFJTNDcmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQwJyBmaWxsPSd1cmwoI2cpJy8lM0UlM0N0ZXh0IHg9Jzk2cHgnIHk9JzEyMHB4JyBmb250LXNpemU9JzcyJyBmb250LXdlaWdodD0nOTAwJyBmb250LWZhbWlseT0nQXJpYWwsIHNhbnMtc2VyaWYnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJyBsZXR0ZXItc3BhY2luZz0nNCc+WVVEQTwvdGV4dCU40zQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLAogICAgICAicHVycG9zZSI6ICJhbnkiCiAgICB9CiAgXQp9">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,114 +22,130 @@
 
     <style>
         /* =====================================================================
-           DESIGN SYSTEM — DUAL THEME: SOFT NEUMORPHIC (LIGHT) & AETHEREAL GLOW (DARK)
+           DESIGN SYSTEM — FROSTED PASTEL GLASSMORPHISM (LIGHT & MIDNIGHT GLASS)
+           Inspired by Soft Periwinkle, Lavender, Peach & Frosted Acrylic UI
            ===================================================================== */
         :root {
             --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', 'Courier New', monospace;
             --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-            /* DARK MODE — PROJECT AETHEREAL (Deep Teal Slate, Brass/Copper & Cyan Glow) */
-            --bg-body: #091519;
-            --bg-surface: #0e1e24;
-            --bg-surface-elevated: #13272f;
-            --bg-surface-subtle: #0a181d;
-            --bg-input: #081317;
-            --bg-input-focus: #0f2229;
-            --bg-hover: rgba(45, 212, 191, 0.09);
-            --bg-table-even: rgba(45, 212, 191, 0.025);
+            /* DARK MODE — MIDNIGHT LAVENDER FROSTED GLASS */
+            --bg-body: #111322;
+            --bg-surface: rgba(26, 29, 49, 0.68);
+            --bg-surface-elevated: rgba(36, 40, 68, 0.72);
+            --bg-surface-subtle: rgba(20, 22, 38, 0.65);
+            --bg-input: rgba(18, 20, 36, 0.72);
+            --bg-input-focus: rgba(32, 36, 62, 0.88);
+            --bg-hover: rgba(139, 148, 255, 0.12);
+            --bg-table-even: rgba(255, 255, 255, 0.025);
 
-            --text-primary: #e6f4f1;
-            --text-secondary: #2dd4bf;
-            --text-muted: #84a5ac;
+            --text-primary: #f1f3ff;
+            --text-secondary: #9aa5ff;
+            --text-muted: #a1a8c9;
             --text-inverse: #ffffff;
 
-            --accent-primary: #0d9488;
-            --accent-primary-hover: #0f766e;
-            --accent-gradient: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
-            --accent-edit-gradient: linear-gradient(135deg, #c27849 0%, #9a3412 100%);
+            --accent-primary: #6c7bff;
+            --accent-primary-hover: #5868f5;
+            --accent-gradient: linear-gradient(135deg, #5c6ef8 0%, #8b5cf6 55%, #ec4899 100%);
+            --accent-edit-gradient: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
 
-            --success: #2dd4bf;
-            --success-bg: rgba(45, 212, 191, 0.14);
-            --warning: #e09f67;
-            --warning-bg: rgba(224, 159, 103, 0.16);
-            --danger: #f87171;
-            --danger-bg: rgba(248, 113, 113, 0.16);
-            --purple: #38bdf8;
-            --purple-bg: rgba(56, 189, 248, 0.15);
+            --success: #34d399;
+            --success-bg: rgba(52, 211, 153, 0.16);
+            --warning: #fbbf24;
+            --warning-bg: rgba(251, 191, 36, 0.16);
+            --danger: #fb7185;
+            --danger-bg: rgba(251, 113, 133, 0.18);
+            --purple: #c084fc;
+            --purple-bg: rgba(192, 132, 252, 0.18);
 
-            --border-subtle: rgba(45, 212, 191, 0.22);
-            --border-strong: rgba(212, 163, 115, 0.35);
-            --border-focus: #2dd4bf;
+            --border-subtle: rgba(255, 255, 255, 0.14);
+            --border-strong: rgba(180, 190, 255, 0.28);
+            --border-focus: #8b96ff;
 
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(45, 212, 191, 0.12);
-            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(45, 212, 191, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-            --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.75), 0 0 24px rgba(45, 212, 191, 0.14);
-            --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(45, 212, 191, 0.15);
-            --ring-focus: 0 0 0 3px rgba(45, 212, 191, 0.25), 0 0 14px rgba(45, 212, 191, 0.2);
+            --glass-blur: blur(20px) saturate(160%);
+            --shadow-sm: 0 4px 16px rgba(6, 8, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            --shadow-md: 0 10px 30px rgba(6, 8, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            --shadow-lg: 0 22px 54px rgba(4, 6, 16, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            --shadow-inset: inset 0 2px 6px rgba(5, 7, 18, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+            --ring-focus: 0 0 0 3px rgba(108, 123, 255, 0.28), 0 0 18px rgba(139, 92, 246, 0.25);
 
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-xl: 20px;
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 26px;
             --radius-pill: 9999px;
         }
 
         [data-theme="light"] {
-            /* LIGHT MODE — SOFT UI NEUMORPHIC (Clean Cool Porcelain & Cobalt Blue Glow) */
-            --bg-body: #e6ebf2;
-            --bg-surface: #edf1f7;
-            --bg-surface-elevated: #f3f6fb;
-            --bg-surface-subtle: #e2e8f0;
-            --bg-input: #e5ebf3;
-            --bg-input-focus: #eef3fa;
-            --bg-hover: rgba(37, 99, 235, 0.06);
-            --bg-table-even: rgba(255, 255, 255, 0.45);
+            /* LIGHT MODE — FROSTED ACRYLIC & PASTEL PERIWINKLE-PEACH GLASS */
+            --bg-body: #e7e5fb;
+            --bg-surface: rgba(255, 255, 255, 0.64);
+            --bg-surface-elevated: rgba(255, 255, 255, 0.78);
+            --bg-surface-subtle: rgba(243, 242, 255, 0.68);
+            --bg-input: rgba(255, 255, 255, 0.74);
+            --bg-input-focus: rgba(255, 255, 255, 0.94);
+            --bg-hover: rgba(92, 110, 248, 0.08);
+            --bg-table-even: rgba(255, 255, 255, 0.36);
 
-            --text-primary: #1e293b;
-            --text-secondary: #2563eb;
-            --text-muted: #64748b;
+            --text-primary: #1f2340;
+            --text-secondary: #5465f0;
+            --text-muted: #697094;
             --text-inverse: #ffffff;
 
-            --accent-primary: #2563eb;
-            --accent-primary-hover: #1d4ed8;
-            --accent-gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-            --accent-edit-gradient: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+            --accent-primary: #5868f5;
+            --accent-primary-hover: #4656e6;
+            --accent-gradient: linear-gradient(135deg, #5b6cf9 0%, #8668f7 58%, #d977d4 100%);
+            --accent-edit-gradient: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
 
-            --success: #059669;
-            --success-bg: rgba(5, 150, 105, 0.12);
-            --warning: #d97706;
-            --warning-bg: rgba(217, 119, 6, 0.13);
-            --danger: #dc2626;
-            --danger-bg: rgba(220, 38, 38, 0.12);
-            --purple: #4f46e5;
-            --purple-bg: rgba(79, 70, 229, 0.12);
+            --success: #0d9488;
+            --success-bg: rgba(13, 148, 136, 0.13);
+            --warning: #e07a22;
+            --warning-bg: rgba(245, 158, 11, 0.15);
+            --danger: #e11d48;
+            --danger-bg: rgba(225, 29, 72, 0.13);
+            --purple: #7c3aed;
+            --purple-bg: rgba(124, 58, 237, 0.13);
 
-            --border-subtle: rgba(255, 255, 255, 0.75);
-            --border-strong: rgba(148, 163, 184, 0.35);
-            --border-focus: #3b82f6;
+            --border-subtle: rgba(255, 255, 255, 0.88);
+            --border-strong: rgba(173, 178, 230, 0.45);
+            --border-focus: #6373f7;
 
-            --shadow-sm: 4px 4px 10px rgba(163, 177, 198, 0.55), -4px -4px 10px rgba(255, 255, 255, 0.85);
-            --shadow-md: 7px 7px 16px rgba(163, 177, 198, 0.6), -7px -7px 16px rgba(255, 255, 255, 0.9);
-            --shadow-lg: 12px 12px 26px rgba(163, 177, 198, 0.7), -12px -12px 26px rgba(255, 255, 255, 0.95);
-            --shadow-inset: inset 3px 3px 7px rgba(163, 177, 198, 0.55), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
-            --ring-focus: 0 0 0 3px rgba(59, 130, 246, 0.25), 0 0 14px rgba(59, 130, 246, 0.22);
+            --glass-blur: blur(22px) saturate(180%);
+            --shadow-sm: 0 6px 20px rgba(96, 104, 178, 0.11), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+            --shadow-md: 0 12px 32px rgba(96, 104, 178, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+            --shadow-lg: 0 22px 52px rgba(84, 92, 168, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.98);
+            --shadow-inset: inset 0 2px 5px rgba(112, 120, 188, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+            --ring-focus: 0 0 0 3px rgba(99, 115, 247, 0.22), 0 4px 14px rgba(134, 104, 247, 0.18);
         }
 
-        /* ===== RESET & BASE ===== */
+        /* ===== RESET & AMBIENT PASTEL MESH BACKGROUND ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { background: var(--bg-body); }
         body {
             font-family: var(--font-body);
             min-height: 100vh;
-            background: var(--bg-body);
+            background-color: var(--bg-body);
+            background-image:
+                radial-gradient(at 10% 8%, rgba(167, 178, 255, 0.62) 0px, transparent 48%),
+                radial-gradient(at 88% 12%, rgba(244, 187, 232, 0.56) 0px, transparent 46%),
+                radial-gradient(at 82% 85%, rgba(253, 211, 178, 0.55) 0px, transparent 50%),
+                radial-gradient(at 16% 88%, rgba(165, 216, 255, 0.52) 0px, transparent 48%);
+            background-attachment: fixed;
             color: var(--text-primary);
             transition: background-color 0.25s ease, color 0.25s ease;
-            padding: 14px 16px 88px;
-            max-width: 1260px;
+            padding: 16px 18px 96px;
+            max-width: 1280px;
             margin: 0 auto;
             line-height: 1.45;
             -webkit-font-smoothing: antialiased;
+        }
+        [data-theme="dark"] body {
+            background-image:
+                radial-gradient(at 12% 10%, rgba(92, 110, 248, 0.24) 0px, transparent 48%),
+                radial-gradient(at 88% 15%, rgba(217, 70, 239, 0.18) 0px, transparent 45%),
+                radial-gradient(at 80% 88%, rgba(245, 158, 11, 0.14) 0px, transparent 48%),
+                radial-gradient(at 18% 85%, rgba(56, 189, 248, 0.16) 0px, transparent 48%);
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -142,7 +158,7 @@
             position: fixed;
             inset: 0;
             z-index: 999999;
-            background: #090d16;
+            background: linear-gradient(135deg, #1b1e38 0%, #2a2452 50%, #3b234a 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -158,37 +174,50 @@
             100% { opacity: 0; visibility: hidden; pointer-events: none; }
         }
         .splash-logo {
-            width: 84px; height: 84px;
+            width: 86px; height: 86px;
             background: var(--accent-gradient);
-            border-radius: 22px;
+            border-radius: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
             display: flex; align-items: center; justify-content: center;
             font-size: 38px; color: #fff;
-            box-shadow: 0 16px 40px rgba(2, 132, 199, 0.35);
+            box-shadow: 0 18px 42px rgba(92, 110, 248, 0.45);
             overflow: hidden;
         }
         .splash-logo img { width: 100%; height: 100%; object-fit: cover; }
-        .splash-title { margin-top: 18px; color: #f8fafc; font-size: 26px; font-weight: 800; font-family: var(--font-display); letter-spacing: -0.3px; }
-        .splash-subtitle { color: #38bdf8; font-size: 11px; margin-top: 4px; letter-spacing: 2px; text-transform: uppercase; font-family: var(--font-mono); }
-        .splash-loader { width: 160px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; margin-top: 24px; }
-        .splash-loader-bar { height: 100%; width: 0%; background: #38bdf8; animation: loadBar 0.8s ease forwards; }
+        .splash-title { margin-top: 18px; color: #ffffff; font-size: 26px; font-weight: 800; font-family: var(--font-display); letter-spacing: -0.3px; }
+        .splash-subtitle { color: #c7d2fe; font-size: 11px; margin-top: 4px; letter-spacing: 2px; text-transform: uppercase; font-family: var(--font-mono); }
+        .splash-loader { width: 160px; height: 4px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; margin-top: 24px; }
+        .splash-loader-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #818cf8, #f472b6); animation: loadBar 0.8s ease forwards; }
         @keyframes loadBar { 0% { width: 0%; } 100% { width: 100%; } }
 
-        /* ===== LOGIN OVERLAY ===== */
+        /* ===== LOGIN OVERLAY (FROSTED GLASS CARD) ===== */
         #loginOverlay {
             position: fixed;
             inset: 0;
             z-index: 99990;
-            background: var(--bg-body);
+            background-color: var(--bg-body);
+            background-image:
+                radial-gradient(at 15% 15%, rgba(167, 178, 255, 0.65) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(244, 187, 232, 0.58) 0px, transparent 48%),
+                radial-gradient(at 75% 85%, rgba(253, 211, 178, 0.55) 0px, transparent 50%);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
+        }
+        [data-theme="dark"] #loginOverlay {
+            background-image:
+                radial-gradient(at 15% 15%, rgba(92, 110, 248, 0.26) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(217, 70, 239, 0.2) 0px, transparent 48%),
+                radial-gradient(at 75% 85%, rgba(245, 158, 11, 0.15) 0px, transparent 50%);
         }
         #loginOverlay.hidden { display: none !important; }
         .login-card {
             width: 100%;
             max-width: 420px;
             background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
             padding: 32px 28px;
@@ -197,24 +226,25 @@
         }
         .login-header { text-align: center; margin-bottom: 24px; }
         .login-badge-logo {
-            width: 60px; height: 60px;
+            width: 64px; height: 64px;
             margin: 0 auto 14px;
-            border-radius: 16px;
+            border-radius: 20px;
             background: var(--accent-gradient);
+            border: 1px solid rgba(255, 255, 255, 0.6);
             display: flex; align-items: center; justify-content: center;
             font-size: 28px; color: #fff;
-            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.3);
+            box-shadow: 0 10px 26px rgba(92, 110, 248, 0.32);
             overflow: hidden;
         }
         .login-badge-logo img { width: 100%; height: 100%; object-fit: cover; }
         .login-header h2 {
             font-family: var(--font-display);
-            font-size: 22px; font-weight: 800;
+            font-size: 23px; font-weight: 800;
             color: var(--text-primary);
-            letter-spacing: -0.3px;
+            letter-spacing: -0.4px;
         }
         .login-header p {
-            font-size: 12px; color: var(--text-muted); margin-top: 4px;
+            font-size: 12.5px; color: var(--text-muted); margin-top: 4px;
         }
         .login-field { margin-bottom: 16px; position: relative; }
         .pass-wrap { position: relative; }
@@ -226,10 +256,10 @@
         .login-error {
             display: none;
             background: var(--danger-bg);
-            border: 1px solid rgba(239, 68, 68, 0.35);
+            border: 1px solid rgba(225, 29, 72, 0.35);
             color: var(--danger);
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 600;
             padding: 10px 12px;
             border-radius: var(--radius-md);
             margin-bottom: 14px;
@@ -238,13 +268,13 @@
         .login-error.show { display: block; }
         .role-matrix-box {
             margin-top: 20px;
-            padding: 14px;
+            padding: 14px 16px;
             border-radius: var(--radius-md);
             background: var(--bg-surface-subtle);
             border: 1px solid var(--border-subtle);
             font-size: 11.5px;
             color: var(--text-muted);
-            line-height: 1.6;
+            line-height: 1.65;
         }
         .role-matrix-box strong { color: var(--text-primary); }
 
@@ -252,6 +282,8 @@
         #installBanner {
             display: none;
             background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
             padding: 10px 16px;
             border-radius: var(--radius-md);
             margin-bottom: 12px;
@@ -265,52 +297,58 @@
             background: var(--accent-gradient);
             color: #fff;
             border: none;
-            padding: 6px 14px;
+            padding: 7px 16px;
             border-radius: var(--radius-pill);
-            font-weight: 600;
+            font-weight: 700;
             font-size: 12px;
             cursor: pointer;
+            box-shadow: 0 4px 12px rgba(92, 110, 248, 0.3);
         }
         #installBanner p { font-size: 12.5px; font-weight: 600; }
 
-        /* ===== STICKY TOP APP BAR ===== */
+        /* ===== STICKY TOP APP BAR (FROSTED ACRYLIC HEADER) ===== */
         .header {
             position: sticky;
-            top: 10px;
+            top: 12px;
             z-index: 100;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            padding: 12px 18px;
+            padding: 14px 20px;
             background: var(--bg-surface);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
             border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            margin-bottom: 16px;
+            border-radius: var(--radius-xl);
+            margin-bottom: 18px;
             box-shadow: var(--shadow-md);
         }
-        .header-left { display: flex; align-items: center; gap: 12px; }
+        .header-left { display: flex; align-items: center; gap: 14px; }
         .header-logo {
-            width: 42px; height: 42px;
+            width: 46px; height: 46px;
             background: var(--accent-gradient);
-            border-radius: 11px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
             display: flex; align-items: center; justify-content: center;
             font-family: var(--font-display);
             font-size: 14px; font-weight: 800; color: #fff;
             cursor: pointer; transition: transform 0.2s ease;
             overflow: hidden; flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(92, 110, 248, 0.28);
         }
         .header-logo img { width: 100%; height: 100%; object-fit: cover; }
-        .header-logo:hover { transform: scale(1.04); }
+        .header-logo:hover { transform: scale(1.05); }
         .header-title h1 {
             font-family: var(--font-display);
-            font-size: 18px; font-weight: 800; letter-spacing: -0.3px;
+            font-size: 20px; font-weight: 800; letter-spacing: -0.4px;
             color: var(--text-primary);
-            line-height: 1.2;
+            line-height: 1.15;
         }
         .header-title p {
-            font-size: 11.5px; color: var(--text-muted); font-weight: 500;
+            font-size: 12px; color: var(--text-muted); font-weight: 500;
+            margin-top: 2px;
         }
         .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -319,16 +357,17 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 5px 11px;
+            padding: 6px 13px;
             border-radius: var(--radius-pill);
-            background: var(--bg-surface-subtle);
+            background: var(--bg-surface-elevated);
             border: 1px solid var(--border-subtle);
             font-family: var(--font-mono);
             font-size: 10.5px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
             transition: 0.2s;
+            box-shadow: var(--shadow-sm);
         }
         .cloud-pill:hover { border-color: var(--border-focus); color: var(--text-primary); }
         .cloud-dot {
@@ -336,136 +375,151 @@
             background: var(--text-muted);
         }
         .cloud-pill.connected .cloud-dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
-        .cloud-pill.connected { color: var(--success); border-color: rgba(16, 185, 129, 0.3); }
+        .cloud-pill.connected { color: var(--success); }
         .cloud-pill.syncing .cloud-dot { background: var(--warning); animation: pulseDot 1s infinite; }
         @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
         .user-session-pill {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 5px 11px;
+            gap: 8px;
+            padding: 6px 13px;
             border-radius: var(--radius-pill);
-            background: var(--bg-surface-subtle);
+            background: var(--bg-surface-elevated);
             border: 1px solid var(--border-subtle);
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
         }
         .role-tag {
-            padding: 2px 7px;
-            border-radius: 6px;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
             font-family: var(--font-mono);
             font-size: 9.5px;
             text-transform: uppercase;
-            font-weight: 700;
+            font-weight: 800;
         }
         .role-tag.owner { background: var(--purple-bg); color: var(--purple); }
         .role-tag.kasir { background: var(--success-bg); color: var(--success); }
         .role-tag.admin { background: var(--warning-bg); color: var(--warning); }
 
         .btn-icon {
-            background: var(--bg-surface-subtle);
+            background: var(--bg-surface-elevated);
             border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            width: 36px; height: 36px;
+            border-radius: 13px;
+            width: 38px; height: 38px;
             font-size: 15px;
             cursor: pointer;
             color: var(--text-primary);
             transition: 0.2s ease;
             display: inline-flex; align-items: center; justify-content: center;
+            box-shadow: var(--shadow-sm);
         }
-        .btn-icon:hover { border-color: var(--border-focus); background: var(--bg-hover); }
+        .btn-icon:hover { border-color: var(--border-focus); background: var(--bg-hover); transform: translateY(-1px); }
 
         .mode-toggle {
-            display: flex; gap: 2px; background: var(--bg-surface-subtle);
-            padding: 3px; border-radius: 10px; border: 1px solid var(--border-subtle);
+            display: flex; gap: 3px; background: var(--bg-surface-subtle);
+            padding: 4px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
         }
         .mode-btn {
-            background: transparent; border: none; padding: 4px 9px; border-radius: 7px;
-            font-size: 12px; cursor: pointer; transition: 0.2s ease; color: var(--text-muted);
+            background: transparent; border: none; padding: 5px 10px; border-radius: var(--radius-pill);
+            font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s ease; color: var(--text-muted);
         }
-        .mode-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+        .mode-btn.active { background: var(--bg-surface-elevated); color: var(--text-secondary); box-shadow: var(--shadow-sm); }
 
         .btn-logout {
             background: var(--danger-bg);
-            border: 1px solid rgba(239, 68, 68, 0.25);
+            border: 1px solid rgba(225, 29, 72, 0.25);
             color: var(--danger);
-            padding: 6px 12px;
-            border-radius: 10px;
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
         }
-        .btn-logout:hover { background: rgba(239, 68, 68, 0.24); }
+        .btn-logout:hover { background: rgba(225, 29, 72, 0.24); }
 
-        /* ===== KPI CARDS ===== */
+        /* ===== KPI CARDS (PASTEL APP-TILE ICONS LIKE REFERENCE) ===== */
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 14px;
+            margin-bottom: 18px;
         }
         .dash-item {
             background: var(--bg-surface);
-            padding: 16px;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 16px 18px;
             border-radius: var(--radius-lg);
             border: 1px solid var(--border-subtle);
             box-shadow: var(--shadow-sm);
             display: flex;
             align-items: center;
             gap: 14px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-        .dash-item:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+        .dash-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
         .dash-item .icon {
-            width: 44px; height: 44px;
+            width: 48px; height: 48px;
             display: flex; align-items: center; justify-content: center;
-            font-size: 20px; border-radius: 12px; flex-shrink: 0;
+            font-size: 21px; border-radius: 16px; flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 6px 16px rgba(96, 104, 178, 0.14);
         }
         .dash-meta { min-width: 0; flex: 1; }
         .dash-item .label {
-            font-size: 11px; font-weight: 600; color: var(--text-muted);
-            text-transform: uppercase; letter-spacing: 0.4px;
+            font-size: 11px; font-weight: 700; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.45px;
         }
         .dash-item .value {
-            font-family: var(--font-mono); font-size: 18px; font-weight: 700;
+            font-family: var(--font-mono); font-size: 18px; font-weight: 800;
             color: var(--text-primary); margin-top: 2px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .dash-item:nth-child(1) .icon { background: rgba(2, 132, 199, 0.14); color: var(--text-secondary); }
+        /* Warna Pastel Tile Ikon (Projects Blue, Analytics Rose, Calendar Peach, AI Tools Sky) */
+        .dash-item:nth-child(1) .icon { background: linear-gradient(135deg, #dbeafe, #c7d2fe); color: #4338ca; }
         .dash-item:nth-child(1) .value { color: var(--text-secondary); }
-        .dash-item:nth-child(2) .icon { background: var(--success-bg); color: var(--success); }
-        .dash-item:nth-child(2) .value { color: var(--success); }
-        .dash-item:nth-child(3) .icon { background: var(--warning-bg); color: var(--warning); }
+        .dash-item:nth-child(2) .icon { background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #be185d; }
+        .dash-item:nth-child(2) .value { color: #db2777; }
+        .dash-item:nth-child(3) .icon { background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #c2410c; }
         .dash-item:nth-child(3) .value { color: var(--warning); }
-        .dash-item:nth-child(4) .icon { background: var(--purple-bg); color: var(--purple); }
+        .dash-item:nth-child(4) .icon { background: linear-gradient(135deg, #e0f2fe, #ddd6fe); color: #6d28d9; }
         .dash-item:nth-child(4) .value { color: var(--purple); }
 
-        /* ===== SEGMENTED NAVIGATION TABS ===== */
+        [data-theme="dark"] .dash-item:nth-child(1) .icon { background: rgba(99, 102, 241, 0.25); color: #a5b4fc; border-color: rgba(165, 180, 252, 0.3); }
+        [data-theme="dark"] .dash-item:nth-child(2) .icon { background: rgba(236, 72, 153, 0.25); color: #f9a8d4; border-color: rgba(249, 168, 212, 0.3); }
+        [data-theme="dark"] .dash-item:nth-child(2) .value { color: #f472b6; }
+        [data-theme="dark"] .dash-item:nth-child(3) .icon { background: rgba(245, 158, 11, 0.25); color: #fcd34d; border-color: rgba(252, 211, 77, 0.3); }
+        [data-theme="dark"] .dash-item:nth-child(4) .icon { background: rgba(139, 92, 246, 0.25); color: #c4b5fd; border-color: rgba(196, 181, 253, 0.3); }
+
+        /* ===== SEGMENTED NAVIGATION TABS (FLOATING GLASS DOCK) ===== */
         .tab-nav {
             display: flex;
-            gap: 6px;
+            gap: 8px;
             background: var(--bg-surface);
-            padding: 6px;
-            border-radius: var(--radius-lg);
-            margin-bottom: 16px;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 7px;
+            border-radius: var(--radius-xl);
+            margin-bottom: 18px;
             border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-sm);
+            box-shadow: var(--shadow-md);
             overflow-x: auto;
         }
         .tab-btn {
             flex: 1;
             min-width: 130px;
-            padding: 10px 14px;
+            padding: 11px 16px;
             border: none;
             border-radius: var(--radius-md);
             font-family: var(--font-display);
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.22s ease;
             background: transparent;
             color: var(--text-muted);
             display: flex;
@@ -480,29 +534,31 @@
         .tab-btn.active {
             background: var(--accent-gradient);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+            box-shadow: 0 8px 20px rgba(92, 110, 248, 0.34);
         }
         .tab-content { display: none; animation: fadeIn 0.25s ease; }
         .tab-content.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ===== CONTAINERS & CARDS ===== */
+        /* ===== FROSTED GLASS CONTAINERS & CARDS ===== */
         .container {
             background: var(--bg-surface);
-            padding: 20px;
-            border-radius: var(--radius-lg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 22px;
+            border-radius: var(--radius-xl);
             border: 1px solid var(--border-subtle);
-            margin-bottom: 16px;
-            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-md);
         }
         .section-title {
             font-family: var(--font-display);
-            font-size: 15px;
-            font-weight: 700;
+            font-size: 16px;
+            font-weight: 800;
             color: var(--text-primary);
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-strong);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -510,28 +566,29 @@
             gap: 8px;
         }
 
-        /* ===== FORMS & INPUTS ===== */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-bottom: 14px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 14px; margin-bottom: 14px; }
+        /* ===== FORMS & FROSTED PILL/SOFT INPUTS ===== */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 15px; margin-bottom: 15px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px 15px; margin-bottom: 15px; }
         .full-width { grid-column: 1 / -1; }
         label {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.45px;
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
         input, select, textarea {
             width: 100%;
-            padding: 10px 12px;
+            padding: 11px 14px;
             background: var(--bg-input);
-            border: 1px solid var(--border-strong);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
             font-size: 13.5px;
             color: var(--text-primary);
             font-family: inherit;
+            box-shadow: var(--shadow-inset);
             transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         }
         input:focus, select:focus, textarea:focus {
@@ -540,8 +597,9 @@
             background: var(--bg-input-focus);
             box-shadow: var(--ring-focus);
         }
-        select option { background: var(--bg-surface); color: var(--text-primary); }
-        textarea { height: 44px; resize: vertical; }
+        select option { background: #1e213a; color: #f8fafc; }
+        [data-theme="light"] select option { background: #ffffff; color: #1f2340; }
+        textarea { height: 46px; resize: vertical; }
         input[readonly] {
             background: var(--bg-surface-subtle);
             font-family: var(--font-mono);
@@ -555,16 +613,17 @@
         .sub-tab-bar {
             display: inline-flex;
             gap: 4px;
-            background: var(--bg-surface);
-            padding: 4px;
-            border-radius: var(--radius-md);
+            background: var(--bg-surface-subtle);
+            padding: 5px;
+            border-radius: var(--radius-pill);
             border: 1px solid var(--border-subtle);
-            margin-bottom: 14px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-inset);
         }
         .sub-tab-btn {
-            padding: 8px 16px;
+            padding: 8px 18px;
             border: none;
-            border-radius: 9px;
+            border-radius: var(--radius-pill);
             font-family: var(--font-display);
             font-size: 12.5px;
             font-weight: 700;
@@ -576,67 +635,69 @@
         .sub-tab-btn.active {
             background: var(--accent-gradient);
             color: #fff;
-            box-shadow: var(--shadow-sm);
+            box-shadow: 0 4px 14px rgba(92, 110, 248, 0.3);
         }
 
         /* ===== POS CATALOG & CHECKOUT WORKSPACE ===== */
         .pos-layout {
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
-            gap: 16px;
+            gap: 18px;
             align-items: start;
         }
         .pos-sticky-cart {
             position: sticky;
-            top: 84px;
+            top: 90px;
         }
         .quick-catalog {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 8px;
-            max-height: 230px;
+            grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+            gap: 10px;
+            max-height: 240px;
             overflow-y: auto;
             margin-bottom: 16px;
-            padding: 2px;
+            padding: 3px;
         }
         .catalog-card {
             background: var(--bg-surface-elevated);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 10px 11px;
+            padding: 11px 12px;
             cursor: pointer;
-            transition: all 0.18s ease;
+            transition: all 0.2s ease;
             text-align: left;
+            box-shadow: var(--shadow-sm);
         }
         .catalog-card:hover {
             border-color: var(--border-focus);
-            background: var(--bg-hover);
-            transform: translateY(-1px);
+            background: var(--bg-input-focus);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
         }
         .catalog-card-title { font-weight: 700; font-size: 12.5px; color: var(--text-primary); display: flex; align-items: center; gap: 6px; }
-        .catalog-card-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
-        .catalog-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border-subtle); font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
+        .catalog-card-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); margin-top: 4px; }
+        .catalog-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border-strong); font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
 
         .stock-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: var(--radius-pill);
             font-family: var(--font-mono);
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             background: var(--success-bg);
             color: var(--success);
         }
         .stock-pill.low { color: var(--warning); background: var(--warning-bg); }
         .stock-pill.empty { color: var(--danger); background: var(--danger-bg); }
-        .stock-pill.manual { color: var(--text-secondary); background: rgba(2, 132, 199, 0.14); }
+        .stock-pill.manual { color: var(--text-secondary); background: rgba(92, 110, 248, 0.14); }
 
         .cart-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
             max-height: 260px;
             overflow-y: auto;
             margin-bottom: 14px;
@@ -646,39 +707,43 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 10px 12px;
+            padding: 11px 13px;
             background: var(--bg-surface-elevated);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
         }
         .cart-item-info { flex: 1; min-width: 0; }
         .cart-item-title { font-weight: 700; font-size: 13px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .cart-item-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-        .cart-item-actions { display: flex; align-items: center; gap: 5px; }
+        .cart-item-actions { display: flex; align-items: center; gap: 6px; }
         .qty-btn {
-            width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-strong);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            width: 28px; height: 28px; border-radius: 10px; border: 1px solid var(--border-subtle);
+            background: var(--bg-surface-subtle); color: var(--text-primary); font-weight: 800;
             cursor: pointer; display: flex; align-items: center; justify-content: center;
             transition: 0.15s;
+            box-shadow: var(--shadow-sm);
         }
-        .qty-btn:hover { border-color: var(--border-focus); color: var(--text-secondary); }
-        .cart-qty { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; min-width: 24px; text-align: center; }
+        .qty-btn:hover { border-color: var(--border-focus); color: var(--text-secondary); transform: scale(1.05); }
+        .cart-qty { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; min-width: 24px; text-align: center; }
 
-        .quick-cash-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .quick-cash-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
         .chip-cash {
-            padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+            padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
             background: var(--bg-surface-elevated); color: var(--text-secondary);
-            font-family: var(--font-mono); font-size: 11px; font-weight: 600; cursor: pointer;
+            font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
             transition: 0.15s;
+            box-shadow: var(--shadow-sm);
         }
-        .chip-cash:hover { border-color: var(--border-focus); background: var(--bg-hover); }
+        .chip-cash:hover { border-color: var(--border-focus); background: var(--bg-hover); transform: translateY(-1px); }
 
         .checkout-summary {
             background: var(--bg-surface-elevated);
             border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 14px;
-            margin-bottom: 14px;
+            border-radius: var(--radius-lg);
+            padding: 15px 16px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
         }
         .summary-row {
             display: flex; justify-content: space-between; align-items: center;
@@ -687,7 +752,7 @@
         .summary-row.grand {
             border-top: 1px dashed var(--border-strong);
             padding-top: 10px; margin-top: 8px; margin-bottom: 0;
-            font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--success);
+            font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: var(--success);
         }
         .summary-row.change {
             font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--text-secondary);
@@ -698,24 +763,25 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            padding: 12px 14px;
+            padding: 13px 16px;
             background: var(--bg-surface-elevated);
             border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            margin-bottom: 14px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
         }
         .tinta-swatch {
-            width: 36px; height: 36px; border-radius: 50%;
-            border: 2px solid var(--border-strong);
-            box-shadow: var(--shadow-sm);
+            width: 38px; height: 38px; border-radius: 50%;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
             flex-shrink: 0;
         }
 
         /* ===== BUTTONS ===== */
-        .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 9px; }
         .btn {
-            padding: 11px 16px;
-            border: none;
+            padding: 11px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
             border-radius: var(--radius-md);
             font-family: var(--font-display);
             font-weight: 700;
@@ -728,22 +794,22 @@
             gap: 7px;
             flex: 1 0 auto;
             justify-content: center;
-            box-shadow: var(--shadow-sm);
+            box-shadow: 0 6px 18px rgba(92, 110, 248, 0.24);
         }
-        .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
         .btn:active { transform: translateY(0); }
         .btn-save { background: var(--accent-gradient); }
         .btn-save.edit-mode { background: var(--accent-edit-gradient); }
-        .btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); }
-        .btn-print { background: linear-gradient(135deg, #4f46e5, #4338ca); }
-        .btn-backup { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
-        .btn-restore-ganti { background: #334155; }
+        .btn-wa { background: linear-gradient(135deg, #10b981, #059669); }
+        .btn-print { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .btn-backup { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .btn-restore-ganti { background: linear-gradient(135deg, #475569, #334155); }
         .btn-batal { background: #64748b; display: none; }
         .btn-batal.show { display: inline-flex; }
 
         /* ===== STATUS BADGES ===== */
         .badge-status {
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: var(--radius-pill);
             font-family: var(--font-mono);
             font-size: 10px;
@@ -755,62 +821,66 @@
         .badge-menipis, .badge-keluar { background: var(--warning-bg); color: var(--warning); }
         .badge-habis { background: var(--danger-bg); color: var(--danger); }
 
-        /* ===== FILTERS & SEARCH ===== */
+        /* ===== FILTERS & PILL SEARCH BAR ===== */
         .filter-group {
             display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-            padding: 10px 14px; background: var(--bg-surface-elevated);
-            border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 12px;
+            padding: 11px 15px; background: var(--bg-surface-elevated);
+            border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); margin-bottom: 13px;
+            box-shadow: var(--shadow-sm);
         }
         .filter-group label { margin-bottom: 0; font-size: 11px; color: var(--text-muted); }
         .filter-group select {
-            width: auto; min-width: 110px; padding: 6px 10px; background: var(--bg-input);
-            border-radius: 8px; font-size: 12.5px; border: 1px solid var(--border-strong); color: var(--text-primary);
+            width: auto; min-width: 110px; padding: 6px 12px; background: var(--bg-input);
+            border-radius: var(--radius-pill); font-size: 12.5px; border: 1px solid var(--border-subtle); color: var(--text-primary);
         }
         .btn-filter {
-            padding: 7px 13px; background: var(--bg-surface-elevated); color: var(--text-primary);
-            border: 1px solid var(--border-strong); border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer;
+            padding: 7px 14px; background: var(--bg-surface-elevated); color: var(--text-primary);
+            border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); font-weight: 700; font-size: 12px; cursor: pointer;
             transition: 0.15s;
+            box-shadow: var(--shadow-sm);
         }
-        .btn-filter:hover { border-color: var(--border-focus); color: var(--text-secondary); }
-        .btn-filter-reset { color: var(--warning); border-color: rgba(245, 158, 11, 0.35); }
+        .btn-filter:hover { border-color: var(--border-focus); color: var(--text-secondary); transform: translateY(-1px); }
+        .btn-filter-reset { color: var(--warning); }
         #infoFilter { font-size: 11.5px; color: var(--text-muted); margin-left: auto; }
-        .badge-filter { background: rgba(2, 132, 199, 0.16); color: var(--text-secondary); padding: 2px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .badge-filter { background: rgba(92, 110, 248, 0.15); color: var(--text-secondary); padding: 3px 10px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; }
 
         .search-input {
             width: 100%;
-            padding: 10px 14px 10px 38px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-strong);
-            margin-bottom: 12px;
+            padding: 11px 18px 11px 42px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 14px;
             font-size: 13px;
-            background: var(--bg-input) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>') no-repeat 12px center;
+            background: var(--bg-input) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23697094" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>') no-repeat 15px center;
             background-size: 16px;
             color: var(--text-primary);
+            box-shadow: var(--shadow-inset);
         }
 
         /* ===== TABLES ===== */
         .table-responsive {
             overflow-x: auto;
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-lg);
             border: 1px solid var(--border-subtle);
-            background: var(--bg-surface);
+            background: var(--bg-surface-elevated);
+            box-shadow: var(--shadow-sm);
         }
         table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 700px; }
         th {
-            background: var(--bg-surface-elevated);
+            background: var(--bg-surface-subtle);
             color: var(--text-muted);
-            padding: 11px 8px;
+            padding: 12px 9px;
             font-family: var(--font-mono);
             font-weight: 700;
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             text-align: center;
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-strong);
             white-space: nowrap;
         }
         td {
-            padding: 9px 8px;
+            padding: 10px 8px;
             border-bottom: 1px solid var(--border-subtle);
             text-align: center;
             color: var(--text-primary);
@@ -819,72 +889,75 @@
         }
         tr:nth-child(even) { background: var(--bg-table-even); }
         tr:hover td { background: var(--bg-hover); }
-        .total-row { background: var(--bg-surface-elevated) !important; font-weight: 700; }
+        .total-row { background: var(--bg-surface-subtle) !important; font-weight: 800; }
         .total-row td { border-top: 2px solid var(--border-strong); color: var(--text-secondary); }
 
         .btn-action-sm {
-            border: 1px solid transparent; padding: 4px 8px; border-radius: 7px;
-            font-size: 11px; font-weight: 600; cursor: pointer; margin: 1px; transition: 0.15s;
+            border: 1px solid transparent; padding: 5px 9px; border-radius: 9px;
+            font-size: 11px; font-weight: 700; cursor: pointer; margin: 1px; transition: 0.15s;
         }
         .btn-restock-sm { background: var(--success-bg); color: var(--success); }
-        .btn-edit-data { background: rgba(2, 132, 199, 0.16); color: var(--text-secondary); }
+        .btn-edit-data { background: rgba(92, 110, 248, 0.15); color: var(--text-secondary); }
         .btn-hapus { background: var(--danger-bg); color: var(--danger); }
         .btn-wa-sm { background: var(--success-bg); color: var(--success); }
-        .barang-color { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; border: 1px solid rgba(148,163,184,0.4); vertical-align: middle; }
+        .barang-color { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; border: 1.5px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.2); vertical-align: middle; }
         .barang-label { display: inline-flex; align-items: center; }
 
         /* ===== CHARTS & MONTHLY SUMMARY ===== */
         .chart-section {
             background: var(--bg-surface);
-            padding: 20px; border-radius: var(--radius-lg);
-            border: 1px solid var(--border-subtle); margin-bottom: 16px;
-            box-shadow: var(--shadow-sm);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 22px; border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle); margin-bottom: 18px;
+            box-shadow: var(--shadow-md);
         }
-        .chart-section h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 14px; }
-        .chart-section h4 { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+        .chart-section h3 { font-family: var(--font-display); font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+        .chart-section h4 { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.45px; }
         .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .chart-bars { display: flex; align-items: flex-end; gap: 12px; height: 120px; padding-top: 20px; }
+        .chart-bars { display: flex; align-items: flex-end; gap: 12px; height: 125px; padding-top: 22px; }
         .chart-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-        .chart-bar { width: 100%; max-width: 38px; border-radius: 6px 6px 0 0; min-height: 6px; position: relative; transition: height 0.4s ease; }
-        .chart-bar span { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--text-primary); }
+        .chart-bar { width: 100%; max-width: 40px; border-radius: 10px 10px 4px 4px; min-height: 6px; position: relative; transition: height 0.4s ease; box-shadow: 0 4px 12px rgba(92, 110, 248, 0.22); }
+        .chart-bar span { position: absolute; top: -19px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: var(--text-primary); }
         .chart-label { font-size: 10.5px; font-weight: 600; color: var(--text-muted); text-align: center; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .pie-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 130px; }
-        .pie-donut { width: 112px; height: 112px; border-radius: 50%; position: relative; box-shadow: var(--shadow-sm); }
+        .pie-donut { width: 114px; height: 114px; border-radius: 50%; position: relative; box-shadow: var(--shadow-md); border: 3px solid rgba(255,255,255,0.7); }
         .pie-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; justify-content: center; }
-        .pie-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; }
-        .pie-legend-color { width: 10px; height: 10px; border-radius: 3px; }
+        .pie-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; }
+        .pie-legend-color { width: 10px; height: 10px; border-radius: 4px; }
         .chart-empty { text-align: center; color: var(--text-muted); font-size: 12.5px; padding: 24px 0; width: 100%; }
 
         .laporan-bulanan {
-            margin-top: 16px; padding: 16px; background: var(--bg-surface-elevated);
-            border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+            margin-top: 18px; padding: 16px; background: var(--bg-surface-subtle);
+            border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);
         }
-        .laporan-bulanan h4 { font-size: 12px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; text-transform: uppercase; }
-        .laporan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+        .laporan-bulanan h4 { font-size: 12px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px; text-transform: uppercase; }
+        .laporan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 11px; }
         .laporan-item {
-            background: var(--bg-surface); padding: 14px; border-radius: var(--radius-md);
+            background: var(--bg-surface-elevated); padding: 15px; border-radius: var(--radius-lg);
             text-align: center; border: 1px solid var(--border-subtle); cursor: pointer; transition: 0.2s;
+            box-shadow: var(--shadow-sm);
         }
-        .laporan-item:hover { border-color: var(--border-focus); transform: translateY(-2px); }
+        .laporan-item:hover { border-color: var(--border-focus); transform: translateY(-2px); box-shadow: var(--shadow-md); }
         .laporan-item.active { border-color: var(--border-focus); box-shadow: var(--ring-focus); }
-        .laporan-item .bulan { font-size: 13px; font-weight: 700; color: var(--text-primary); }
-        .laporan-item .total { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--success); margin: 4px 0; }
+        .laporan-item .bulan { font-size: 13px; font-weight: 800; color: var(--text-primary); }
+        .laporan-item .total { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--success); margin: 4px 0; }
         .laporan-item .count { font-size: 11px; color: var(--text-muted); }
         .btn-cetak-bulan { margin-top: 10px; display: flex; gap: 6px; justify-content: center; }
         .btn-cetak-bulan button {
-            padding: 4px 10px; border: none; border-radius: 6px; font-size: 10.5px;
-            font-weight: 600; cursor: pointer; color: #fff;
+            padding: 5px 11px; border: none; border-radius: var(--radius-pill); font-size: 10.5px;
+            font-weight: 700; cursor: pointer; color: #fff;
         }
-        .btn-cetak-pdf-bulan { background: #dc2626; }
-        .btn-cetak-excel-bulan { background: #16a34a; }
+        .btn-cetak-pdf-bulan { background: #e11d48; }
+        .btn-cetak-excel-bulan { background: #0d9488; }
 
-        /* ===== DIGITAL RECEIPT & 5-PART REVIEW MODAL ===== */
+        /* ===== DIGITAL RECEIPT & 5-PART REVIEW MODAL (TETAP PUTIH KONTRAS TINGGI UNTUK THERMAL 58MM) ===== */
         .receipt-box {
             background: #ffffff;
             color: #111827;
             font-family: 'JetBrains Mono', 'Courier New', monospace;
             padding: 18px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 13px;
             line-height: 1.45;
             border: 1px dashed #9ca3af;
@@ -912,14 +985,14 @@
         .nota-custom-panel {
             background: var(--bg-surface-elevated);
             border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 12px;
+            border-radius: var(--radius-lg);
+            padding: 13px;
         }
         .nota-part-card {
             background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 8px 10px;
+            border-radius: var(--radius-md);
+            padding: 9px 11px;
             margin-bottom: 8px;
         }
         .nota-part-card:last-child { margin-bottom: 0; }
@@ -941,39 +1014,45 @@
         .nota-part-controls select {
             padding: 5px 8px;
             font-size: 11.5px;
-            border-radius: 7px;
+            border-radius: 9px;
         }
 
         /* ===== MODALS, TOAST & FULLSCREEN ===== */
         .modal-overlay {
             display: none; position: fixed; inset: 0;
-            background: rgba(9, 13, 22, 0.72); backdrop-filter: blur(4px);
+            background: rgba(20, 22, 46, 0.55); backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             z-index: 99999; align-items: center; justify-content: center; padding: 14px;
         }
         .modal-overlay.show { display: flex; }
         .modal-content {
-            background: var(--bg-surface);
+            background: var(--bg-surface-elevated);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
             border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 24px;
-            max-width: 450px; width: 100%; max-height: 92vh; overflow-y: auto;
+            max-width: 460px; width: 100%; max-height: 92vh; overflow-y: auto;
             box-shadow: var(--shadow-lg); position: relative;
         }
         .modal-content.modal-nota-wide {
             max-width: 860px;
         }
         .modal-close-top {
-            position: absolute; top: 16px; right: 18px; background: none; border: none;
-            font-size: 20px; color: var(--text-muted); cursor: pointer;
+            position: absolute; top: 16px; right: 18px; background: var(--bg-surface-subtle);
+            border: 1px solid var(--border-subtle); border-radius: 50%; width: 30px; height: 30px;
+            font-size: 15px; color: var(--text-muted); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
         }
 
         .toast-container {
-            position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+            position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
             z-index: 999999; display: flex; flex-direction: column; gap: 8px;
             align-items: center; pointer-events: none; width: 90%; max-width: 400px;
         }
         .toast {
-            background: var(--bg-surface-elevated); color: var(--text-primary); padding: 12px 18px;
-            border-radius: var(--radius-md); font-size: 13px; font-weight: 600; text-align: center;
-            border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); width: 100%;
+            background: var(--bg-surface-elevated); backdrop-filter: var(--glass-blur);
+            color: var(--text-primary); padding: 12px 18px;
+            border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; text-align: center;
+            border: 1px solid var(--border-subtle); box-shadow: var(--shadow-md); width: 100%;
             animation: toastIn 0.25s ease;
         }
         .toast.success { border-left: 4px solid var(--success); }
@@ -983,8 +1062,9 @@
         @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         .fullscreen-btn {
-            position: fixed; bottom: 18px; right: 18px; z-index: 9999;
-            background: var(--bg-surface); border: 1px solid var(--border-strong);
+            position: fixed; bottom: 84px; right: 18px; z-index: 9998;
+            background: var(--bg-surface-elevated); backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
             border-radius: 50%; width: 46px; height: 46px;
             font-size: 18px; color: var(--text-primary); cursor: pointer;
             box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center;
@@ -1022,68 +1102,49 @@
         }
         @media (max-width: 768px) {
             .nota-review-layout { grid-template-columns: 1fr; }
+            /* Floating Bottom Glass Navigation Dock ala Mobile UI Referensi */
+            .tab-nav {
+                position: fixed;
+                bottom: 12px;
+                left: 12px;
+                right: 12px;
+                z-index: 9990;
+                margin-bottom: 0;
+                padding: 6px;
+                border-radius: var(--radius-pill);
+                box-shadow: var(--shadow-lg);
+            }
+            .tab-btn {
+                min-width: auto;
+                flex: 1;
+                padding: 9px 10px;
+                font-size: 11px;
+                border-radius: var(--radius-pill);
+                flex-direction: column;
+                gap: 3px;
+            }
+            .tab-btn .icon { font-size: 16px; }
         }
         @media (max-width: 640px) {
-            body { padding: 10px 10px 80px; }
-            .header { position: static; padding: 12px; }
-            .dashboard-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-            .dash-item { padding: 12px; gap: 10px; }
-            .dash-item .icon { width: 36px; height: 36px; font-size: 17px; }
+            body { padding: 10px 10px 96px; }
+            .header { position: static; padding: 13px 15px; }
+            .dashboard-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .dash-item { padding: 12px 13px; gap: 10px; }
+            .dash-item .icon { width: 40px; height: 40px; font-size: 18px; border-radius: 13px; }
             .dash-item .value { font-size: 15px; }
             .grid-2, .grid-3, .chart-grid { grid-template-columns: 1fr; }
             .filter-group { flex-direction: column; align-items: stretch; }
             .filter-group select { width: 100%; }
             #infoFilter { margin-left: 0; text-align: center; }
         }
-            
-        /* ===== DUAL-THEME COMPONENT POLISH (NEUMORPHIC & AETHEREAL) ===== */
-        input, select, textarea {
-            box-shadow: var(--shadow-inset);
-        }
-        .dash-item, .container, .chart-section, .header, .tab-nav, .login-card, .modal-content {
-            box-shadow: var(--shadow-md);
-        }
-        .catalog-card, .cart-item, .laporan-item, .btn-icon, .qty-btn, .chip-cash {
-            box-shadow: var(--shadow-sm);
-        }
-        .tab-btn.active, .sub-tab-btn.active, .btn-save {
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-        }
-        [data-theme="dark"] .tab-btn.active,
-        [data-theme="dark"] .sub-tab-btn.active,
-        [data-theme="dark"] .btn-save {
-            border: 1px solid rgba(45, 212, 191, 0.55);
-            box-shadow: 0 0 16px rgba(45, 212, 191, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-        [data-theme="dark"] .btn-batal,
-        [data-theme="dark"] .btn-restore-ganti {
-            background: rgba(194, 120, 73, 0.2);
-            border: 1px solid rgba(224, 159, 103, 0.45);
-            color: #f3d5b5;
-        }
-        [data-theme="dark"] body {
-            background-image:
-                radial-gradient(circle at 15% 10%, rgba(45, 212, 191, 0.07) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(212, 163, 115, 0.06) 0%, transparent 45%);
-        }
-        [data-theme="light"] .mode-toggle,
-        [data-theme="light"] .sub-tab-bar,
-        [data-theme="light"] .filter-group {
-            box-shadow: var(--shadow-inset);
-        }
-        [data-theme="light"] .mode-btn.active {
-            box-shadow: var(--shadow-sm);
-            color: var(--accent-primary);
-        }
 
-    
         /* ===== KELOLA AKUN & ATURAN UI (DALAM MODAL PENGATURAN) ===== */
         .modal-tabs {
             display: flex;
             gap: 6px;
             background: var(--bg-surface-subtle);
             padding: 4px;
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-pill);
             border: 1px solid var(--border-subtle);
             margin-bottom: 14px;
         }
@@ -1091,7 +1152,7 @@
             flex: 1;
             padding: 8px 12px;
             border: none;
-            border-radius: 9px;
+            border-radius: var(--radius-pill);
             font-family: var(--font-display);
             font-size: 12px;
             font-weight: 700;
@@ -1118,9 +1179,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 9px 11px;
+            padding: 10px 12px;
             border-radius: var(--radius-md);
-            background: var(--bg-surface-elevated);
+            background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             font-size: 12px;
         }
@@ -1136,7 +1197,7 @@
             gap: 7px;
             padding: 8px 10px;
             border-radius: var(--radius-sm);
-            background: var(--bg-surface-elevated);
+            background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             font-size: 11.5px;
             font-weight: 600;
@@ -1152,7 +1213,6 @@
         @media (max-width: 520px) {
             .role-rule-grid { grid-template-columns: 1fr; }
         }
-
     </style>
 </head>
 <body>
@@ -1160,7 +1220,7 @@
     <!-- ===== SPLASH SCREEN ===== -->
     <div id="splashScreen" onclick="hideSplashScreen()">
         <div class="splash-logo" id="splashLogo">🎨</div>
-        <div class="splash-title" id="splashTitle">Jaya Warna e-POS</div>
+        <div class="splash-title" id="splashTitle">YUDA e-POS</div>
         <div class="splash-subtitle" id="splashSubtitle">Kasir • Stok Cat • Colourant Tinting</div>
         <div class="splash-loader"><div class="splash-loader-bar"></div></div>
         <div style="font-size:11px; color:#94a3b8; margin-top:12px;">Ketuk layar untuk langsung masuk</div>
@@ -1177,7 +1237,7 @@
             </div>
             <div class="login-header">
                 <div class="login-badge-logo" id="loginLogo">🎨</div>
-                <h2 id="loginShopTitle">Jaya Warna e-POS</h2>
+                <h2 id="loginShopTitle">YUDA e-POS</h2>
                 <p>Masuk sesuai akun &amp; role operasional toko</p>
             </div>
 
@@ -1213,7 +1273,7 @@
 
     <!-- ===== PWA INSTALL BANNER ===== -->
     <div id="installBanner">
-        <p>📲 Pasang aplikasi Jaya Warna e-POS di layar utama!</p>
+        <p>📲 Pasang aplikasi YUDA e-POS di layar utama!</p>
         <button class="btn-install" onclick="installApp()">Pasang</button>
     </div>
 
@@ -1222,7 +1282,7 @@
         <div class="header-left">
             <div class="header-logo" id="headerLogo" onclick="installApp()">YUDA</div>
             <div class="header-title">
-                <h1 id="headerTitle">Jaya Warna e-POS</h1>
+                <h1 id="headerTitle">YUDA e-POS</h1>
                 <p id="headerSubtitle">Smart Cashier • Stok Cat • Colourant</p>
             </div>
         </div>
@@ -1329,9 +1389,9 @@
                             <option value="Pastel">Pastel</option>
                             <option value="Ultra Pastel">Ultra Pastel</option>
                             <option value="Accent">Accent</option>
-                            <option value="Ultra Scents">Ultra Scents</option>
-                            <option value="Deep">Deep (Deep Tint)</option>
-                            <option value="Tint">Tint (Medium Tint)</option>
+                            <option value="Untra Accent">Untra Accent</option>
+                            <option value="Deep">Deep</option>
+                            <option value="Tint">Tint</option>
                             <option value="Ready Mix">Ready Mix</option>
                         </select>
                     </div>
@@ -1556,9 +1616,9 @@
                             <option value="Pastel">Pastel</option>
                             <option value="Ultra Pastel">Ultra Pastel</option>
                             <option value="Accent">Accent</option>
-                            <option value="Ultra Scents">Ultra Scents</option>
-                            <option value="Deep">Deep (Deep Tint)</option>
-                            <option value="Tint">Tint (Medium Tint)</option>
+                            <option value="Untra Accent">Untra Accent</option>
+                            <option value="Deep">Deep</option>
+                            <option value="Tint">Tint</option>
                             <option value="Ready Mix">Ready Mix</option>
                         </select>
                         <input type="text" id="stokReadyMixColor" placeholder="Isi nama warna Ready Mix (cth: Super White / Putih)..." style="display:none; margin-top:6px;">
@@ -2055,7 +2115,7 @@
                             <option value="Pastel">Pastel</option>
                             <option value="Ultra Pastel">Ultra Pastel</option>
                             <option value="Accent">Accent</option>
-                            <option value="Ultra Scents">Ultra Scents</option>
+                            <option value="Untra Accent">Untra Accent</option>
                             <option value="Deep">Deep</option>
                             <option value="Tint">Tint</option>
                             <option value="Ready Mix">Ready Mix</option>
@@ -2248,7 +2308,7 @@
                 <div class="nota-custom-panel">
                     <!-- Bagian 1 -->
                     <div class="nota-part-card">
-                        <div class="nota-part-title">1. Judul Utama (Jaya Warna e-POS)</div>
+                        <div class="nota-part-title">1. Judul Utama (YUDA e-POS)</div>
                         <div class="nota-part-controls">
                             <div>
                                 <label>Ukuran (px)</label>
@@ -2366,7 +2426,7 @@
                     <div id="printArea" class="receipt-box">
                         <div class="receipt-header">
                             <img id="notaLogo" alt="Logo" style="display:none; max-width:120px; max-height:70px; margin:0 auto 6px;">
-                            <h3 id="notaNamaToko">Jaya Warna e-POS</h3>
+                            <h3 id="notaNamaToko">YUDA e-POS</h3>
                             <p id="notaSubToko">Smart Cashier • Stok Cat • Colourant</p>
                             <p id="notaAlamatToko" style="font-size:12px;"></p>
                         </div>
@@ -2465,7 +2525,7 @@
                     <button type="button" class="btn btn-restore-ganti" onclick="resetAkunDefault()">🔄 Reset Default</button>
                 </div>
 
-                <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">📋 Daftar Akun (penyimpanan perangkat — belum terpusat)</div>
+                <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">📋 Daftar Akun Tersimpan (localStorage)</div>
                 <div class="account-list-box" id="accountListBox"></div>
 
                 <hr style="border:none; border-top:1px solid var(--border-subtle); margin:12px 0;">
@@ -2491,8 +2551,8 @@
     <!-- ===== JAVASCRIPT TERINTEGRASI (100% COMPATIBLE DENGAN DATABASE v7) ===== -->
     <!-- ============================================================ -->
     <script>
-        // URL Web App Google Apps Script Jaya Warna e-POS
-        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbww_O3GPRmsutFN1ieG177bo6_WD58Scv6YgDSjckDECgv8CHhi9nvD-g0nWehFlYiI/exec';
+        // URL Web App Google Apps Script YUDA e-POS
+        const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbz0WSwvHnx2z8cRkm7vFv6ast_r783B5Lib6qGaW1VjhKTd1sGZboZ_cLlYddNTgFEkDQ/exec';
 
         const STORAGE_KEYS = {
             MASTER_STOK: 'yuda_master_stok_clean_v4',
@@ -2519,7 +2579,13 @@
             p5Size: 38, p5Weight: 900
         };
 
-        const DEFAULT_USER_ACCOUNTS = [];
+        const DEFAULT_USER_ACCOUNTS = [
+            { username: 'Admin 1', password: '12135070', role: 'admin', label: 'Admin 1' },
+            { username: 'Admin 2', password: '123456',   role: 'admin', label: 'Admin 2' },
+            { username: 'Kasir 1', password: '121350',   role: 'kasir', label: 'Kasir 1' },
+            { username: 'Kasir 2', password: '7890',     role: 'kasir', label: 'Kasir 2' },
+            { username: 'Yudha',   password: '000000',   role: 'owner', label: 'Yudha' }
+        ];
 
         const DEFAULT_ROLE_RULES = {
             kasir: { kasir: true, stok: true, tinta: true, tagihan: false, penjualan: false, modal: false, laporan: false, diskon: true, akun: false },
@@ -2540,17 +2606,6 @@
         ];
 
         let editingAccountUsername = null;
-        let serverSessionToken = safeGetItem('JW_SERVER_SESSION') || '';
-        let serverUsersCache = [];
-
-        async function serverApi(action, data = {}) {
-            const url = (safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim();
-            if (!url) throw new Error('URL Web App Google Sheets belum diatur.');
-            const res = await fetch(url, {method:'POST', mode:'cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action, data, token:serverSessionToken})});
-            const out = await res.json();
-            if (!out || out.status !== 'ok') throw new Error(out && out.message || 'Server tidak memberi konfirmasi.');
-            return out;
-        }
 
         function getUserAccounts() {
             const raw = safeGetItem(STORAGE_KEYS.USER_ACCOUNTS);
@@ -2644,7 +2699,7 @@
 
         const BASE_TINTING_COLORS = {
             'Accent': '#f43f5e',
-            'Ultra Scents': '#8b5cf6',
+            'Untra Accent': '#8b5cf6',
             'Ultra Pastel': '#7dd3fc',
             'Pastel': '#6ee7b7',
             'Deep': '#1e293b',
@@ -2888,21 +2943,26 @@
         }
 
         // ===== GOOGLE SHEETS SYNC HELPER (2 ARAH: POST & GET) =====
-        // Catatan: POST no-cors menghasilkan opaque response. Karena itu aplikasi
-        // TIDAK boleh mengklaim 'Cloud Synced' hanya karena fetch selesai.
-        // Status sukses hanya ditetapkan setelah GET berikutnya berhasil dibaca.
-        async function syncToGoogleSheets(actionType, payload) {
-            try {
-                if(!serverSessionToken) throw new Error('Sesi login tidak tersedia.');
-                const out=await serverApi(actionType,payload);
-                setCloudStatus('connected','Tersimpan di Google Sheets');
-                return out.status==='ok';
-            } catch(err) {
-                setCloudStatus('','Gagal sinkron: '+err.message);
-                console.error('Google Sheets sync:',err);
-                showToast('❌ Gagal menyimpan ke server: '+err.message,'error');
-                return false;
-            }
+        function syncToGoogleSheets(actionType, payload) {
+            const url = (safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim();
+            if (!url) return;
+            setCloudStatus('syncing', 'Syncing...');
+            fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: actionType,
+                    user: currentUser ? currentUser.username : 'Unknown',
+                    role: currentUser ? currentUser.role : 'unknown',
+                    timestamp: new Date().toISOString(),
+                    data: payload
+                })
+            }).then(() => {
+                setTimeout(() => setCloudStatus('connected', 'Cloud Synced'), 650);
+            }).catch(() => {
+                setCloudStatus('', 'Sync Pending');
+            });
         }
 
         async function pullFromGoogleSheets(manualTrigger = false) {
@@ -2915,10 +2975,8 @@
             try {
                 setCloudStatus('syncing', 'Syncing...');
                 if (manualTrigger) showToast('🔄 Menyinkronkan data dengan Google Sheets...', 'info');
-                if(!serverSessionToken) throw new Error('Sesi login tidak tersedia.');
-                const res = await fetch(url + (url.includes('?')?'&':'?') + 'token=' + encodeURIComponent(serverSessionToken), {cache:'no-store'});
+                const res = await fetch(url);
                 const cloud = await res.json();
-                if(cloud.status !== 'ok') throw new Error(cloud.message || 'Gagal membaca data');
                 if (cloud && cloud.status === 'ok') {
                     if (Array.isArray(cloud.masterStok)) {
                         masterStok = cloud.masterStok.map((s, i) => ({
@@ -2982,7 +3040,7 @@
                     if (document.getElementById('modalRiwayat').classList.contains('show')) {
                         renderRiwayatCari();
                     }
-                    setCloudStatus('connected', 'Data berhasil dibaca');
+                    setCloudStatus('connected', 'Cloud Synced');
                     if (manualTrigger) showToast('✅ Data & riwayat berhasil sinkron dengan Google Sheets!', 'success');
                 }
             } catch (err) {
@@ -2997,24 +3055,35 @@
             passInput.type = passInput.type === 'password' ? 'text' : 'password';
         }
 
-        async function handleLoginSubmit(e) {
+        function handleLoginSubmit(e) {
             e.preventDefault();
-            const rawUser=(document.getElementById('loginUsername').value||'').trim();
-            const rawPass=document.getElementById('loginPassword').value||'';
-            const errBox=document.getElementById('loginError');
-            try {
-                const out=await serverApi('AUTH_LOGIN',{username:rawUser,password:rawPass});
-                serverSessionToken=out.token; safeSetItem('JW_SERVER_SESSION',serverSessionToken);
-                currentUser=out.user; safeSetItem(STORAGE_KEYS.AUTH_USER,JSON.stringify(currentUser));
-                errBox.classList.remove('show'); document.getElementById('loginPassword').value='';
-                applyUserSessionUI(); await pullFromGoogleSheets(false);
-                showToast(`Selamat datang, ${currentUser.username} (${currentUser.role.toUpperCase()})!`,'success');
-            } catch(err) { errBox.classList.add('show'); errBox.textContent=err.message; showToast('Login gagal: '+err.message,'error'); }
+            const rawUser = (document.getElementById('loginUsername').value || '').trim();
+            const rawPass = document.getElementById('loginPassword').value || '';
+            const errBox = document.getElementById('loginError');
+            const accounts = getUserAccounts();
+
+            const matched = accounts.find(acc =>
+                acc.username.toLowerCase() === rawUser.toLowerCase() && acc.password === rawPass
+            );
+
+            if (!matched) {
+                errBox.classList.add('show');
+                showToast('❌ Username atau password tidak cocok!', 'error');
+                return;
+            }
+
+            errBox.classList.remove('show');
+            currentUser = { username: matched.username, role: matched.role, label: matched.label || matched.username };
+            safeSetItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(currentUser));
+            document.getElementById('loginPassword').value = '';
+            applyUserSessionUI();
+            if ((safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim()) {
+                pullFromGoogleSheets(false);
+            }
+            showToast(`✅ Selamat datang, ${currentUser.username} (${currentUser.role.toUpperCase()})!`, 'success');
         }
 
-        async function logoutUser() {
-            try { if(serverSessionToken) await serverApi('AUTH_LOGOUT',{}); } catch(_) {}
-            serverSessionToken=''; safeRemoveItem('JW_SERVER_SESSION');
+        function logoutUser() {
             currentUser = null;
             safeRemoveItem(STORAGE_KEYS.AUTH_USER);
             document.getElementById('loginUsername').value = '';
@@ -3025,9 +3094,24 @@
         }
 
         function checkSavedAuth() {
-            currentUser=null; safeRemoveItem(STORAGE_KEYS.AUTH_USER);
-            serverSessionToken=''; safeRemoveItem('JW_SERVER_SESSION');
-            document.getElementById('loginOverlay').classList.remove('hidden');
+            const raw = safeGetItem(STORAGE_KEYS.AUTH_USER);
+            if (!raw) {
+                document.getElementById('loginOverlay').classList.remove('hidden');
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                const accounts = getUserAccounts();
+                const valid = accounts.find(acc => acc.username === parsed.username && acc.role === parsed.role);
+                if (valid) {
+                    currentUser = { username: valid.username, role: valid.role, label: valid.label || valid.username };
+                    applyUserSessionUI();
+                } else {
+                    logoutUser();
+                }
+            } catch (e) {
+                logoutUser();
+            }
         }
 
         function applyUserSessionUI() {
@@ -3901,7 +3985,7 @@
         // ===== NOTA DIGITAL, REVIEW 5 BAGIAN & WHATSAPP =====
         function bukaNotaModal(trx) {
             activeReceipt = trx;
-            const shopName = safeGetItem('shopName') || 'Jaya Warna e-POS';
+            const shopName = safeGetItem('shopName') || 'YUDA e-POS';
             const shopSub = safeGetItem('shopSubtitle') || 'Smart Cashier • Stok Cat • Colourant';
             document.getElementById('notaNamaToko').textContent = shopName.toUpperCase();
             document.getElementById('notaSubToko').textContent = shopSub;
@@ -3963,7 +4047,7 @@
         }
 
         function buatCanvasNota(trx) {
-            const shopName = (safeGetItem('shopName') || 'Jaya Warna e-POS').toUpperCase();
+            const shopName = (safeGetItem('shopName') || 'YUDA e-POS').toUpperCase();
             const shopSub = safeGetItem('shopSubtitle') || 'Smart Cashier • Stok Cat • Colourant';
             const W = 576, padX = 24, innerW = W - padX * 2;
             const tempCanvas = document.createElement('canvas');
@@ -4150,7 +4234,7 @@
         function kirimNotaKeWA(trxParam = null) {
             const trx = trxParam || activeReceipt;
             if (!trx) return;
-            const shopName = safeGetItem('shopName') || 'Jaya Warna e-POS';
+            const shopName = safeGetItem('shopName') || 'YUDA e-POS';
             let lines = [
                 `*NOTA PEMBELIAN - ${shopName.toUpperCase()}*`,
                 ...shopContactLines(),
@@ -4503,7 +4587,8 @@
             });
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detailRows.length ? detailRows : [{ 'No. Nota': '', 'Nama Produk Cat': '', 'Base': '', 'Packaging': '', 'Kode Warna': '', 'Harga Jual Satuan': 0, 'Qty Beli': 0, 'Subtotal Jual': 0 }]), 'DETAIL_ITEM_TERJUAL');
 
-            const tagihanRows = tagihanLog.map(t => ({
+            const tagihanRows = tagihanLog.map((t, i) => ({
+                'ID': t.id || ('TGH-' + (i + 1)),
                 'Tanggal Masuk': t.tanggalMasuk || '',
                 'No. Faktur / Nota': t.noFaktur || '',
                 'Nama Distributor': t.distributor || '',
@@ -4516,9 +4601,10 @@
                 'Status Bayar': t.statusBayar || 'Belum Lunas',
                 'Jatuh Tempo': t.jatuhTempo || '',
                 'Tanggal Lunas': t.tanggalLunas || '',
-                'Link Nota Drive': t.linkNota || ''
+                'Link Nota Drive': t.linkNota || '',
+                'Nama File Nota': t.fileNotaName || ''
             }));
-            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(tagihanRows.length ? tagihanRows : [{ 'Tanggal Masuk': '', 'No. Faktur / Nota': '', 'Nama Distributor': '', 'Nama Barang': '', 'Kategori': '', 'Jumlah': 0, 'Satuan': '', 'Harga Satuan': 0, 'Total Tagihan': 0, 'Status Bayar': 'Belum Lunas', 'Jatuh Tempo': '', 'Tanggal Lunas': '', 'Link Nota Drive': '' }]), 'TAGIHAN_DISTRIBUTOR');
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(tagihanRows.length ? tagihanRows : [{ 'ID': '', 'Tanggal Masuk': '', 'No. Faktur / Nota': '', 'Nama Distributor': '', 'Nama Barang': '', 'Kategori': '', 'Jumlah': 0, 'Satuan': '', 'Harga Satuan': 0, 'Total Tagihan': 0, 'Status Bayar': 'Belum Lunas', 'Jatuh Tempo': '', 'Tanggal Lunas': '', 'Link Nota Drive': '', 'Nama File Nota': '' }]), 'TAGIHAN_DISTRIBUTOR');
 
             const today = new Date().toISOString().split('T')[0];
             XLSX.writeFile(wb, `YUDA_ePOS_Database_v7_${today}.xlsx`);
@@ -4640,24 +4726,30 @@
                             const tRows = XLSX.utils.sheet_to_json(wb.Sheets['TAGIHAN_DISTRIBUTOR']);
                             const parsedTgh = [];
                             tRows.forEach((r, idx) => {
+                                const tglRaw = String(r['Tanggal Masuk'] || '').trim();
                                 const noFaktur = String(r['No. Faktur / Nota'] || r['No. Nota'] || '').trim();
-                                const distributor = String(r['Nama Distributor'] || '').trim();
+                                const distributor = String(r['Nama Distributor'] || r['Distributor'] || '').trim();
+                                if (tglRaw.toUpperCase().indexOf('TOTAL') === 0) return;
                                 if (!noFaktur && !distributor) return;
+                                const jml = Math.max(0, Number(r['Jumlah'] ?? 0) || 0);
+                                const hrg = Math.max(0, Number(r['Harga Satuan'] ?? 0) || 0);
+                                const tot = Math.max(0, Number(r['Total Tagihan'] ?? (jml * hrg)) || 0);
                                 parsedTgh.push({
-                                    id: 'TGH-IMP-' + Date.now() + '-' + idx,
-                                    tanggalMasuk: String(r['Tanggal Masuk'] || new Date().toISOString().split('T')[0]).trim(),
+                                    id: String(r['ID'] || ('TGH-IMP-' + Date.now() + '-' + idx)).trim(),
+                                    tanggalMasuk: tglRaw || new Date().toISOString().split('T')[0],
                                     noFaktur,
                                     distributor,
                                     namaBarang: String(r['Nama Barang'] || '').trim(),
                                     kategori: String(r['Kategori'] || 'Produk Cat').trim(),
-                                    jumlah: Math.max(0, Number(r['Jumlah'] ?? 0) || 0),
+                                    jumlah: jml,
                                     satuan: String(r['Satuan'] || 'Pcs').trim(),
-                                    hargaSatuan: Math.max(0, Number(r['Harga Satuan'] ?? 0) || 0),
-                                    totalTagihan: Math.max(0, Number(r['Total Tagihan'] ?? 0) || 0),
+                                    hargaSatuan: hrg,
+                                    totalTagihan: tot,
                                     statusBayar: String(r['Status Bayar'] || 'Belum Lunas').trim(),
                                     jatuhTempo: String(r['Jatuh Tempo'] || '').trim(),
                                     tanggalLunas: String(r['Tanggal Lunas'] || '').trim(),
-                                    linkNota: String(r['Link Nota Drive'] || '').trim()
+                                    linkNota: String(r['Link Nota Drive'] || '').trim(),
+                                    fileNotaName: String(r['Nama File Nota'] || '').trim()
                                 });
                             });
                             if (parsedTgh.length > 0) { tagihanLog = parsedTgh; saveTagihanLog(); importedTagihan = parsedTgh.length; }
@@ -4874,7 +4966,7 @@
             }
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-            const shopName = (safeGetItem('shopName') || 'Jaya Warna e-POS').toUpperCase();
+            const shopName = (safeGetItem('shopName') || 'YUDA e-POS').toUpperCase();
             const nowStr = new Date().toLocaleString('id-ID');
             const showModal = currentUser && (currentUser.role === 'owner' || canRoleUse(currentUser.role, 'modal'));
 
@@ -5339,6 +5431,8 @@
                         });
                     }
                     saveMasterStok();
+                    const syncCatTarget = existing || masterStok[masterStok.length - 1];
+                    if (syncCatTarget) syncToGoogleSheets('STOK_CAT_RESTOCK', syncCatTarget);
                 } else if (kategori === 'Barang Non Cat') {
                     const existingNon = masterNonCat.find(i => i.nama.toLowerCase() === namaBarang.toLowerCase() && i.satuan.toLowerCase() === satuan.toLowerCase());
                     if (existingNon) {
@@ -5354,6 +5448,8 @@
                         });
                     }
                     saveMasterNonCat();
+                    const syncNonTarget = existingNon || masterNonCat[masterNonCat.length - 1];
+                    if (syncNonTarget) syncToGoogleSheets('STOK_NONCAT_RESTOCK', syncNonTarget);
                 } else if (kategori === 'Tinta Colourant') {
                     const kodeMatch = namaBarang.split('-')[0] ? namaBarang.split(' ')[0].trim() : '';
                     const tObj = masterTinta.find(t => t.kode.toLowerCase() === kodeMatch.toLowerCase() || namaBarang.toLowerCase().includes(t.kode.toLowerCase()));
@@ -5367,6 +5463,7 @@
                             totalNilai: jumlah * (hargaSatuan || tObj.harga || 0), catatan: `Faktur ${noFaktur} (${distributor})`
                         });
                         saveTintaLog();
+                        syncToGoogleSheets('MUTASI_TINTA', { mutasi: tintaLog[0], stokTinta: tObj });
                     }
                 }
             }
@@ -5376,10 +5473,30 @@
                 try {
                     setCloudStatus('syncing', 'Uploading...');
                     showToast('☁️ Mengirim tagihan & mengupload bukti nota ke Google Drive...', 'info');
-                    const resJson = await serverApi('SIMPAN_TAGIHAN_DISTRIBUTOR', record);
+                    const recordPayload = {
+                        ...record,
+                        fileData: pendingNotaUpload ? {
+                            fileName: pendingNotaUpload.fileName,
+                            mimeType: pendingNotaUpload.mimeType,
+                            base64: pendingNotaUpload.base64Data
+                        } : null
+                    };
+                    const resp = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'TAGIHAN_BARU',
+                            user: currentUser ? currentUser.username : 'Owner',
+                            role: currentUser ? currentUser.role : 'owner',
+                            data: recordPayload,
+                            notaFile: pendingNotaUpload
+                        })
+                    });
+                    const resJson = await resp.json();
                     if (resJson && resJson.status === 'ok') {
                         if (resJson.linkNota) record.linkNota = resJson.linkNota;
                         if (resJson.id) record.id = resJson.id;
+                        if (resJson.rowNumber) record.rowNumber = resJson.rowNumber;
                         setCloudStatus('connected', 'Cloud Synced');
                         showToast('✅ Tagihan tersimpan ke Google Sheets & bukti nota masuk Google Drive!', 'success');
                     } else {
@@ -5426,8 +5543,10 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            action: 'UPDATE_STATUS_TAGIHAN',
-                            data: { id: tagihanLog[idx].id, noFaktur: tagihanLog[idx].noFaktur, statusBayar: 'Lunas', tanggalLunas: todayStr }
+                            action: 'LUNASI_TAGIHAN',
+                            user: currentUser ? currentUser.username : 'Owner',
+                            role: currentUser ? currentUser.role : 'owner',
+                            data: { id: tagihanLog[idx].id, rowNumber: tagihanLog[idx].rowNumber || '', noFaktur: tagihanLog[idx].noFaktur, statusBayar: 'Lunas', tanggalLunas: todayStr }
                         })
                     });
                 } catch (e) {}
@@ -5446,7 +5565,16 @@
             const url = (safeGetItem(STORAGE_KEYS.GSHEET_URL) || DEFAULT_GSHEET_URL).trim();
             if (url) {
                 try {
-                    await serverApi('HAPUS_TAGIHAN_DISTRIBUTOR', { id: target.id, noFaktur: target.noFaktur });
+                    await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'HAPUS_TAGIHAN',
+                            user: currentUser ? currentUser.username : 'Owner',
+                            role: currentUser ? currentUser.role : 'owner',
+                            data: { id: target.id, rowNumber: target.rowNumber || '', noFaktur: target.noFaktur }
+                        })
+                    });
                 } catch (e) {}
             }
         }
@@ -5562,7 +5690,7 @@
             if (!window.jspdf || !window.jspdf.jsPDF) { showToast('⚠️ Library PDF tidak tersedia saat offline', 'warning'); return; }
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-            const shopName = (safeGetItem('shopName') || 'Jaya Warna e-POS').toUpperCase();
+            const shopName = (safeGetItem('shopName') || 'YUDA e-POS').toUpperCase();
             doc.setFontSize(14);
             doc.text(`${shopName} — LAPORAN TAGIHAN DISTRIBUTOR`, 14, 14);
             doc.setFontSize(9);
@@ -5839,7 +5967,7 @@
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
             const list = customList || getFilteredSales();
-            const shopName = (safeGetItem('shopName') || 'Jaya Warna e-POS').toUpperCase();
+            const shopName = (safeGetItem('shopName') || 'YUDA e-POS').toUpperCase();
             const periode = customLabel || document.getElementById('infoFilter').innerText.replace('📌 Menampilkan:', '').trim();
 
             doc.setFontSize(14); doc.text(`${shopName} - LAPORAN PENJUALAN`, 14, 14);
@@ -5879,54 +6007,108 @@
             }
         }
 
-        async function refreshServerUsers() {
-            const out=await serverApi('USER_LIST',{}); serverUsersCache=out.users||[]; renderAccountList();
+        function simpanAkunPengguna() {
+            const username = (document.getElementById('accUsername').value || '').trim();
+            const password = document.getElementById('accPassword').value || '';
+            const role = document.getElementById('accRole').value || 'kasir';
+            const label = (document.getElementById('accLabel').value || '').trim() || username;
+
+            if (!username || !password) {
+                showToast('⚠️ Username dan password wajib diisi!', 'error');
+                return;
+            }
+
+            const accounts = getUserAccounts();
+            if (editingAccountUsername) {
+                const idx = accounts.findIndex(a => a.username.toLowerCase() === editingAccountUsername.toLowerCase());
+                if (idx > -1) {
+                    accounts[idx] = { username, password, role, label };
+                } else {
+                    accounts.push({ username, password, role, label });
+                }
+                saveUserAccounts(accounts);
+                batalEditAkunPengguna();
+                renderAccountList();
+                showToast(`✅ Akun "${username}" diperbarui!`, 'success');
+                return;
+            }
+
+            const dupIdx = accounts.findIndex(a => a.username.toLowerCase() === username.toLowerCase());
+            if (dupIdx > -1) {
+                accounts[dupIdx] = { username, password, role, label };
+                showToast(`✅ Akun "${username}" diperbarui!`, 'success');
+            } else {
+                accounts.push({ username, password, role, label });
+                showToast(`✅ Akun baru "${username}" ditambahkan!`, 'success');
+            }
+            saveUserAccounts(accounts);
+            document.getElementById('accUsername').value = '';
+            document.getElementById('accPassword').value = '';
+            document.getElementById('accLabel').value = '';
+            renderAccountList();
         }
-        async function simpanAkunPengguna() {
-            if(!currentUser || currentUser.role!=='owner') return showToast('Khusus Owner.','error');
-            const username=(document.getElementById('accUsername').value||'').trim();
-            const password=document.getElementById('accPassword').value||'';
-            const role=document.getElementById('accRole').value||'kasir';
-            const label=(document.getElementById('accLabel').value||'').trim()||username;
-            if(!username) return showToast('Username wajib diisi.','error');
-            if(!editingAccountUsername && password.length<10) return showToast('Password akun baru minimal 10 karakter.','error');
-            try {
-                const selected=serverUsersCache.find(a=>a.username===editingAccountUsername);
-                await serverApi('USER_SAVE',{username,password,role,label,status:'ACTIVE',userId:selected?selected.userId:''});
-                batalEditAkunPengguna(); document.getElementById('accPassword').value='';
-                await refreshServerUsers(); showToast('Pengguna tersimpan di Google Sheets.','success');
-            } catch(err) { showToast('Gagal menyimpan pengguna: '+err.message,'error'); }
-        }
+
         function editAkunPengguna(username) {
-            const acc=serverUsersCache.find(a=>a.username===username); if(!acc) return;
-            editingAccountUsername=acc.username;
-            document.getElementById('accUsername').value=acc.username;
-            document.getElementById('accPassword').value='';
-            document.getElementById('accPassword').placeholder='Kosongkan jika password tidak diubah';
-            document.getElementById('accRole').value=acc.role;
-            document.getElementById('accLabel').value=acc.label||acc.username;
-            document.getElementById('btnSimpanAkun').textContent='💾 Update Akun';
+            const acc = getUserAccounts().find(a => a.username === username);
+            if (!acc) return;
+            editingAccountUsername = acc.username;
+            document.getElementById('accUsername').value = acc.username;
+            document.getElementById('accPassword').value = acc.password;
+            document.getElementById('accRole').value = acc.role;
+            document.getElementById('accLabel').value = acc.label || acc.username;
+            document.getElementById('btnSimpanAkun').textContent = '💾 Update Akun';
+            document.getElementById('btnSimpanAkun').classList.add('edit-mode');
             document.getElementById('btnBatalEditAkun').classList.add('show');
         }
+
         function batalEditAkunPengguna() {
-            editingAccountUsername=null;
-            ['accUsername','accPassword','accLabel'].forEach(id=>document.getElementById(id).value='');
-            document.getElementById('accPassword').placeholder='Password login';
-            document.getElementById('btnSimpanAkun').textContent='💾 Simpan Akun';
+            editingAccountUsername = null;
+            document.getElementById('accUsername').value = '';
+            document.getElementById('accPassword').value = '';
+            document.getElementById('accLabel').value = '';
+            document.getElementById('btnSimpanAkun').textContent = '💾 Simpan Akun';
+            document.getElementById('btnSimpanAkun').classList.remove('edit-mode');
             document.getElementById('btnBatalEditAkun').classList.remove('show');
         }
-        async function hapusAkunPengguna(username) {
-            const acc=serverUsersCache.find(a=>a.username===username); if(!acc) return;
-            if(!confirm('Nonaktifkan akun '+username+'? Riwayat transaksi tetap disimpan.')) return;
-            try { await serverApi('USER_DEACTIVATE',{userId:acc.userId}); await refreshServerUsers(); showToast('Akun dinonaktifkan.','success'); }
-            catch(err) { showToast('Gagal: '+err.message,'error'); }
+
+        function hapusAkunPengguna(username) {
+            const accounts = getUserAccounts();
+            if (accounts.length <= 1) {
+                showToast('⚠️ Minimal harus ada 1 akun tersisa!', 'warning');
+                return;
+            }
+            const filtered = accounts.filter(a => a.username !== username);
+            saveUserAccounts(filtered);
+            if (editingAccountUsername === username) batalEditAkunPengguna();
+            renderAccountList();
+            showToast(`🗑️ Akun "${username}" dihapus`, 'warning');
         }
-        function resetAkunDefault() { showToast('Reset akun bawaan dinonaktifkan demi keamanan. Kelola akun melalui Google Sheets.','warning'); }
-        async function renderAccountList() {
-            const box=document.getElementById('accountListBox'); if(!box) return;
-            try { if(!serverUsersCache.length) { const out=await serverApi('USER_LIST',{}); serverUsersCache=out.users||[]; } }
-            catch(err) { box.textContent='Gagal memuat pengguna: '+err.message; return; }
-            box.innerHTML=serverUsersCache.map(acc=>`<div class="account-item-card"><div><strong>${escapeHtml(acc.username)}</strong><span class="role-tag ${escapeHtml(acc.role)}" style="margin-left:6px;">${escapeHtml(acc.role.toUpperCase())}</span><div style="font-size:11px;color:var(--text-muted);">Status: ${escapeHtml(acc.status)}</div></div><div style="display:flex;gap:4px;"><button type="button" class="btn-action-sm btn-edit-data" onclick="editAkunPengguna('${escapeHtml(acc.username)}')">✏️</button><button type="button" class="btn-action-sm btn-hapus" onclick="hapusAkunPengguna('${escapeHtml(acc.username)}')">Nonaktifkan</button></div></div>`).join('');
+
+        function resetAkunDefault() {
+            if (!confirm('Kembalikan daftar akun ke pengaturan default?')) return;
+            saveUserAccounts(JSON.parse(JSON.stringify(DEFAULT_USER_ACCOUNTS)));
+            batalEditAkunPengguna();
+            renderAccountList();
+            showToast('🔄 Daftar akun dikembalikan ke default!', 'info');
+        }
+
+        function renderAccountList() {
+            const box = document.getElementById('accountListBox');
+            if (!box) return;
+            const accounts = getUserAccounts();
+            box.innerHTML = accounts.map(acc => `
+                <div class="account-item-card">
+                    <div>
+                        <strong>${escapeHtml(acc.username)}</strong>
+                        <span class="role-tag ${escapeHtml(acc.role)}" style="margin-left:6px;">${escapeHtml(acc.role.toUpperCase())}</span>
+                        <div style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">Pass: ${escapeHtml(acc.password)}</div>
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="btn-action-sm btn-edit-data" onclick="editAkunPengguna('${escapeHtml(acc.username)}')">✏️</button>
+                        <button type="button" class="btn-action-sm btn-hapus" onclick="hapusAkunPengguna('${escapeHtml(acc.username)}')">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function renderRoleRulesEditor() {
@@ -6036,7 +6218,7 @@
 
         function loadCustom() {
             const name = safeGetItem('shopName'), sub = safeGetItem('shopSubtitle'), font = safeGetItem('shopFont'), logo = safeGetItem('shopLogo');
-            const titleText = name || 'Jaya Warna e-POS';
+            const titleText = name || 'YUDA e-POS';
             document.getElementById('headerTitle').textContent = titleText;
             document.getElementById('splashTitle').textContent = titleText;
             document.getElementById('loginShopTitle').textContent = titleText;
@@ -6053,7 +6235,7 @@
         // ===== INITIALIZATION =====
         window.addEventListener('DOMContentLoaded', () => {
             const savedUrl = safeGetItem(STORAGE_KEYS.GSHEET_URL);
-            if (!savedUrl || savedUrl === 'https://script.google.com/macros/s/AKfycbzZEhqCS37XCDCUvp9e0-7zpsxEntvpFq3ZgmPNWwVAPTEG5UDAxpqSvzapaceEyPkH/exec') {
+            if (!savedUrl || savedUrl === 'https://script.google.com/macros/s/AKfycbxEtxw6VHN0rQTIYZmYuYNJfZ1oJGNujtU2hNo1o0KE84Ml6NvnUH16P9s6djg7yfLh/exec' || savedUrl === 'https://script.google.com/macros/s/AKfycbzZEhqCS37XCDCUvp9e0-7zpsxEntvpFq3ZgmPNWwVAPTEG5UDAxpqSvzapaceEyPkH/exec' || savedUrl === 'https://script.google.com/macros/s/AKfycbwOpe_OxdMHIzJ4lnV_iRcrIFDeRlotzkV4Zy88maWCvq7StGIrCSmf7gBqFWY3pzJ0/exec') {
                 safeSetItem(STORAGE_KEYS.GSHEET_URL, DEFAULT_GSHEET_URL);
             }
             const savedTheme = safeGetItem(STORAGE_KEYS.THEME) || 'light';
